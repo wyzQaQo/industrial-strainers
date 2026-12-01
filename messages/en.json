@@ -1,0 +1,35 @@
+{
+  "nav": {
+    "home": "Home",
+    "products": "Products",
+    "about": "About",
+    "contact": "Contact",
+    "rfq": "RFQ",
+    "requestQuote": "Request Quote"
+  },
+  "hero": {
+    "title": "Industrial Duplex Strainers & Wedge Wire Screens",
+    "subtitle": "316L stainless steel pipeline filtration — API 6D & PED certified, hydrostatically tested to 1.5x rated pressure.",
+    "ctaPrimary": "Explore Products",
+    "ctaSecondary": "Request a Quote"
+  },
+  "cta": {
+    "title": "Need a Custom Filtration Solution?",
+    "subtitle": "Send your process specs — our engineers return a full technical proposal within 48 hours.",
+    "button": "Request a Quote"
+  },
+  "footer": {
+    "rights": "All rights reserved."
+  },
+  "products": {
+    "backToProducts": "Back to Products",
+    "title": "Industrial Strainers & Wedge Wire Screens — Full Catalogue",
+    "subtitle": "Duplex basket strainers, Y-type strainers, self-cleaning strainers and wedge wire screen elements.",
+    "viewDetails": "View Details",
+    "related": "Related Products"
+  },
+  "common": {
+    "requestQuote": "Request a Quote",
+    "b2b": "Wholesale Industrial"
+  }
+}

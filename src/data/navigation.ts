@@ -11,7 +11,7 @@ export const companyInfo = {
   shortName: "PUREFLOW",
   tagline: "Industrial Duplex Strainers & Wedge Wire Screens",
   phone: "+86-577-8888-0000",
-  email: "inquiry@pureflow-industrial.com",
+  email: "inquiry@100duplex.com",
   whatsapp: "+86-137-0000-0000",
   address: "No. 88, Binhai Industrial Park, Wenzhou, Zhejiang, China — Global Valve & Filtration Hub",
 };

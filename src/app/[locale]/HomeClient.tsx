@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
 import { companyInfo, stats } from "@/data/navigation";
 
 export default function HomePage() {
@@ -27,8 +27,8 @@ function HeroSection() {
           <div>
             <div className="section-chip mb-6" style={{ fontFamily: "monospace" }}>INDUSTRIAL FILTRATION SYSTEMS</div>
             <h1 className="text-[clamp(2.5rem,5vw,4.5rem)] font-bold leading-[0.95] tracking-[-0.03em] mb-4">
-              Precision<br />
-              <span className="metallic-text">Duplex Strainers</span><br />
+              Precision{" "}<br />
+              <span className="metallic-text">Duplex Strainers</span>{" "}<br />
               &amp; Wedge Wire
             </h1>
             <p className="font-mono text-sm text-[#94A3B8] leading-relaxed max-w-[480px] mb-8">

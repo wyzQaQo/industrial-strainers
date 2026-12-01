@@ -1,0 +1,35 @@
+{
+  "nav": {
+    "home": "Inicio",
+    "products": "Productos",
+    "about": "Nosotros",
+    "contact": "Contacto",
+    "rfq": "RFQ",
+    "requestQuote": "Solicitar presupuesto"
+  },
+  "hero": {
+    "title": "Filtros de cesta dobles industriales y mallas de alambre en cuña",
+    "subtitle": "Filtración de tuberías en acero inoxidable 316L — certificado API 6D y PED, probado hidrostáticamente a 1,5x la presión de diseño.",
+    "ctaPrimary": "Explorar productos",
+    "ctaSecondary": "Solicitar presupuesto"
+  },
+  "cta": {
+    "title": "¿Necesita una solución de filtración personalizada?",
+    "subtitle": "Envíe sus especificaciones de proceso: nuestros ingenieros devuelven una propuesta técnica completa en 48 horas.",
+    "button": "Solicitar presupuesto"
+  },
+  "footer": {
+    "rights": "Todos los derechos reservados."
+  },
+  "products": {
+    "backToProducts": "Volver a Productos",
+    "title": "Filtros industriales y mallas de alambre en cuña — Catálogo completo",
+    "subtitle": "Filtros de cesta dobles, filtros tipo Y, filtros autolimpiantes y elementos de malla de alambre en cuña.",
+    "viewDetails": "Ver detalles",
+    "related": "Productos relacionados"
+  },
+  "common": {
+    "requestQuote": "Solicitar presupuesto",
+    "b2b": "Industrial mayorista"
+  }
+}

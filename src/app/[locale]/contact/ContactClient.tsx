@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
 import { companyInfo } from "@/data/navigation";
 
 export default function ContactPage() {
@@ -47,6 +47,9 @@ export default function ContactPage() {
               </form>
             </div>
             <div className="lg:col-span-2 space-y-6">
+              {/* The form sits under the H1, so its cards opened at H3 with no H2
+                  in between. This names the contact block and restores the order. */}
+              <h2 className="font-bold text-sm mb-4 uppercase tracking-[0.15em]">Contact Details</h2>
               <div className="card-tech">
                 <h3 className="font-bold text-sm mb-4">DIRECT CONTACT</h3>
                 <div className="space-y-3 font-mono text-xs text-[#94A3B8]">

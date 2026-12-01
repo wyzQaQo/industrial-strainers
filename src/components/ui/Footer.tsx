@@ -1,8 +1,10 @@
 "use client";
-import Link from "next/link";
+import { Link } from "@/i18n/navigation";
+import { useTranslations } from "next-intl";
 import { companyInfo, navLinks } from "@/data/navigation";
 
 export default function Footer() {
+  const t = useTranslations('nav');
   return (
     <footer className="border-t border-[#94A3B8]/10 relative z-10">
       <div className="max-w-[1400px] mx-auto px-6 py-16">
@@ -20,17 +22,17 @@ export default function Footer() {
             <p className="font-mono text-[10px] text-[#94A3B8] leading-relaxed">{companyInfo.tagline}. API 6D & PED certified manufacturer from Wenzhou, China.</p>
           </div>
           <div>
-            <h4 className="font-mono text-[10px] tracking-[0.2em] text-[#475569] uppercase mb-4">NAVIGATION</h4>
-            <div className="space-y-2">{navLinks.map((l) => <Link key={l.href} href={l.href} className="block font-mono text-[10px] text-[#94A3B8] hover:text-[#06B6D4] transition-colors">{l.label}</Link>)}</div>
+            <p className="font-mono text-[10px] tracking-[0.2em] text-[#475569] uppercase mb-4">NAVIGATION</p>
+            <div className="space-y-2">{navLinks.map((l) => <Link key={l.href} href={l.href} className="block font-mono text-[10px] text-[#94A3B8] hover:text-[#06B6D4] transition-colors">{l.href === '/' ? t('home') : l.href === '/products' ? t('products') : l.href === '/about' ? t('about') : t('contact')}</Link>)}</div>
           </div>
           <div>
-            <h4 className="font-mono text-[10px] tracking-[0.2em] text-[#475569] uppercase mb-4">CONTACT</h4>
+            <p className="font-mono text-[10px] tracking-[0.2em] text-[#475569] uppercase mb-4">CONTACT</p>
             <div className="space-y-2 font-mono text-[10px] text-[#94A3B8]">
               <p>T: {companyInfo.phone}</p><p>E: {companyInfo.email}</p><p className="mt-2">{companyInfo.address}</p>
             </div>
           </div>
           <div>
-            <h4 className="font-mono text-[10px] tracking-[0.2em] text-[#475569] uppercase mb-4">CERTIFICATIONS</h4>
+            <p className="font-mono text-[10px] tracking-[0.2em] text-[#475569] uppercase mb-4">CERTIFICATIONS</p>
             <div className="space-y-1 font-mono text-[10px] text-[#94A3B8]">
               <p>API 6D</p><p>ISO 9001:2015</p><p>CE/PED</p><p>NACE MR0175</p>
             </div>

@@ -19,9 +19,12 @@
   --metallic: linear-gradient(135deg, #94A3B8 0%, #E2E8F0 50%, #64748B 100%);
 }
 
-* { margin: 0; padding: 0; box-sizing: border-box; }
-html { scroll-behavior: smooth; background: var(--bg-primary); color: var(--fg-primary); }
-body { background: var(--bg-primary); overflow-x: hidden; min-height: 100dvh; }
+/* Keep the reset in the base layer so Tailwind utilities (mx-auto, px-6, ...) win. */
+@layer base {
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; background: var(--bg-primary); color: var(--fg-primary); }
+  body { background: var(--bg-primary); overflow-x: hidden; min-height: 100dvh; }
+}
 
 /* Grid overlay */
 body::before {

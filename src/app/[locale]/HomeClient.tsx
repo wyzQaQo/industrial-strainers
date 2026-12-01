@@ -2,77 +2,56 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "@/i18n/navigation";
 import { companyInfo, stats } from "@/data/navigation";
+import Reveal from "@/components/ui/Reveal";
 
 export default function HomePage() {
   return (
     <main className="overflow-x-hidden w-full max-w-full relative z-10">
       <HeroSection />
       <StatsBar />
-      <ProductGrid />
-      <TechSpecSection />
-      <WhyUsSection />
+      <Reveal><ProductGrid /></Reveal>
+      <Reveal><TechSpecSection /></Reveal>
+      <Reveal><WhyUsSection /></Reveal>
       <IndustryGrid />
-      <CTASection />
+      <Reveal><CTASection /></Reveal>
     </main>
   );
 }
 
 function HeroSection() {
   return (
-    <section className="relative min-h-[100dvh] flex items-center">
-      <div className="absolute top-1/4 right-0 w-[500px] h-[500px] bg-[#06B6D4]/3 blur-[150px] rounded-full" />
-      <div className="absolute bottom-1/4 left-0 w-[400px] h-[400px] bg-[#3B82F6]/3 blur-[120px] rounded-full" />
-      <div className="max-w-[1400px] mx-auto px-6 pt-24 pb-16 w-full relative z-10">
-        <div className="grid lg:grid-cols-2 gap-12 items-center">
-          <div>
-            <div className="section-chip mb-6" style={{ fontFamily: "monospace" }}>INDUSTRIAL FILTRATION SYSTEMS</div>
-            <h1 className="text-[clamp(2.5rem,5vw,4.5rem)] font-bold leading-[0.95] tracking-[-0.03em] mb-4">
-              Precision{" "}<br />
-              <span className="metallic-text">Duplex Strainers</span>{" "}<br />
-              &amp; Wedge Wire
-            </h1>
-            <p className="font-mono text-sm text-[#94A3B8] leading-relaxed max-w-[480px] mb-8">
-              316L STAINLESS STEEL. ANSI/DIN FLANGED. 150# TO 2500# RATING. ENGINEERED FOR CHEMICAL PLANTS, REFINERIES, AND WATER TREATMENT FACILITIES WHERE DOWNTIME IS NOT AN OPTION.
-            </p>
-            <div className="flex flex-wrap gap-4">
-              <Link href="/contact" className="btn-tech btn-primary glow-pulse">GET TECHNICAL QUOTE &rarr;</Link>
-              <Link href="/products" className="btn-tech">VIEW PRODUCTS</Link>
-            </div>
-            <div className="mt-10 grid grid-cols-4 gap-4">
-              {[{ l: "MATERIAL", v: "SS316L/304" }, { l: "RATING", v: "150#-2500#" }, { l: "CONNECTION", v: "ANSI/DIN FLANGE" }, { l: "LEAD TIME", v: "4-8 WEEKS" }].map((s) => (
-                <div key={s.l} className="card-tech !p-3 text-center">
-                  <div className="data-label mb-1">{s.l}</div>
-                  <div className="data-value !text-[10px]">{s.v}</div>
-                </div>
-              ))}
-            </div>
-          </div>
-          <div className="relative hidden lg:block">
-            <div className="relative w-full aspect-square border border-[#94A3B8]/10 overflow-hidden">
-              <img src="https://picsum.photos/seed/duplex-strainer/800/800" alt="Duplex Strainer" className="w-full h-full object-cover opacity-50" />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#060B14] via-transparent to-transparent" />
-              {/* Cross-section overlay */}
-              <div className="absolute top-4 left-4 right-4">
-                <div className="font-mono text-[8px] tracking-[0.2em] text-[#06B6D4] mb-2">SECTION VIEW: DUPLEX STRAINER</div>
-                <div className="flex gap-1">
-                  {["INLET", "CHAMBER A", "DIVERTER", "CHAMBER B", "OUTLET"].map((s) => (
-                    <div key={s} className="font-mono text-[7px] text-[#475569] bg-[#060B14]/80 px-2 py-1 border border-[#94A3B8]/10">{s}</div>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </div>
+    <section className="relative min-h-[92dvh] flex flex-col justify-end overflow-hidden pt-32 pb-16 md:pb-24">
+      {/* Full-bleed industrial stage: CSS-only steel-blue wash over the grid texture */}
+      <div className="absolute inset-0 -z-20">
+        <div className="absolute inset-0 bg-gradient-to-br from-accent/25 via-transparent to-[#4d8dff]/15" />
+        <div className="hero-texture absolute inset-0" />
+        <div className="absolute inset-0 bg-gradient-to-t from-primary via-transparent to-transparent" />
+      </div>
+      <div className="absolute top-0 right-0 w-[46vw] h-[46vw] rounded-full bg-accent/10 blur-[140px] -z-10" />
+      <div className="shell w-full relative">
+        <h1 className="text-[clamp(3.2rem,9vw,7.5rem)] leading-[0.88] tracking-[-0.045em] font-semibold max-w-[16ch]">
+          Keep flow <span className="metallic-text">running</span> while you service the line
+        </h1>
+        <p className="lead-copy mt-6 max-w-[52ch]">
+          Duplex strainers and wedge wire screens in 316L stainless steel, engineered for continuous filtration where shutdown is not an option.
+        </p>
+        <div className="mt-8">
+          <Link href="/contact" className="btn-tech btn-primary">Request a technical quote <span aria-hidden="true">&rarr;</span></Link>
+        </div>
+        <div className="mt-14 flex flex-wrap gap-x-10 gap-y-3 border-t border-subtle pt-5 text-sub">
+          <span className="nums">316L / CF8M Wetted parts</span>
+          <span className="nums">Class 150–2500 ANSI / DIN</span>
+          <span className="nums">0.05–6 mm wedge wire slot</span>
         </div>
       </div>
-      <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-[#060B14]" />
     </section>
   );
 }
 
 function StatsBar() {
   return (
-    <section className="border-y border-[#94A3B8]/10 bg-[#0B1320]/50 backdrop-blur">
-      <div className="max-w-[1400px] mx-auto px-6 py-8">
+    <section className="border-y border-subtle bg-surface/50 backdrop-blur">
+      <div className="shell py-8">
         <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
           {stats.map((s) => (
             <div key={s.label} className="text-center">
@@ -109,26 +88,24 @@ function ProductGrid() {
   ];
   return (
     <section className="py-24 md:py-32">
-      <div className="max-w-[1400px] mx-auto px-6">
-        <div className="section-chip mb-4">PRODUCT SYSTEMS</div>
-        <h2 className="text-[clamp(2rem,4vw,3rem)] font-bold mb-4">Industrial <span className="metallic-text">Filtration</span> Solutions</h2>
-        <p className="font-mono text-sm text-[#94A3B8] max-w-[600px] mb-12">EVERY PRODUCT PRESSURE-TESTED TO 1.5X RATED PRESSURE. FULL MATERIAL TRACEABILITY WITH 3.1 CERTIFICATION AVAILABLE.</p>
+      <div className="shell">
+        <h2 className="text-[clamp(2rem,4vw,3rem)] font-bold mb-4">Filtration systems built for continuous duty</h2>
+        <p className="text-body max-w-[600px] mb-12">Every unit is pressure-tested to 1.5x rated pressure with full material traceability.</p>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
           {prods.map((p) => (
             <Link key={p.title} href="/products" className="card-tech group cursor-pointer !p-0 overflow-hidden">
               <div className="relative h-48 overflow-hidden">
-                <img src={p.img} alt={p.title} className="w-full h-full object-cover opacity-40 group-hover:opacity-60 transition-all duration-500 group-hover:scale-105" />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#0B1320]" />
-                <span className="absolute top-3 right-3 text-[8px] bg-[#06B6D4]/10 text-[#06B6D4] px-2 py-1 border border-[#06B6D4]/20 font-mono">{p.tag}</span>
+                <img src={p.img} alt={p.title} className="w-full h-full object-cover opacity-40 group-hover:opacity-60 transition-transform duration-200 group-hover:scale-[1.03]" />
+                <div className="absolute inset-0 bg-gradient-to-t from-surface" />
               </div>
               <div className="p-5">
-                <h3 className="font-bold text-sm mb-2 group-hover:text-[#06B6D4] transition-colors">{p.title}</h3>
-                <p className="font-mono text-[10px] text-[#94A3B8] mb-4">{p.desc}</p>
+                <h3 className="font-bold text-sm mb-2 group-hover:text-accent transition-colors">{p.title}</h3>
+                <p className="text-sub mb-4">{p.desc}</p>
                 <div className="grid grid-cols-2 gap-1">
                   {p.feat.map((f) => (
-                    <div key={f.l} className="bg-[#060B14] p-2">
-                      <div className="text-[7px] text-[#475569] uppercase tracking-wider font-mono">{f.l}</div>
-                      <div className="text-[9px] font-bold text-white font-mono">{f.v}</div>
+                    <div key={f.l} className="bg-primary p-2">
+                      <div className="text-sub text-muted uppercase tracking-wider">{f.l}</div>
+                      <div className="text-sub font-bold text-white">{f.v}</div>
                     </div>
                   ))}
                 </div>
@@ -149,20 +126,19 @@ function TechSpecSection() {
     { icon: "CNC", title: "CNC PRECISION MACHINING", desc: "Investment cast bodies finished on 5-axis CNC. Wedge wire profiles laser-cut and robotically welded. ±0.05mm slot tolerance." },
   ];
   return (
-    <section className="py-24 md:py-32 bg-[#0B1320] border-y border-[#94A3B8]/10">
-      <div className="max-w-[1400px] mx-auto px-6">
-        <div className="section-chip mb-4">TECHNICAL EXCELLENCE</div>
-        <h2 className="text-[clamp(2rem,4vw,3rem)] font-bold mb-16">Built to <span className="metallic-text">Industrial</span> Standards</h2>
+    <section className="py-24 md:py-32 bg-surface border-y border-subtle">
+      <div className="shell">
+        <h2 className="text-[clamp(2rem,4vw,3rem)] font-bold mb-16">Built to industrial standards</h2>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {specs.map((s) => (
             <div key={s.title} className="card-tech group">
               <div className="flex gap-4">
-                <div className="w-14 h-14 border border-[#06B6D4]/20 flex items-center justify-center shrink-0 group-hover:border-[#06B6D4] transition-colors">
-                  <span className="font-mono text-[#06B6D4] font-bold text-xs">{s.icon}</span>
+                <div className="w-14 h-14 border border-accent flex items-center justify-center shrink-0 group-hover:border-accent transition-colors">
+                  <span className="text-accent font-bold text-xs">{s.icon}</span>
                 </div>
                 <div>
                   <h3 className="font-bold text-sm mb-2">{s.title}</h3>
-                  <p className="font-mono text-[10px] text-[#94A3B8] leading-relaxed">{s.desc}</p>
+                  <p className="text-sub leading-relaxed">{s.desc}</p>
                 </div>
               </div>
             </div>
@@ -182,23 +158,21 @@ function WhyUsSection() {
   ];
   return (
     <section className="py-24 md:py-32">
-      <div className="max-w-[1400px] mx-auto px-6">
+      <div className="shell">
         <div className="grid lg:grid-cols-2 gap-16 items-start">
           <div>
-            <div className="section-chip mb-4">WHY PUREFLOW</div>
-            <h2 className="text-[clamp(2rem,4vw,3rem)] font-bold mb-6">The <span className="metallic-text">Filtration</span> Specialists</h2>
-            <p className="font-mono text-sm text-[#94A3B8] leading-relaxed mb-8 max-w-[480px]">
-              WHEN GRAINGER, MCMASTER-CARR, AND GLOBAL EPCS NEED INDUSTRIAL STRAINERS, THEY SOURCE FROM WENZHOU. PUREFLOW IS THE MANUFACTURER BEHIND THE BRANDS.
+            <h2 className="text-[clamp(2rem,4vw,3rem)] font-bold mb-6">Filtration specialists, not a general valve shop</h2>
+            <p className="text-body leading-relaxed mb-8 max-w-[480px]">
+              When global distributors and EPCs need industrial strainers, they source from Wenzhou. Pureflow is the manufacturer behind the brands.
             </p>
-            <Link href="/contact" className="btn-tech btn-primary">TALK TO AN ENGINEER &rarr;</Link>
+            <Link href="/contact" className="btn-tech btn-primary">Talk to an engineer</Link>
           </div>
           <div className="space-y-3">
             {reasons.map((r, i) => (
               <div key={r.title} className="card-tech flex gap-4">
-                <div className="font-mono text-[#06B6D4] font-bold text-sm shrink-0 mt-0.5">{`0${i + 1}`}</div>
                 <div>
                   <h3 className="font-bold text-sm mb-1">{r.title}</h3>
-                  <p className="font-mono text-[10px] text-[#94A3B8] leading-relaxed">{r.desc}</p>
+                  <p className="text-sub leading-relaxed">{r.desc}</p>
                 </div>
               </div>
             ))}
@@ -212,13 +186,12 @@ function WhyUsSection() {
 function IndustryGrid() {
   const industries = ["CHEMICAL PLANTS", "OIL REFINERIES", "WATER TREATMENT", "PULP & PAPER", "MINING & MINERALS", "POWER GENERATION", "PHARMACEUTICAL", "FOOD & BEVERAGE"];
   return (
-    <section className="py-24 border-t border-[#94A3B8]/10">
-      <div className="max-w-[1400px] mx-auto px-6">
-        <div className="section-chip mb-8">INDUSTRIES SERVED</div>
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-px bg-[#94A3B8]/10">
+    <section className="py-24 border-t border-subtle">
+      <div className="shell">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-px bg-accent/10">
           {industries.map((ind) => (
-            <div key={ind} className="bg-[#060B14] p-8 flex items-center justify-center text-center hover:bg-[#0B1320] transition-colors cursor-default group">
-              <span className="font-mono text-[10px] tracking-[0.15em] text-[#94A3B8] group-hover:text-[#06B6D4] transition-colors">{ind}</span>
+            <div key={ind} className="bg-primary p-8 flex items-center justify-center text-center hover:bg-surface transition-colors cursor-default group">
+              <span className="text-sub tracking-[0.15em] text-sub group-hover:text-accent transition-colors">{ind}</span>
             </div>
           ))}
         </div>
@@ -229,25 +202,23 @@ function IndustryGrid() {
 
 function CTASection() {
   return (
-    <section className="py-24 md:py-32 border-t border-[#94A3B8]/10 relative">
-      <div className="absolute inset-0 bg-[#0B1320]/50" />
-      <div className="max-w-[1400px] mx-auto px-6 text-center relative z-10">
-        <div className="section-chip inline-flex mb-6">INITIATE RFQ</div>
+    <section className="py-24 md:py-32 border-t border-subtle relative">
+      <div className="absolute inset-0 bg-surface/50" />
+      <div className="shell text-center relative z-10">
         <h2 className="text-[clamp(2rem,5vw,3.5rem)] font-bold mb-6 max-w-[800px] mx-auto">
           Need a <span className="metallic-text">Custom Strainer</span> Configuration?
         </h2>
-        <p className="font-mono text-sm text-[#94A3B8] max-w-[500px] mx-auto mb-10">
-          SEND YOUR P&ID OR SPECIFICATION. OUR ENGINEERS WILL PROVIDE A COMPLETE TECHNICAL PROPOSAL WITH 3D MODELS, MATERIAL CERTIFICATIONS, AND PRICING WITHIN 48 HOURS.
+        <p className="text-body max-w-[500px] mx-auto mb-10">
+          Send your P&ID or datasheet. Our engineers return a technical proposal with 3D models, material certificates, and pricing within 48 hours.
         </p>
         <div className="flex flex-wrap justify-center gap-4">
-          <Link href="/contact" className="btn-tech btn-primary glow-pulse">REQUEST TECHNICAL PROPOSAL &rarr;</Link>
-          <a href={`mailto:${companyInfo.email}`} className="btn-tech">{companyInfo.email}</a>
+          <Link href="/contact" className="btn-tech btn-primary ">Request a technical proposal</Link>
         </div>
-        <div className="mt-16 inline-flex flex-wrap gap-6 px-8 py-4 card-tech">
+        <div className="mt-14 flex flex-wrap gap-x-10 gap-y-3 border-t border-subtle pt-5 text-sub">
           {[{ l: "TEL", v: companyInfo.phone }, { l: "WA", v: companyInfo.whatsapp }, { l: "GMT", v: "+8 (BEIJING)" }].map((i) => (
             <div key={i.l} className="flex items-center gap-2">
-              <span className="font-mono text-[9px] tracking-[0.2em] text-[#06B6D4]">[{i.l}]</span>
-              <span className="font-mono text-xs text-[#94A3B8]">{i.v}</span>
+              <span className="text-accent">{i.l}</span>
+              <span className="text-sub">{i.v}</span>
             </div>
           ))}
         </div>

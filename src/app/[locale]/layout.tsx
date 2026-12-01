@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Inter, Space_Grotesk } from "next/font/google";
 import { notFound } from "next/navigation";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import { setRequestLocale, getMessages } from "next-intl/server";
@@ -41,6 +42,11 @@ export const metadata: Metadata = {
   // themselves duplicates of the homepage. Each page sets its own via
   // src/lib/page-metadata.ts.
 };
+
+// Two families only: architectural display for headings, precise grotesk for
+// everything else (tabular numerals replace the old monospace third family).
+const displayFont = Space_Grotesk({ subsets: ["latin"], variable: "--font-display", display: "swap" });
+const bodyFont = Inter({ subsets: ["latin"], variable: "--font-body", display: "swap" });
 
 const orgSchema = buildOrganizationSchema({
   name: "PUREFLOW INDUSTRIAL",
@@ -99,13 +105,13 @@ export default async function LocaleLayout({
   setRequestLocale(locale);
   const messages = await getMessages();
   return (
-    <html lang={locale} className="dark">
+    <html lang={locale} className={`dark ${displayFont.variable} ${bodyFont.variable}`}>
       <head>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: renderJSONLD(orgSchema) }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: renderJSONLD(websiteSchema) }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: renderJSONLD(generalFAQSchema) }} />
       </head>
-      <body className="bg-[#060B14] text-[#E2E8F0] antialiased">
+      <body className="bg-primary text-primary antialiased">
         <NextIntlClientProvider messages={messages}>
           <Navbar />
           {children}

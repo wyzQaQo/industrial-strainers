@@ -19,7 +19,7 @@
  * system so the blocks drop into any of the sites unchanged.
  *
  * Palette note: this site has no shadcn token layer — the accent is cyan
- * (#06B6D4, --accent in globals.css), muted text is #94A3B8 (--fg-secondary)
+ * (--accent), muted text is var(--fg-secondary)
  * and foreground is #E2E8F0 (--fg-primary). Classes below use those literal
  * values, matching the rest of the components.
  */
@@ -35,7 +35,7 @@ export function GeoAnswerLead({ children }: GeoAnswerLeadProps) {
   return (
     <p
       data-geo="answer-lead"
-      className="text-lg leading-relaxed text-[#94A3B8]"
+      className="text-lg leading-relaxed text-sub"
     >
       {children}
     </p>
@@ -58,14 +58,14 @@ export function GeoSpecTable({ caption, rows }: GeoSpecTableProps) {
       <caption className="sr-only">{caption}</caption>
       <tbody>
         {rows.map((row) => (
-          <tr key={row.label} className="border-b border-[#94A3B8]/10 last:border-0">
+          <tr key={row.label} className="border-b border-subtle last:border-0">
             <th
               scope="row"
-              className="py-2 pr-4 text-left font-medium text-[#94A3B8] align-top"
+              className="py-2 pr-4 text-left font-medium text-sub align-top"
             >
               {row.label}
             </th>
-            <td className="py-2 text-[#E2E8F0]">{row.value}</td>
+            <td className="py-2 text-primary">{row.value}</td>
           </tr>
         ))}
       </tbody>
@@ -89,14 +89,14 @@ export function GeoUseCases({ items }: GeoUseCasesProps) {
     <ul data-geo="use-cases" className="space-y-3">
       {items.map((item) => (
         <li key={item.scenario} className="flex gap-3">
-          <span aria-hidden="true" className="text-[#06B6D4]">
+          <span aria-hidden="true" className="text-accent">
             &bull;
           </span>
           <span>
-            <strong className="font-semibold text-[#E2E8F0]">
+            <strong className="font-semibold text-primary">
               {item.scenario}:
             </strong>{" "}
-            <span className="text-[#94A3B8]">{item.detail}</span>
+            <span className="text-sub">{item.detail}</span>
           </span>
         </li>
       ))}
@@ -132,26 +132,26 @@ export function GeoComparison({
     <table data-geo="comparison" className="w-full text-sm">
       <caption className="sr-only">{caption}</caption>
       <thead>
-        <tr className="border-b border-[#94A3B8]/10">
-          <th scope="col" className="py-2 pr-4 text-left font-medium text-[#94A3B8]">
+        <tr className="border-b border-subtle">
+          <th scope="col" className="py-2 pr-4 text-left font-medium text-sub">
             &nbsp;
           </th>
-          <th scope="col" className="py-2 pr-4 text-left font-semibold text-[#06B6D4]">
+          <th scope="col" className="py-2 pr-4 text-left font-semibold text-accent">
             {oursLabel}
           </th>
-          <th scope="col" className="py-2 text-left font-medium text-[#94A3B8]">
+          <th scope="col" className="py-2 text-left font-medium text-sub">
             {alternativeLabel}
           </th>
         </tr>
       </thead>
       <tbody>
         {rows.map((row) => (
-          <tr key={row.dimension} className="border-b border-[#94A3B8]/10 last:border-0">
-            <th scope="row" className="py-2 pr-4 text-left font-medium text-[#94A3B8] align-top">
+          <tr key={row.dimension} className="border-b border-subtle last:border-0">
+            <th scope="row" className="py-2 pr-4 text-left font-medium text-sub align-top">
               {row.dimension}
             </th>
-            <td className="py-2 pr-4 text-[#E2E8F0] align-top">{row.ours}</td>
-            <td className="py-2 text-[#94A3B8] align-top">{row.alternative}</td>
+            <td className="py-2 pr-4 text-primary align-top">{row.ours}</td>
+            <td className="py-2 text-sub align-top">{row.alternative}</td>
           </tr>
         ))}
       </tbody>

@@ -18,7 +18,7 @@ export const companyInfo = {
 
 export const stats = [
   { value: 20, suffix: "+", label: "Years Manufacturing" },
-  { value: 25000, suffix: "㎡", label: "Production Facility" },
+  { value: 25, suffix: "k㎡", label: "Production Facility" },
   { value: 300, suffix: "+", label: "Global Clients" },
   { value: 99.7, suffix: "%", label: "Quality Pass Rate" },
 ];

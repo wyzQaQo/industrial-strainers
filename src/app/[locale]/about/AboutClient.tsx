@@ -5,15 +5,15 @@ import { stats } from "@/data/navigation";
 export default function AboutPage() {
   return (
     <main className="overflow-x-hidden w-full max-w-full relative z-10">
-      <section className="min-h-[40vh] flex items-center border-b border-[#94A3B8]/10">
-        <div className="max-w-[1400px] mx-auto px-6 pt-32 pb-16 w-full">
-          <div className="section-chip mb-4">ABOUT PUREFLOW</div>
+      <section className="min-h-[40vh] flex items-center border-b border-subtle">
+        <div className="shell pt-32 pb-16">
+          <div className="text-label mb-4">ABOUT PUREFLOW</div>
           <h1 className="text-[clamp(2rem,5vw,3.5rem)] font-bold mb-4">Precision <span className="metallic-text">Filtration</span> Manufacturing</h1>
-          <p className="font-mono text-sm text-[#94A3B8] max-w-[600px]">20+ YEARS SPECIALIZED IN INDUSTRIAL STRAINERS AND WEDGE WIRE SCREENS. BASED IN WENZHOU — THE GLOBAL VALVE AND PIPE FITTING MANUFACTURING CAPITAL.</p>
+          <p className="text-body max-w-[600px]">20+ YEARS SPECIALIZED IN INDUSTRIAL STRAINERS AND WEDGE WIRE SCREENS. BASED IN WENZHOU — THE GLOBAL VALVE AND PIPE FITTING MANUFACTURING CAPITAL.</p>
         </div>
       </section>
-      <section className="border-b border-[#94A3B8]/10 bg-[#0B1320]">
-        <div className="max-w-[1400px] mx-auto px-6 py-12">
+      <section className="border-b border-subtle bg-surface">
+        <div className="shell py-12">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
             {stats.map((s) => (
               <div key={s.label} className="text-center">
@@ -25,24 +25,24 @@ export default function AboutPage() {
         </div>
       </section>
       <section id="factory" className="py-24">
-        <div className="max-w-[1400px] mx-auto px-6">
+        <div className="shell">
           <div className="grid lg:grid-cols-2 gap-16 items-center">
             <div>
-              <div className="section-chip mb-4">MANUFACTURING</div>
+              <div className="text-label mb-4">MANUFACTURING</div>
               <h2 className="text-3xl font-bold mb-6">Wenzhou <span className="metallic-text">Production</span> Facility</h2>
-              <div className="space-y-4 font-mono text-sm text-[#94A3B8]">
+              <div className="space-y-4 text-body">
                 <p>OUR 25,000 SQM FACILITY HOUSES INVESTMENT CASTING, CNC MACHINING, WEDGE WIRE WELDING, AND HYDROSTATIC TESTING — ALL UNDER ONE ROOF.</p>
                 <div className="grid grid-cols-2 gap-2 mt-6">
                   {["Investment Casting", "5-Axis CNC Machining", "Robotic Wedge Welding", "Hydrostatic Test Bay", "PMI Spectrometer", "CMM Inspection", "NDE (PT/RT/UT)", "Assembly & FAT"].map((i) => (
-                    <div key={i} className="flex items-center gap-2 bg-[#060B14] p-3 border border-[#94A3B8]/5">
-                      <span className="text-[#06B6D4] font-mono text-[10px]">&gt;</span>
-                      <span className="font-mono text-[10px] tracking-[0.05em]">{i.toUpperCase()}</span>
+                    <div key={i} className="flex items-center gap-2 bg-primary p-3 border border-subtle">
+                      <span className="text-accent text-sub">&gt;</span>
+                      <span className="text-sub tracking-[0.05em]">{i.toUpperCase()}</span>
                     </div>
                   ))}
                 </div>
               </div>
             </div>
-            <div className="border border-[#94A3B8]/10 overflow-hidden">
+            <div className="border border-subtle overflow-hidden">
               <img src="https://picsum.photos/seed/cnc-machining/800/600" alt="CNC Manufacturing" className="w-full h-[400px] object-cover opacity-60" />
             </div>
           </div>
@@ -50,9 +50,9 @@ export default function AboutPage() {
       </section>
 
       {/* Internal Links */}
-      <section className="py-24 bg-[#0B1320] border-t border-[#94A3B8]/10">
-        <div className="max-w-[1400px] mx-auto px-6">
-          <div className="section-chip mb-8">EXPLORE OUR FILTRATION PRODUCTS</div>
+      <section className="py-24 bg-surface border-t border-subtle">
+        <div className="shell">
+          <div className="text-label mb-8">EXPLORE OUR FILTRATION PRODUCTS</div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             {[
               { title: "Duplex Strainers", desc: "316L stainless steel continuous-flow filtration. 1\"-24\" ANSI/DIN flanged. 150#-600# rated. Quick-switch diverter valve for zero-downtime cleaning.", href: "/products" },
@@ -60,9 +60,9 @@ export default function AboutPage() {
               { title: "Custom Filtration Skids", desc: "Engineered skid-mounted packages with strainers, valves, instrumentation, and controls. FAT tested. PLC integration ready.", href: "/products" },
             ].map((link) => (
               <Link key={link.title} href={link.href} className="card-tech group">
-                <h3 className="font-bold text-sm mb-2 group-hover:text-[#06B6D4] transition-colors">{link.title}</h3>
-                <p className="font-mono text-[10px] text-[#94A3B8] leading-relaxed mb-3">{link.desc}</p>
-                <span className="font-mono text-[9px] tracking-[0.15em] text-[#06B6D4] group-hover:translate-x-1 transition-transform inline-block">VIEW SPECIFICATIONS &rarr;</span>
+                <h3 className="font-bold text-sm mb-2 group-hover:text-accent transition-colors">{link.title}</h3>
+                <p className="text-sub leading-relaxed mb-3">{link.desc}</p>
+                <span className="text-sub tracking-[0.15em] text-accent group-hover:translate-x-1 transition-transform inline-block">VIEW SPECIFICATIONS &rarr;</span>
               </Link>
             ))}
           </div>
@@ -71,8 +71,8 @@ export default function AboutPage() {
 
       {/* FAQ */}
       <section className="py-24">
-        <div className="max-w-[900px] mx-auto px-6">
-          <div className="section-chip mb-4">FAQ</div>
+        <div className="shell max-w-[900px]">
+          <div className="text-label mb-4">FAQ</div>
           <h2 className="text-[clamp(1.5rem,3vw,2.5rem)] font-bold mb-12">Industrial Filtration <span className="metallic-text">FAQ</span></h2>
           <div className="space-y-4">
             {[
@@ -83,11 +83,11 @@ export default function AboutPage() {
               { q: "What flange standards do your strainers support?", a: "We manufacture to all major international flange standards: ANSI/ASME B16.5 (Class 150-2500), DIN EN 1092-1 (PN10-PN400), JIS B2220 (5K-63K), and BS 4504. Custom flange drilling for non-standard bolt patterns is available. All flanges are full-face raised face (RF) as standard, with RTJ (Ring Type Joint) available for Class 900 and above." },
             ].map((faq, i) => (
               <details key={i} className="card-tech cursor-pointer group">
-                <summary className="font-bold text-sm py-2 list-none flex justify-between items-center group-hover:text-[#06B6D4] transition-colors">
+                <summary className="font-bold text-sm py-2 list-none flex justify-between items-center group-hover:text-accent transition-colors">
                   {faq.q}
-                  <span className="font-mono text-[#06B6D4] text-lg ml-4 shrink-0">+</span>
+                  <span className="text-accent text-lg ml-4 shrink-0">+</span>
                 </summary>
-                <p className="font-mono text-[10px] text-[#94A3B8] leading-relaxed mt-3 pt-3 border-t border-[#94A3B8]/10">{faq.a}</p>
+                <p className="text-sub leading-relaxed mt-3 pt-3 border-t border-subtle">{faq.a}</p>
               </details>
             ))}
           </div>

@@ -3,150 +3,154 @@
 /* ============================================
    PRECISION ENGINEERING DESIGN SYSTEM
    Industrial Duplex Strainers & Wedge Wire Screens
+   Redesigned per Gemini frontend-design + react-bits patterns
    ============================================ */
 :root {
-  --bg-primary: #060B14;
-  --bg-surface: #0B1320;
-  --bg-elevated: #101928;
-  --fg-primary: #E2E8F0;
-  --fg-secondary: #94A3B8;
-  --fg-muted: #475569;
-  --accent: #06B6D4;
-  --accent-glow: #22D3EE;
-  --accent-alt: #3B82F6;
-  --border: rgba(148, 163, 184, 0.1);
-  --border-accent: rgba(6, 182, 212, 0.3);
-  --metallic: linear-gradient(135deg, #94A3B8 0%, #E2E8F0 50%, #64748B 100%);
+  --bg-primary: #071018;
+  --bg-surface: #0d1926;
+  --bg-elevated: #142336;
+  --fg-primary: #eef4f8;
+  --fg-secondary: #a8bdcc;
+  --fg-muted: #7b93a6;
+  --accent: #1ec8d6;
+  --accent-glow: #67e8f9;
+  --accent-alt: #4d8dff;
+  --border: rgba(168, 189, 204, 0.16);
+  --border-accent: rgba(30, 200, 214, 0.4);
+  --metallic: linear-gradient(115deg, #eef4f8 0%, #9fb6c6 45%, #ffffff 70%, #7b93a6 100%);
+  --font-display: var(--font-display, "Space Grotesk", sans-serif);
+  --font-body: var(--font-body, Inter, sans-serif);
 }
 
-/* Keep the reset in the base layer so Tailwind utilities (mx-auto, px-6, ...) win. */
 @layer base {
   *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
   html { scroll-behavior: smooth; background: var(--bg-primary); color: var(--fg-primary); }
-  body { background: var(--bg-primary); overflow-x: hidden; min-height: 100dvh; }
+  body {
+    background: var(--bg-primary);
+    color: var(--fg-primary);
+    font-family: var(--font-body);
+    overflow-x: hidden;
+    min-height: 100dvh;
+  }
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.03em;
+    font-weight: 600;
+    line-height: 1.05;
+  }
 }
 
-/* Grid overlay */
+/* Technical grid atmosphere: quiet enough to stay behind content */
 body::before {
   content: "";
   position: fixed;
-  top: 0; left: 0;
-  width: 100%; height: 100%;
-  pointer-events: none; z-index: 0;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
   background-image:
-    linear-gradient(rgba(6, 182, 212, 0.03) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(6, 182, 212, 0.03) 1px, transparent 1px);
-  background-size: 80px 80px;
+    linear-gradient(rgba(30, 200, 214, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(30, 200, 214, 0.035) 1px, transparent 1px);
+  background-size: 96px 96px;
 }
 
-/* Metallic accent text */
+/* Shared layout container: centered, with responsive gutters */
+.shell { width: 100%; max-width: 1400px; margin-inline: auto; padding-inline: clamp(1.25rem, 5vw, 4rem); }
+
+/* Typography scale: 3 body steps below the hero (h1/h2 display exempt in spirit) */
+.text-body { font-size: 0.9375rem; line-height: 1.7; color: var(--fg-secondary); }
+.text-sub { font-size: 0.8125rem; line-height: 1.6; color: var(--fg-muted); }
+.text-label { font-size: 0.8125rem; letter-spacing: 0.08em; color: var(--accent); font-weight: 600; }
 .metallic-text {
   background: var(--metallic);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
 }
+.lead-copy { font-size: 1rem; line-height: 1.65; color: var(--fg-secondary); max-width: 60ch; }
+.nums { font-variant-numeric: tabular-nums; }
+.text-primary { color: var(--fg-primary); }
+.text-muted { color: var(--fg-muted); }
+.text-accent { color: var(--accent); }
+.hover\:text-accent:hover { color: var(--accent); }
+.bg-primary { background: var(--bg-primary); }
+.bg-surface { background: var(--bg-surface); }
+.bg-accent { background: var(--accent); }
+.from-primary { --tw-gradient-from: var(--bg-primary); --tw-gradient-to: color-mix(in oklab, var(--bg-primary) 0%, transparent); }
+.from-surface { --tw-gradient-from: var(--bg-surface); --tw-gradient-to: color-mix(in oklab, var(--bg-surface) 0%, transparent); }
+.border-subtle { border-color: var(--border); }
+.border-accent { border-color: var(--border-accent); }
+.hero-texture { background: linear-gradient(90deg, rgba(7,16,24,0.94) 0%, rgba(7,16,24,0.72) 55%, rgba(7,16,24,0.4) 100%); }
+.bg-accent\/10 { background-color: color-mix(in oklab, var(--accent) 10%, transparent); }
+.bg-primary\/90 { background-color: color-mix(in oklab, var(--bg-primary) 90%, transparent); }
+.bg-primary\/95 { background-color: color-mix(in oklab, var(--bg-primary) 95%, transparent); }
+.bg-primary\/85 { background-color: color-mix(in oklab, var(--bg-primary) 85%, transparent); }
+.bg-primary\/80 { background-color: color-mix(in oklab, var(--bg-primary) 80%, transparent); }
+.bg-primary\/60 { background-color: color-mix(in oklab, var(--bg-primary) 60%, transparent); }
+.bg-surface\/50 { background-color: color-mix(in oklab, var(--bg-surface) 50%, transparent); }
+.bg-surface\/95 { background-color: color-mix(in oklab, var(--bg-surface) 95%, transparent); }
+.hover\:border-accent:hover { border-color: var(--border-accent); }
 
-/* Section label */
-.section-chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  font-size: 0.65rem;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: var(--accent);
-  padding: 0.4rem 0.8rem;
-  border: 1px solid var(--border-accent);
-  background: rgba(6, 182, 212, 0.05);
-  font-family: monospace;
-}
-
-/* Button - Technical */
+/* Buttons: one clear path, explicit transitions, no idle glow loop */
 .btn-tech {
   display: inline-flex;
   align-items: center;
-  gap: 0.75rem;
-  padding: 0.875rem 2rem;
-  font-size: 0.75rem;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 0.85rem 1.6rem;
+  font-size: 0.8125rem;
   font-weight: 600;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  background: transparent;
   border: 1px solid var(--border);
   color: var(--fg-primary);
   cursor: pointer;
-  transition: all 0.3s ease;
-  position: relative;
-  overflow: hidden;
+  transition: border-color 180ms cubic-bezier(0.22, 1, 0.36, 1), background-color 180ms cubic-bezier(0.22, 1, 0.36, 1), color 180ms cubic-bezier(0.22, 1, 0.36, 1), transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
 }
-.btn-tech::after {
-  content: "";
-  position: absolute;
-  bottom: 0; left: 0;
-  width: 0; height: 2px;
-  background: var(--accent);
-  transition: width 0.3s ease;
-}
-.btn-tech:hover { border-color: var(--accent); }
-.btn-tech:hover::after { width: 100%; }
-.btn-tech.btn-primary {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: #060B14;
-  font-weight: 700;
-}
+.btn-tech:hover { border-color: var(--accent); transform: translateY(-1px); }
+.btn-tech:focus-visible { outline: 2px solid var(--accent-glow); outline-offset: 3px; }
+.btn-tech.btn-primary { background: var(--accent); border-color: var(--accent); color: #06121a; }
 .btn-tech.btn-primary:hover { background: var(--accent-glow); border-color: var(--accent-glow); }
+.btn-text {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--accent);
+  transition: gap 180ms cubic-bezier(0.22, 1, 0.36, 1), color 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.btn-text:hover { gap: 0.7rem; color: var(--accent-glow); }
 
-/* Card - Technical */
+/* Cards: surface tint + hairline dividers, never nested boxes */
 .card-tech {
   background: var(--bg-surface);
   border: 1px solid var(--border);
-  padding: 2rem;
-  transition: all 0.3s ease;
+  padding: 1.75rem;
+  transition: border-color 180ms cubic-bezier(0.22, 1, 0.36, 1), transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
   position: relative;
 }
 .card-tech::before {
   content: "";
   position: absolute;
-  top: 0; left: 0;
-  width: 100%; height: 1px;
+  inset: 0 auto auto 0;
+  width: 100%;
+  height: 1px;
   background: linear-gradient(90deg, transparent, var(--accent), transparent);
   opacity: 0;
-  transition: opacity 0.3s ease;
+  transition: opacity 180ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 .card-tech:hover { border-color: var(--border-accent); transform: translateY(-2px); }
 .card-tech:hover::before { opacity: 1; }
 
-/* Typography */
-h1, h2, h3 { letter-spacing: -0.02em; line-height: 1.1; font-weight: 700; }
+/* react-bits FadeContent-inspired scroll reveal, no runtime dependency */
+.reveal { opacity: 0; transform: translateY(24px); transition: opacity 520ms cubic-bezier(0.22, 1, 0.36, 1), transform 520ms cubic-bezier(0.22, 1, 0.36, 1); }
+.reveal.is-visible { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+  .btn-tech, .btn-text, .card-tech { transition: none; }
+}
 
-/* Selection */
-::selection { background: var(--accent); color: #060B14; }
-
-::-webkit-scrollbar { width: 4px; }
+::selection { background: var(--accent); color: #06121a; }
+::-webkit-scrollbar { width: 6px; }
 ::-webkit-scrollbar-track { background: var(--bg-primary); }
 ::-webkit-scrollbar-thumb { background: var(--border); }
 ::-webkit-scrollbar-thumb:hover { background: var(--accent); }
-
-/* Glow pulse */
-@keyframes glow-pulse {
-  0%, 100% { box-shadow: 0 0 0 0 rgba(6, 182, 212, 0.3); }
-  50% { box-shadow: 0 0 20px 5px rgba(6, 182, 212, 0); }
-}
-.glow-pulse { animation: glow-pulse 2s infinite; }
-
-/* Data row */
-.data-label {
-  font-family: monospace;
-  font-size: 0.6rem;
-  letter-spacing: 0.2em;
-  color: var(--fg-muted);
-  text-transform: uppercase;
-}
-.data-value {
-  font-family: monospace;
-  font-size: 0.85rem;
-  font-weight: 700;
-  color: var(--fg-primary);
-}

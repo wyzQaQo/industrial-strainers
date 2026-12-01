@@ -90,21 +90,21 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
         />
       ))}
 
-      <section className="border-b border-[#94A3B8]/10">
-        <div className="max-w-[1400px] mx-auto px-6 pt-32 pb-16 w-full">
-          <nav aria-label="Breadcrumb" className="font-mono text-[10px] text-[#475569] mb-6 flex flex-wrap gap-2">
-            <Link href="/" className="hover:text-[#06B6D4] transition-colors">
+      <section className="border-b border-subtle">
+        <div className="shell pt-32 pb-16">
+          <nav aria-label="Breadcrumb" className="text-sub mb-6 flex flex-wrap gap-2">
+            <Link href="/" className="hover:text-accent transition-colors">
               HOME
             </Link>
             <span aria-hidden="true">/</span>
-            <Link href="/products" className="hover:text-[#06B6D4] transition-colors">
+            <Link href="/products" className="hover:text-accent transition-colors">
               PRODUCTS
             </Link>
             <span aria-hidden="true">/</span>
-            <span className="text-[#94A3B8]">{product.category.toUpperCase()}</span>
+            <span className="text-sub">{product.category.toUpperCase()}</span>
           </nav>
 
-          <div className="section-chip mb-4">{section ? section.title.toUpperCase() : "PRODUCT"}</div>
+          <div className="text-label mb-4">{section ? section.title.toUpperCase() : "PRODUCT"}</div>
           <h1 className="text-[clamp(2rem,5vw,3.5rem)] font-bold mb-6 max-w-[900px]">
             {product.h1}
           </h1>
@@ -125,10 +125,10 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
         </div>
       </section>
 
-      <section className="py-16 border-b border-[#94A3B8]/10" aria-labelledby="product-overview">
-        <div className="max-w-[1400px] mx-auto px-6">
+      <section className="py-16 border-b border-subtle" aria-labelledby="product-overview">
+        <div className="shell">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
-            <div className="border border-[#94A3B8]/10 overflow-hidden">
+            <div className="border border-subtle overflow-hidden">
               <img
                 src={product.image}
                 alt={`${product.h1} — ${product.material}`}
@@ -137,14 +137,14 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
             </div>
             <div>
               <h2 id="product-overview" className="text-2xl font-bold mb-3">Product Overview</h2>
-              <p className="font-mono text-xs text-[#06B6D4] mb-6 tracking-[0.1em]">{product.tag}</p>
-              <p className="font-mono text-sm text-[#94A3B8] leading-relaxed mb-8">
+              <p className="text-sub text-accent mb-6 tracking-[0.1em]">{product.tag}</p>
+              <p className="text-body leading-relaxed mb-8">
                 {product.description}
               </p>
               <h3 className="data-label mb-3">KEY DIMENSIONS</h3>
               <div className="grid grid-cols-2 gap-1">
                 {product.specs.slice(0, 4).map((spec) => (
-                  <div key={spec.label} className="bg-[#060B14] p-3 border border-[#94A3B8]/5">
+                  <div key={spec.label} className="bg-primary p-3 border border-subtle">
                     <div className="data-label mb-1">{spec.label}</div>
                     <div className="data-value !text-[11px]">{spec.value}</div>
                   </div>
@@ -156,9 +156,9 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
       </section>
 
       {/* GEO module 1 — use cases */}
-      <section className="py-16 border-b border-[#94A3B8]/10" aria-labelledby="geo-use-cases">
-        <div className="max-w-[1400px] mx-auto px-6">
-          <div className="section-chip mb-4">APPLICATIONS</div>
+      <section className="py-16 border-b border-subtle" aria-labelledby="geo-use-cases">
+        <div className="shell">
+          <div className="text-label mb-4">APPLICATIONS</div>
           <h2 id="geo-use-cases" className="text-[clamp(1.5rem,3vw,2.5rem)] font-bold mb-8">
             Where It Is Used
           </h2>
@@ -170,7 +170,7 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
             {product.applications.map((application) => (
               <li
                 key={application}
-                className="font-mono text-[10px] tracking-[0.1em] text-[#94A3B8] border border-[#94A3B8]/10 px-3 py-1.5"
+                className="text-sub tracking-[0.1em] text-sub border border-subtle px-3 py-1.5"
               >
                 {application.toUpperCase()}
               </li>
@@ -180,9 +180,9 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
       </section>
 
       {/* GEO module 2 — spec table */}
-      <section className="py-16 border-b border-[#94A3B8]/10 bg-[#0B1320]" aria-labelledby="geo-specs">
-        <div className="max-w-[1400px] mx-auto px-6">
-          <div className="section-chip mb-4">TECHNICAL DATA</div>
+      <section className="py-16 border-b border-subtle bg-surface" aria-labelledby="geo-specs">
+        <div className="shell">
+          <div className="text-label mb-4">TECHNICAL DATA</div>
           <h2 id="geo-specs" className="text-[clamp(1.5rem,3vw,2.5rem)] font-bold mb-8">
             Core Parameters
           </h2>
@@ -196,9 +196,9 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
       </section>
 
       {/* GEO module 3 — comparison */}
-      <section className="py-16 border-b border-[#94A3B8]/10" aria-labelledby="geo-comparison">
-        <div className="max-w-[1400px] mx-auto px-6">
-          <div className="section-chip mb-4">SELECTION GUIDE</div>
+      <section className="py-16 border-b border-subtle" aria-labelledby="geo-comparison">
+        <div className="shell">
+          <div className="text-label mb-4">SELECTION GUIDE</div>
           <h2 id="geo-comparison" className="text-[clamp(1.5rem,3vw,2.5rem)] font-bold mb-8">
             {product.name} vs {product.comparison.alternativeLabel}
           </h2>
@@ -215,8 +215,8 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
 
       {/* Internal links */}
       <section className="py-16">
-        <div className="max-w-[1400px] mx-auto px-6">
-          <div className="section-chip mb-4">RELATED PRODUCTS</div>
+        <div className="shell">
+          <div className="text-label mb-4">RELATED PRODUCTS</div>
           <h2 className="text-2xl font-bold mb-8">Other Strainers and Screens</h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             {related.map((candidate) => (
@@ -225,20 +225,20 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
                 href={`/products/${candidate.slug}`}
                 className="card-tech group"
               >
-                <h3 className="font-bold text-sm mb-2 group-hover:text-[#06B6D4] transition-colors">
+                <h3 className="font-bold text-sm mb-2 group-hover:text-accent transition-colors">
                   {candidate.name}
                 </h3>
-                <p className="font-mono text-[10px] text-[#94A3B8] leading-relaxed mb-3">
+                <p className="text-sub leading-relaxed mb-3">
                   {candidate.description}
                 </p>
-                <span className="font-mono text-[9px] tracking-[0.15em] text-[#06B6D4] group-hover:translate-x-1 transition-transform inline-block">
+                <span className="text-sub tracking-[0.15em] text-accent group-hover:translate-x-1 transition-transform inline-block">
                   VIEW {candidate.name} SPECIFICATIONS &rarr;
                 </span>
               </Link>
             ))}
           </div>
-          <p className="mt-10 font-mono text-[10px] text-[#475569]">
-            <Link href="/products" className="hover:text-[#06B6D4] transition-colors">
+          <p className="mt-10 text-sub">
+            <Link href="/products" className="hover:text-accent transition-colors">
               &larr; BACK TO THE FULL STRAINER CATALOGUE
             </Link>
           </p>

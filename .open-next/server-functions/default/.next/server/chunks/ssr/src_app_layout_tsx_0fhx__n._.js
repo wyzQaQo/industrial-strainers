@@ -1,3 +1,0 @@
-module.exports=[27572,a=>{"use strict";a.s(["default",0,function({children:a}){return a},"metadata",0,{title:"PUREFLOW INDUSTRIAL | Duplex Strainers & Wedge Wire Screens Manufacturer",description:"316L stainless steel industrial duplex basket strainers, wedge wire screens, Y-type strainers, and custom filtration skids. API 6D & PED certified."}])},50645,a=>{a.n(a.i(27572))}];
-
-//# sourceMappingURL=src_app_layout_tsx_0fhx__n._.js.map

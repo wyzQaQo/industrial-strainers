@@ -10,8 +10,10 @@ export default function Navbar() {
   const [m, setM] = useState(false);
   useEffect(() => { const h = () => setScrolled(window.scrollY > 20); window.addEventListener("scroll", h); return () => window.removeEventListener("scroll", h); }, []);
 
+  // navLinks holds labels for every entry, including /about#… anchors that
+  // used to fall through to "Home". Keep one compact, distinct menu line.
   const label = (href: string) =>
-    href === "/products" ? t("products") : href === "/about" ? t("about") : href === "/contact" ? t("contact") : t("home");
+    navLinks.find((l) => l.href === href)?.label ?? t("home");
 
   return (
     <header className={`fixed top-0 left-0 right-0 z-50 transition-colors duration-200 ${scrolled ? "bg-primary/90 backdrop-blur border-b border-subtle" : "bg-transparent"}`} style={{ height: "72px" }}>

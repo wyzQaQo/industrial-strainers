@@ -1,10 +1,9 @@
 "use client";
 import { Link } from "@/i18n/navigation";
-import { useTranslations } from "next-intl";
 import { companyInfo, navLinks } from "@/data/navigation";
 
 export default function Footer() {
-  const t = useTranslations('nav');
+  
   return (
     <footer className="border-t border-subtle relative z-10">
       <div className="shell py-16">
@@ -23,7 +22,7 @@ export default function Footer() {
           </div>
           <div>
             <p className="text-sub tracking-[0.2em] text-muted uppercase mb-4">NAVIGATION</p>
-            <div className="space-y-2">{navLinks.map((l) => <Link key={l.href} href={l.href} className="block text-sub hover:text-accent transition-colors">{l.href === '/' ? t('home') : l.href === '/products' ? t('products') : l.href === '/about' ? t('about') : t('contact')}</Link>)}</div>
+            <div className="space-y-2">{navLinks.map((l) => <Link key={l.href} href={l.href} className="block text-sub hover:text-accent transition-colors">{l.label}</Link>)}</div>
           </div>
           <div>
             <p className="text-sub tracking-[0.2em] text-muted uppercase mb-4">CONTACT</p>

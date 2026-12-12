@@ -80,7 +80,7 @@ export const products: Product[] = [
     name: "316L DUPLEX BASKET STRAINER",
     tag: '2" ANSI 150# FLANGED',
     description:
-      "Continuous-flow duplex design. Quick-switch diverter valve. Investment cast 316L body. Perforated screen 0.5-6mm.",
+      "Industrial pipeline basket strainer with continuous-flow duplex design, quick-switch diverter valve, investment cast 316L body and perforated screen for 0.5-6mm solids.",
     specs: [
       { label: "BODY", value: "SS316L CF8M" },
       { label: "SIZE", value: '2"-24"' },
@@ -91,7 +91,7 @@ export const products: Product[] = [
       { label: "DESIGN CODE", value: "API 6D / PED 2014/68/EU Module H" },
       { label: "TEST", value: "Hydrostatic shell test at 1.5x rated pressure" },
     ],
-    image: "https://picsum.photos/seed/strainer-316l/800/600",
+    image: "/images/products/316l-duplex-basket-strainer.webp",
     section: "strainer-range",
     h1: '316L Duplex Basket Strainer — ANSI 150# Flanged',
     category: "Duplex Basket Strainers",
@@ -100,12 +100,15 @@ export const products: Product[] = [
       "316L duplex basket strainer",
       "ANSI 150# flanged duplex strainer",
       "continuous flow basket strainer",
+      "industrial pipeline basket strainer",
+      "flanged basket strainer",
+      "pipeline basket strainer",
       "duplex strainer manufacturer",
       "stainless steel duplex strainer price",
       "2 inch duplex basket strainer chemical plant",
     ],
     answerLead:
-      'The 316L duplex basket strainer is a two-chamber pipeline filter with an integral diverter valve, built in CF8M stainless steel for 2" to 24" ANSI flanged lines rated 150# to 600#. It serves chemical plants, refineries and water treatment plants that cannot stop flow to clean a screen.',
+      'The 316L duplex basket strainer is an industrial pipeline basket strainer: a two-chamber filter with an integral diverter valve, built in CF8M stainless steel for 2" to 24" ANSI flanged lines rated 150# to 600#. It serves chemical plants, refineries and water treatment plants that cannot stop flow to clean a screen.',
     useCases: [
       {
         scenario: "Chemical plants",
@@ -131,6 +134,11 @@ export const products: Product[] = [
         scenario: "Pulp and paper mills",
         detail:
           "Handles white-water and stock lines carrying fibre that blinds a basket quickly, so changeover happens several times per shift.",
+      },
+      {
+        scenario: "Flanged pipeline service",
+        detail:
+          "The flanged basket strainer format fits process piping where an industrial basket strainer must be isolated, opened and cleaned without stopping the parallel chamber.",
       },
     ],
     applications: [
@@ -209,7 +217,7 @@ export const products: Product[] = [
       { label: "TOLERANCE", value: "±0.05mm slot" },
       { label: "ENDS", value: "Open, flanged, threaded or closed cap" },
     ],
-    image: "https://picsum.photos/seed/wedge-screen/800/600",
+    image: "/images/products/wedge-wire-screen-element.webp",
     section: "screen-elements",
     h1: "Wedge Wire Screen Element — Continuous-Slot Vee-Wire Cylinder",
     category: "Wedge Wire Screen Elements",
@@ -315,7 +323,7 @@ export const products: Product[] = [
     name: "HIGH PRESSURE Y-STRAINER",
     tag: "CLASS 1500/2500 FORGED",
     description:
-      "Forged body for high pressure applications. Integral seat design. Blow-down connection for in-line cleaning.",
+      "Industrial pipeline Y-strainer with forged body for high-pressure applications. Integral seat design and blow-down connection support in-line cleaning.",
     specs: [
       { label: "BODY", value: "Forged SS316L" },
       { label: "SIZE", value: '1/2"-4"' },
@@ -326,13 +334,17 @@ export const products: Product[] = [
       { label: "CLEANING", value: "Blow-down port for in-line flushing" },
       { label: "TEST", value: "Hydrostatic shell test at 1.5x rated pressure" },
     ],
-    image: "https://picsum.photos/seed/y-strainer-hp/800/600",
+    image: "/images/products/high-pressure-y-strainer.webp",
     section: "strainer-range",
     h1: "High-Pressure Y-Strainer — Class 1500/2500 Forged Body",
     category: "Y-Type Strainers",
     material: "Forged SS316L stainless steel",
     keywords: [
       "high pressure Y-strainer",
+      "stainless steel y-strainer",
+      "industrial pipeline Y-strainer",
+      "pipeline Y strainer",
+      "flanged Y strainer",
       "Class 1500 Y-strainer",
       "Class 2500 forged strainer",
       "forged SS316L Y strainer",
@@ -340,7 +352,7 @@ export const products: Product[] = [
       "high pressure pipeline strainer supplier",
     ],
     answerLead:
-      'The high-pressure Y-strainer is a forged SS316L inline filter for 1/2" to 4" lines rated Class 1500 to 2500, with an integral seat and a blow-down port for in-line cleaning. It protects pumps, meters and control valves in steam, injection and hydroprocessing service where cast bodies are not permitted.',
+      'The high-pressure Y-strainer is a stainless steel Y-strainer and forged SS316L industrial pipeline filter for 1/2" to 4" lines rated Class 1500 to 2500, with an integral seat and a blow-down port for in-line cleaning. It protects pumps, meters and control valves in steam, injection and hydroprocessing service where cast bodies are not permitted.',
     useCases: [
       {
         scenario: "Power generation",
@@ -366,6 +378,11 @@ export const products: Product[] = [
         scenario: "Water treatment high-pressure RO",
         detail:
           "Reverse-osmosis feed and concentrate lines at 60-80 bar protect membranes and energy-recovery devices from debris.",
+      },
+      {
+        scenario: "Stainless steel pipeline service",
+        detail:
+          "A stainless steel Y-strainer protects compact process piping where a flanged or threaded inline screen must be cleaned through the blow-down connection.",
       },
     ],
     applications: [
@@ -443,7 +460,7 @@ export const products: Product[] = [
       { label: "BACKWASH", value: "Motorized brush or differential backflush cycle" },
       { label: "SIGNAL", value: "4-20mA / dry contact to plant SCADA" },
     ],
-    image: "https://picsum.photos/seed/auto-strainer/800/600",
+    image: "/images/products/automatic-self-cleaning-strainer.webp",
     section: "strainer-range",
     h1: "Automatic Self-Cleaning Strainer — Motorized Backwash",
     category: "Automatic Self-Cleaning Strainers",
@@ -561,7 +578,7 @@ export const products: Product[] = [
       { label: "CONFIGURATION", value: "Y-type, basket or duplex body" },
       { label: "TEST", value: "Hydrostatic shell test at 1.5x rated pressure" },
     ],
-    image: "https://picsum.photos/seed/hastelloy-strainer/800/600",
+    image: "/images/products/hastelloy-c276-strainer.webp",
     section: "strainer-range",
     h1: "Hastelloy C276 Strainer — Corrosion-Resistant Alloy Construction",
     category: "Corrosion-Resistant Alloy Strainers",
@@ -678,7 +695,7 @@ export const products: Product[] = [
       { label: "PIPING", value: "SS316L, sized to client P&ID and flow rate" },
       { label: "DOCUMENTATION", value: "P&ID, GA drawing, FAT report, 3.1 material certificates" },
     ],
-    image: "https://picsum.photos/seed/filter-skid2/800/600",
+    image: "/images/products/skid-mounted-filtration-package.webp",
     section: "custom-packages",
     h1: "Skid-Mounted Filtration Package — Plug-and-Play Strainer System",
     category: "Filtration Skid Packages",
@@ -778,7 +795,78 @@ export const products: Product[] = [
     },
     priceRange: { low: 8500, high: 120000 },
   },
-];
+   {
+     slug: "johnson-wedge-wire-screen-tube",
+     shortName: "Johnson wedge wire screen tube",
+     name: "JOHNSON WEDGE WIRE SCREEN TUBE",
+     tag: "CUSTOM SLOT | SUPPLIER DATA PENDING",
+     description:
+       "Fine-mesh wedge wire Johnson screen tube for liquid and solids separation. Slot, diameter, length, material grade and certification are confirmed against the supplier drawing before quotation.",
+     specs: [
+       { label: "MATERIAL", value: "304 / 316L — supplier confirmation pending" },
+       { label: "SLOT", value: "Supplier drawing required" },
+       { label: "DIAMETER", value: "Custom — supplier confirmation pending" },
+       { label: "LENGTH", value: "Custom — supplier confirmation pending" },
+       { label: "PROFILE", value: "V-profile wire and support rods" },
+       { label: "APPLICATION", value: "Water, oilfield, resin capture and solids separation" },
+       { label: "CLEANING", value: "Backwash or application-specific cleaning" },
+       { label: "CERTIFICATION", value: "Supplier confirmation pending" },
+     ],
+     image: "/images/products/johnson-wedge-wire-screen-tube.webp",
+     section: "screen-elements",
+     h1: "Johnson Wedge Wire Screen Tube — Profile-Wire Filter Element",
+     category: "Johnson Wedge Wire Screen Tubes",
+     material: "304 / 316L stainless steel — supplier confirmation pending",
+     keywords: [
+       "Johnson screen tube",
+       "wedge wire screen tube",
+       "profile wire filter element",
+       "stainless steel wedge wire tube",
+       "fine mesh strainer",
+       "wedge wire screen for water treatment",
+       "oilfield Johnson screen pipe",
+     ],
+     answerLead:
+       "A Johnson wedge wire screen tube is a fine-mesh strainer screen and profile-wire filter element that separates solids from liquid while retaining an open, cleanable slot surface. Final material, slot opening, diameter, length and certification are confirmed from the supplier drawing for each order.",
+     useCases: [
+       {
+         scenario: "Water treatment",
+         detail: "Used for intake, dewatering, media retention and solids separation where a cleanable profile-wire surface is required.",
+       },
+       {
+         scenario: "Oilfield filtration",
+         detail: "Supplied as a screen-tube format for sand control and produced-water separation, subject to supplier drawing review.",
+       },
+       {
+         scenario: "Resin and media capture",
+         detail: "Supports resin capture and process-media retention when the slot and support configuration match the application.",
+       },
+       {
+         scenario: "Fine-mesh strainer service",
+         detail: "Provides a cleanable wedge wire screen surface for fine-mesh strainer duty when the supplier-confirmed slot matches the required separation point.",
+       },
+     ],
+     applications: ["Water Treatment", "Oilfield", "Resin Capture", "Solids Separation"],
+     comparison: {
+       caption: "Johnson wedge wire screen tube compared with woven mesh",
+       oursLabel: "Johnson wedge wire screen tube",
+       alternativeLabel: "Woven mesh tube",
+       rows: [
+         {
+           dimension: "Cleaning behaviour",
+           ours: "Profile-wire slots are designed for cleanable surface filtration; final cleaning method is application-specific.",
+           alternative: "Mesh openings can retain fines within the weave and require application-specific cleaning.",
+         },
+         {
+           dimension: "Configuration",
+           ours: "Slot, diameter, length, end treatment and material are confirmed from the supplier drawing.",
+           alternative: "Standard mesh and tube dimensions may limit the available fit or slot selection.",
+         },
+       ],
+     },
+     priceRange: { low: 0, high: 0 },
+   },
+ ];
 
 export const productSections: { id: ProductSection; title: string; intro: string }[] = [
   {

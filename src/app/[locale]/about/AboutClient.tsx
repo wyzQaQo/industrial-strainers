@@ -43,7 +43,7 @@ export default function AboutPage() {
               </div>
             </div>
             <div className="border border-subtle overflow-hidden">
-              <img src="https://picsum.photos/seed/cnc-machining/800/600" alt="CNC Manufacturing" className="w-full h-[400px] object-cover opacity-60" />
+              <img src="/images/products/316l-duplex-basket-strainer.webp" alt="CNC Manufacturing" className="w-full h-[400px] object-cover opacity-60" />
             </div>
           </div>
         </div>

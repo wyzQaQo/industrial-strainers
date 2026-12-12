@@ -54,7 +54,7 @@ const orgSchema = buildOrganizationSchema({
   description:
     "Specialized manufacturer of 316L stainless steel industrial duplex strainers, wedge wire screens, Y-type strainers, and custom filtration skid packages. API 6D, PED, and NACE MR0175 certified. Based in Wenzhou — the global valve and filtration manufacturing capital.",
   telephone: "+86-577-8888-0000",
-  email: "inquiry@100duplex.com",
+  email: "sales@100duplex.com",
   address: {
     streetAddress: "No. 88, Binhai Industrial Park",
     addressLocality: "Wenzhou",

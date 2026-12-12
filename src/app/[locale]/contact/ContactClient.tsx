@@ -53,7 +53,7 @@ export default function ContactPage() {
               <div className="card-tech">
                 <h3 className="font-bold text-sm mb-4">DIRECT CONTACT</h3>
                 <div className="space-y-3 text-sub">
-                  <p>T: {companyInfo.phone}</p><p>E: {companyInfo.email}</p><p>W: {companyInfo.whatsapp}</p>
+                  <p>T: {companyInfo.phone}</p><p>E: <a href={`mailto:${companyInfo.email}`} className="hover:text-accent transition-colors">{companyInfo.email}</a></p><p>W: {companyInfo.whatsapp}</p>
                 </div>
               </div>
               <div className="card-tech">

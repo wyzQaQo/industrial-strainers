@@ -48,7 +48,10 @@ export function buildMetadata({
   /** Absolute or site-relative social image; falls back to the site card. */
   image?: string;
 }): Metadata {
-  const url = `${SITE_URL}${path}`;
+  // 2026-12-12 GSC audit: ar/ru/es bodies are untranslated English, so every
+  // locale variant canonicalizes to the /en URL until real translations land.
+  // The old `${SITE_URL}${path}` pointed at the bare path, which 307s to /en.
+  const url = `${SITE_URL}/en${path}`;
   const t = clamp(title, TITLE_MAX);
   const d = clamp(description, DESC_MAX);
   const ogImage = image

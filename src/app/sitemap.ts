@@ -21,7 +21,9 @@ const PAGES: Array<{
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const lastModified = new Date();
-  const locales = ["en", "ar", "ru", "es"] as const;
+  // 2026-12-12 GSC audit: ar/ru/es are untranslated English duplicates;
+  // only /en URLs stay in the sitemap until those locales are translated.
+  const locales = ["en"] as const;
 
   const staticPages = locales.flatMap((locale) =>
     PAGES.map(({ path, changeFrequency, priority }) => ({

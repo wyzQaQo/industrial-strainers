@@ -101,7 +101,7 @@ export default async function ProductsPage({
                 {sectionProducts.map((prod) => (
                   <div key={prod.slug} className="card-tech group !p-0 overflow-hidden">
                     <div className="relative h-52 overflow-hidden">
-                      <img src={prod.image} alt={prod.name} className="w-full h-full object-cover opacity-40 group-hover:opacity-60 transition-transform duration-200 group-hover:scale-[1.03]" />
+                      <img src={prod.image} alt={prod.name + " industrial filtration product"} title={prod.name} className="w-full h-full object-cover opacity-40 group-hover:opacity-60 transition-transform duration-200 group-hover:scale-[1.03]" />
                       <div className="absolute inset-0 bg-gradient-to-t from-surface" />
                     </div>
                     <div className="p-5">

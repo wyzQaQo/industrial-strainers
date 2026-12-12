@@ -131,7 +131,7 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
             <div className="border border-subtle overflow-hidden">
               <img
                 src={product.image}
-                alt={`${product.h1} — ${product.material}`}
+                alt={product.h1 + " — " + product.material} title={product.h1}
                 className="w-full h-[420px] object-cover opacity-60"
               />
             </div>

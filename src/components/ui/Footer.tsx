@@ -27,7 +27,7 @@ export default function Footer() {
           <div>
             <p className="text-sub tracking-[0.2em] text-muted uppercase mb-4">CONTACT</p>
             <div className="space-y-2 text-sub">
-              <p>T: {companyInfo.phone}</p><p>E: {companyInfo.email}</p><p className="mt-2">{companyInfo.address}</p>
+              <p>T: {companyInfo.phone}</p><p>E: <a href={`mailto:${companyInfo.email}`} className="hover:text-accent transition-colors">{companyInfo.email}</a></p><p className="mt-2">{companyInfo.address}</p>
             </div>
           </div>
           <div>

@@ -3,6 +3,7 @@ import { useState, useEffect } from "react";
 import { Link } from "@/i18n/navigation";
 import { navLinks, companyInfo } from "@/data/navigation";
 import { useTranslations } from "next-intl";
+import LanguageSwitcher from "./LanguageSwitcher";
 
 export default function Navbar() {
   const t = useTranslations("nav");
@@ -29,6 +30,7 @@ export default function Navbar() {
         </Link>
         <div className="hidden lg:flex items-center gap-8">
           {navLinks.map((l) => <Link key={l.href} href={l.href} className="text-xs text-sub hover:text-accent tracking-[0.1em] transition-colors relative group">{label(l.href)}<span className="absolute -bottom-1 left-0 w-0 h-px bg-accent transition-colors duration-200 group-hover:w-full" /></Link>)}
+          <LanguageSwitcher />
         </div>
         <Link href="/contact" className="hidden lg:block btn-tech btn-primary text-sub px-4 py-2">{t("rfq")}</Link>
         <button onClick={() => setM(!m)} className="lg:hidden p-2">
@@ -40,6 +42,9 @@ export default function Navbar() {
       <div className={`lg:hidden fixed top-[72px] left-0 right-0 bg-primary/95 backdrop-blur border-b border-subtle transition-colors duration-200 ${m ? "max-h-96" : "max-h-0"} overflow-hidden`}>
         <div className="px-6 py-6 flex flex-col gap-4">
           {navLinks.map((l) => <Link key={l.href} href={l.href} onClick={() => setM(false)} className="text-sub hover:text-accent text-sm ">{label(l.href)}</Link>)}
+          <div className="pt-2 border-t border-subtle">
+            <LanguageSwitcher inline onNavigate={() => setM(false)} />
+          </div>
           <Link href="/contact" onClick={() => setM(false)} className="btn-tech btn-primary text-center text-sm py-3">{t("requestQuote")}</Link>
         </div>
       </div>

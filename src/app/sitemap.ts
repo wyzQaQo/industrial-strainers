@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { products } from "@/data/products";
+import { listArticleSlugs } from "@/lib/articles";
 
 const BASE_URL = "https://100duplex.com";
 
@@ -44,5 +45,25 @@ export default function sitemap(): MetadataRoute.Sitemap {
     }))
   );
 
-  return [...staticPages, ...productPages];
+  // Article pages — one URL per published GEOFlow article per locale. Empty
+  // while no articles have been published, so the sitemap output is unchanged
+  // until content arrives.
+  const articlePages = locales.flatMap((locale) =>
+    listArticleSlugs().map((slug) => ({
+      url: `${BASE_URL}/${locale}/articles/${slug}`,
+      lastModified,
+      changeFrequency: "monthly" as const,
+      priority: 0.75,
+    }))
+  );
+
+  // The /articles hub is crawlable even with zero published articles.
+  const articleHubPages = locales.map((locale) => ({
+    url: `${BASE_URL}/${locale}/articles`,
+    lastModified,
+    changeFrequency: "weekly" as const,
+    priority: 0.8,
+  }));
+
+  return [...staticPages, ...productPages, ...articleHubPages, ...articlePages];
 }

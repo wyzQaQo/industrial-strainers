@@ -1,42 +1,12 @@
-/**
- * GEO (Generative Engine Optimization) primitives.
- *
- * The blocks here exist to make a product page machine-extractable:
- *
- *  1. `GeoAnswerLead`  — a single self-contained sentence an answer engine can
- *     quote without surrounding context. Rendered as the first <p> after the
- *     H1 so it sits in the top 30% of the document, where most AI citations
- *     are drawn from.
- *  2. `GeoSpecTable`   — parameters as a real <table>, not a div grid. Tables
- *     survive extraction as structured rows; div grids collapse to a text blob.
- *  3. `GeoUseCases`    — scenario list as <ul>/<li> so each item is an
- *     independently retrievable statement.
- *  4. `GeoComparison`  — head-to-head rows against the incumbent alternative.
- *     Answer engines weight explicit trade-offs heavily when a query is
- *     "X vs Y" shaped.
- *
- * All four emit semantic HTML only; styling is left to the caller's design
- * system so the blocks drop into any of the sites unchanged.
- *
- * Palette note: this site has no shadcn token layer — the accent is cyan
- * (--accent), muted text is var(--fg-secondary)
- * and foreground is #E2E8F0 (--fg-primary). Classes below use those literal
- * values, matching the rest of the components.
- */
-
 import type { ReactNode } from "react";
 
 export interface GeoAnswerLeadProps {
-  /** The conclusion sentence. Aim for 40-60 words, no pronouns referring back. */
   children: ReactNode;
 }
 
 export function GeoAnswerLead({ children }: GeoAnswerLeadProps) {
   return (
-    <p
-      data-geo="answer-lead"
-      className="text-lg leading-relaxed text-sub"
-    >
+    <p data-geo="answer-lead" className="text-lg leading-relaxed text-sub">
       {children}
     </p>
   );
@@ -61,11 +31,11 @@ export function GeoSpecTable({ caption, rows }: GeoSpecTableProps) {
           <tr key={row.label} className="border-b border-subtle last:border-0">
             <th
               scope="row"
-              className="py-2 pr-4 text-left font-medium text-sub align-top"
+              className="py-2.5 pe-4 text-start font-medium text-sub align-top"
             >
               {row.label}
             </th>
-            <td className="py-2 text-primary">{row.value}</td>
+            <td className="py-2.5 text-primary text-start">{row.value}</td>
           </tr>
         ))}
       </tbody>
@@ -74,9 +44,7 @@ export function GeoSpecTable({ caption, rows }: GeoSpecTableProps) {
 }
 
 export interface GeoUseCase {
-  /** Short scenario name, e.g. "Hotel lobby atrium". */
   scenario: string;
-  /** One sentence explaining why this product fits the scenario. */
   detail: string;
 }
 
@@ -105,20 +73,15 @@ export function GeoUseCases({ items }: GeoUseCasesProps) {
 }
 
 export interface GeoComparisonRow {
-  /** The dimension being compared, e.g. "Annual maintenance cost". */
   dimension: string;
-  /** This product's value. */
   ours: string;
-  /** The incumbent alternative's value. */
   alternative: string;
 }
 
 export interface GeoComparisonProps {
   caption: string;
   rows: GeoComparisonRow[];
-  /** Column header for this product, e.g. "This system". */
   oursLabel: string;
-  /** Column header for the alternative, e.g. "Living plants". */
   alternativeLabel: string;
 }
 
@@ -133,13 +96,13 @@ export function GeoComparison({
       <caption className="sr-only">{caption}</caption>
       <thead>
         <tr className="border-b border-subtle">
-          <th scope="col" className="py-2 pr-4 text-left font-medium text-sub">
+          <th scope="col" className="py-2.5 pe-4 text-start font-medium text-sub">
             &nbsp;
           </th>
-          <th scope="col" className="py-2 pr-4 text-left font-semibold text-accent">
+          <th scope="col" className="py-2.5 pe-4 text-start font-semibold text-accent">
             {oursLabel}
           </th>
-          <th scope="col" className="py-2 text-left font-medium text-sub">
+          <th scope="col" className="py-2.5 text-start font-medium text-sub">
             {alternativeLabel}
           </th>
         </tr>
@@ -147,11 +110,11 @@ export function GeoComparison({
       <tbody>
         {rows.map((row) => (
           <tr key={row.dimension} className="border-b border-subtle last:border-0">
-            <th scope="row" className="py-2 pr-4 text-left font-medium text-sub align-top">
+            <th scope="row" className="py-2.5 pe-4 text-start font-medium text-sub align-top">
               {row.dimension}
             </th>
-            <td className="py-2 pr-4 text-primary align-top">{row.ours}</td>
-            <td className="py-2 text-sub align-top">{row.alternative}</td>
+            <td className="py-2.5 pe-4 text-primary align-top text-start">{row.ours}</td>
+            <td className="py-2.5 text-sub align-top text-start">{row.alternative}</td>
           </tr>
         ))}
       </tbody>

@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
 import { Link } from "@/i18n/navigation";
-import { setRequestLocale } from "next-intl/server";
+import { setRequestLocale, getTranslations } from "next-intl/server";
 import { routing } from "@/i18n/routing";
 import { notFound } from "next/navigation";
+import { products } from "@/data/products";
 import {
-  products,
-  getProductBySlug,
-  productSections,
-} from "@/data/products";
+  getLocalizedProduct,
+  getLocalizedProducts,
+  getLocalizedProductSections,
+} from "@/data/products-i18n";
 import {
   GeoAnswerLead,
   GeoSpecTable,
@@ -36,20 +37,16 @@ export async function generateMetadata({
   params,
 }: ProductPageProps): Promise<Metadata> {
   const { locale, slug } = await params;
-  const product = getProductBySlug(slug);
+  const product = getLocalizedProduct(slug, locale);
 
   if (!product) {
     return { title: "Product Not Found | PUREFLOW INDUSTRIAL" };
   }
 
-  // The raw h1 plus the brand ran to 86 characters; buildMetadata now clamps,
-  // but the brand suffix is what gets cut, so drop it here and let the clamp
-  // only ever trim the product phrase itself.
-  const title = product.h1;
-
   return buildMetadata({
+    locale,
     path: `/products/${product.slug}`,
-    title,
+    title: product.h1,
     description: product.answerLead,
     keywords: product.keywords,
     image: product.image,
@@ -59,19 +56,34 @@ export async function generateMetadata({
 export default async function ProductDetailPage({ params }: ProductPageProps) {
   const { locale, slug } = await params;
   setRequestLocale(locale);
-  const product = getProductBySlug(slug);
+  const product = getLocalizedProduct(slug, locale);
 
   if (!product) notFound();
 
-  const section = productSections.find((entry) => entry.id === product.section);
-  const related = products
+  const t = await getTranslations({ locale, namespace: "productDetail" });
+  const sections = getLocalizedProductSections(locale);
+  const section = sections.find((entry) => entry.id === product.section);
+  const allLocalized = getLocalizedProducts(locale);
+  const related = allLocalized
     .filter((candidate) => candidate.slug !== product.slug)
     .slice(0, 3);
 
-  const productSchema = generateProductSchema(product);
-  const faqSchema = generateProductFAQSchema(product);
-  const breadcrumbSchema = generateBreadcrumbSchema(product);
-  const webPageSchema = generateWebPageSchema(product);
+  const productSchema = generateProductSchema(product, locale);
+  const faqSchema = generateProductFAQSchema(product, locale, {
+    whatIs: t("faqWhatIs", { name: product.shortName }),
+    whereUsed: t("faqWhereUsed", { name: product.shortName }),
+    howCompares: t("faqCompare", {
+      name: product.shortName,
+      alt: product.comparison.alternativeLabel,
+    }),
+  });
+  const breadcrumbSchema = generateBreadcrumbSchema(
+    product,
+    locale,
+    t("breadcrumbHome"),
+    t("breadcrumbProducts")
+  );
+  const webPageSchema = generateWebPageSchema(product, locale);
 
   const schemas: Record<string, unknown>[] = [
     productSchema,
@@ -92,61 +104,83 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
 
       <section className="border-b border-subtle">
         <div className="shell pt-32 pb-16">
-          <nav aria-label="Breadcrumb" className="text-sub mb-6 flex flex-wrap gap-2">
+          <nav
+            aria-label="Breadcrumb"
+            className="text-sub mb-6 flex flex-wrap gap-2"
+          >
             <Link href="/" className="hover:text-accent transition-colors">
-              HOME
+              {t("breadcrumbHome")}
             </Link>
             <span aria-hidden="true">/</span>
-            <Link href="/products" className="hover:text-accent transition-colors">
-              PRODUCTS
+            <Link
+              href="/products"
+              className="hover:text-accent transition-colors"
+            >
+              {t("breadcrumbProducts")}
             </Link>
             <span aria-hidden="true">/</span>
-            <span className="text-sub">{product.category.toUpperCase()}</span>
+            <span className="text-primary">{product.category}</span>
           </nav>
 
-          <div className="text-label mb-4">{section ? section.title.toUpperCase() : "PRODUCT"}</div>
-          <h1 className="text-[clamp(2rem,5vw,3.5rem)] font-bold mb-6 max-w-[900px]">
+          <div className="text-label mb-4 uppercase">
+            {section ? section.title : product.category}
+          </div>
+          <h1 className="text-[clamp(2rem,5vw,3.5rem)] font-bold mb-6 max-w-[920px]">
             {product.h1}
           </h1>
 
-          {/* GEO: answer-first lead — the sentence an answer engine quotes. */}
-          <div className="max-w-[760px]">
+          <div className="max-w-[780px]">
             <GeoAnswerLead>{product.answerLead}</GeoAnswerLead>
           </div>
 
           <div className="mt-8 flex flex-wrap gap-4">
             <Link href="/contact" className="btn-tech btn-primary">
-              REQUEST QUOTE &rarr;
+              <span>{t("requestQuote")}</span>
+              <span aria-hidden="true" className="rtl-flip">
+                &rarr;
+              </span>
             </Link>
             <Link href="/products" className="btn-tech">
-              ALL PRODUCTS
+              {t("allProducts")}
             </Link>
           </div>
         </div>
       </section>
 
-      <section className="py-16 border-b border-subtle" aria-labelledby="product-overview">
+      <section
+        className="py-16 border-b border-subtle"
+        aria-labelledby="product-overview"
+      >
         <div className="shell">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
-            <div className="border border-subtle overflow-hidden">
+            <div className="border border-subtle overflow-hidden bg-surface">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={product.image}
-                alt={product.h1 + " — " + product.material} title={product.h1}
-                className="w-full h-[420px] object-cover opacity-60"
+                alt={`${product.h1} — ${product.material}`}
+                title={product.h1}
+                className="w-full h-[420px] object-cover"
               />
             </div>
             <div>
-              <h2 id="product-overview" className="text-2xl font-bold mb-3">Product Overview</h2>
-              <p className="text-sub text-accent mb-6 tracking-[0.1em]">{product.tag}</p>
+              <h2 id="product-overview" className="text-2xl font-bold mb-3">
+                {t("overviewHeading")}
+              </h2>
+              <p className="text-sub text-accent mb-6 tracking-[0.08em] font-semibold">
+                {product.tag}
+              </p>
               <p className="text-body leading-relaxed mb-8">
                 {product.description}
               </p>
-              <h3 className="data-label mb-3">KEY DIMENSIONS</h3>
-              <div className="grid grid-cols-2 gap-1">
+              <h3 className="data-label mb-3">{t("keyDimensions")}</h3>
+              <div className="grid grid-cols-2 gap-2">
                 {product.specs.slice(0, 4).map((spec) => (
-                  <div key={spec.label} className="bg-primary p-3 border border-subtle">
+                  <div
+                    key={spec.label}
+                    className="bg-primary p-3 border border-subtle"
+                  >
                     <div className="data-label mb-1">{spec.label}</div>
-                    <div className="data-value !text-[11px]">{spec.value}</div>
+                    <div className="data-value">{spec.value}</div>
                   </div>
                 ))}
               </div>
@@ -155,52 +189,72 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
         </div>
       </section>
 
-      {/* GEO module 1 — use cases */}
-      <section className="py-16 border-b border-subtle" aria-labelledby="geo-use-cases">
+      <section
+        className="py-16 border-b border-subtle cv-auto"
+        aria-labelledby="geo-use-cases"
+      >
         <div className="shell">
-          <div className="text-label mb-4">APPLICATIONS</div>
-          <h2 id="geo-use-cases" className="text-[clamp(1.5rem,3vw,2.5rem)] font-bold mb-8">
-            Where It Is Used
+          <div className="text-label mb-4 uppercase">
+            {t("applicationsEyebrow")}
+          </div>
+          <h2
+            id="geo-use-cases"
+            className="text-[clamp(1.5rem,3vw,2.5rem)] font-bold mb-8"
+          >
+            {t("whereUsedHeading")}
           </h2>
           <div className="max-w-[900px]">
             <GeoUseCases items={product.useCases} />
           </div>
-          <h3 className="data-label mt-10 mb-3">ENVIRONMENTS SERVED</h3>
+          <h3 className="data-label mt-10 mb-3">{t("environmentsHeading")}</h3>
           <ul className="flex flex-wrap gap-2">
             {product.applications.map((application) => (
               <li
                 key={application}
-                className="text-sub tracking-[0.1em] text-sub border border-subtle px-3 py-1.5"
+                className="text-sub tracking-[0.08em] border border-subtle px-3 py-1.5"
               >
-                {application.toUpperCase()}
+                {application}
               </li>
             ))}
           </ul>
         </div>
       </section>
 
-      {/* GEO module 2 — spec table */}
-      <section className="py-16 border-b border-subtle bg-surface" aria-labelledby="geo-specs">
+      <section
+        className="py-16 border-b border-subtle bg-surface cv-auto"
+        aria-labelledby="geo-specs"
+      >
         <div className="shell">
-          <div className="text-label mb-4">TECHNICAL DATA</div>
-          <h2 id="geo-specs" className="text-[clamp(1.5rem,3vw,2.5rem)] font-bold mb-8">
-            Core Parameters
+          <div className="text-label mb-4 uppercase">{t("techDataEyebrow")}</div>
+          <h2
+            id="geo-specs"
+            className="text-[clamp(1.5rem,3vw,2.5rem)] font-bold mb-8"
+          >
+            {t("coreParamsHeading")}
           </h2>
           <div className="max-w-[900px]">
             <GeoSpecTable
-              caption={`${product.h1} — core parameters`}
+              caption={`${product.h1} — ${t("coreParamsHeading")}`}
               rows={product.specs}
             />
           </div>
         </div>
       </section>
 
-      {/* GEO module 3 — comparison */}
-      <section className="py-16 border-b border-subtle" aria-labelledby="geo-comparison">
+      <section
+        className="py-16 border-b border-subtle cv-auto"
+        aria-labelledby="geo-comparison"
+      >
         <div className="shell">
-          <div className="text-label mb-4">SELECTION GUIDE</div>
-          <h2 id="geo-comparison" className="text-[clamp(1.5rem,3vw,2.5rem)] font-bold mb-8">
-            {product.name} vs {product.comparison.alternativeLabel}
+          <div className="text-label mb-4 uppercase">
+            {t("selectionEyebrow")}
+          </div>
+          <h2
+            id="geo-comparison"
+            className="text-[clamp(1.5rem,3vw,2.5rem)] font-bold mb-8"
+          >
+            {product.comparison.oursLabel} {t("vsWord")}{" "}
+            {product.comparison.alternativeLabel}
           </h2>
           <div className="max-w-[1000px] overflow-x-auto">
             <GeoComparison
@@ -213,33 +267,42 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
         </div>
       </section>
 
-      {/* Internal links */}
-      <section className="py-16">
+      <section className="py-16 cv-auto">
         <div className="shell">
-          <div className="text-label mb-4">RELATED PRODUCTS</div>
-          <h2 className="text-2xl font-bold mb-8">Other Strainers and Screens</h2>
+          <div className="text-label mb-4 uppercase">{t("relatedEyebrow")}</div>
+          <h2 className="text-2xl font-bold mb-8">{t("relatedHeading")}</h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             {related.map((candidate) => (
-              <Link
-                key={candidate.slug}
-                href={`/products/${candidate.slug}`}
-                className="card-tech group"
-              >
-                <h3 className="font-bold text-sm mb-2 group-hover:text-accent transition-colors">
-                  {candidate.name}
-                </h3>
-                <p className="text-sub leading-relaxed mb-3">
-                  {candidate.description}
-                </p>
-                <span className="text-sub tracking-[0.15em] text-accent group-hover:translate-x-1 transition-transform inline-block">
-                  VIEW {candidate.name} SPECIFICATIONS &rarr;
-                </span>
-              </Link>
+              <div key={candidate.slug} className="card-cq">
+                <Link
+                  href={`/products/${candidate.slug}`}
+                  className="card-tech group block h-full"
+                >
+                  <h3 className="font-bold text-sm mb-2 group-hover:text-accent transition-colors">
+                    {candidate.name}
+                  </h3>
+                  <p className="text-sub leading-relaxed mb-4">
+                    {candidate.description}
+                  </p>
+                  <span className="btn-text uppercase tracking-[0.08em] text-xs">
+                    <span>{t("overviewHeading")}</span>
+                    <span aria-hidden="true" className="rtl-flip">
+                      &rarr;
+                    </span>
+                  </span>
+                </Link>
+              </div>
             ))}
           </div>
           <p className="mt-10 text-sub">
-            <Link href="/products" className="hover:text-accent transition-colors">
-              &larr; BACK TO THE FULL STRAINER CATALOGUE
+            <Link
+              href="/products"
+              className="hover:text-accent transition-colors inline-flex items-center gap-2"
+            >
+              <span aria-hidden="true" className="rtl-flip">
+                &larr;
+              </span>
+              <span>{t("backToCatalogue")}</span>
             </Link>
           </p>
         </div>

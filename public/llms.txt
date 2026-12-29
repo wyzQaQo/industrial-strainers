@@ -1,23 +1,38 @@
 # PUREFLOW INDUSTRIAL
 
-> PUREFLOW INDUSTRIAL is a Wenzhou-based manufacturer of 316L stainless steel industrial duplex basket strainers, wedge wire screen elements, high-pressure Y-strainers, automatic self-cleaning strainers, Hastelloy C276 alloy strainers and skid-mounted filtration packages. Products are built to API 6D and PED 2014/68/EU, rated from 150# to 2500#, sized from 1/2 inch to 48 inch, and supplied to chemical plants, refineries, water treatment plants, power stations and EPC contractors worldwide.
+> PUREFLOW INDUSTRIAL (100duplex.com) manufactures 316L stainless steel industrial duplex basket strainers, AI data center liquid cooling automated duplex strainers and CDU backwash skids, wedge wire screen elements, forged high-pressure Y-strainers, automatic self-cleaning strainers, and Hastelloy C276 alloy strainers. Products are built to API 6D and PED 2014/68/EU, rated Class 150# to 2500#, sized 1/2" to 48", and supplied globally in English, German, Spanish, Arabic, and Russian. Contact: sales@100duplex.com | WhatsApp: +1 (786) 408-2951.
 
 ## Main Pages
 
-- [PUREFLOW INDUSTRIAL — Industrial Duplex Strainers & Wedge Wire Screens](https://100duplex.com/): Company home page with product overview, manufacturing credentials and request-for-quotation entry point.
-- [Industrial Strainers & Screens Catalogue](https://100duplex.com/products): Full product range grouped into strainer range, screen elements and custom packages.
-- [About PUREFLOW — Manufacturing & Certifications](https://100duplex.com/about): 25,000 m² Wenzhou facility, investment casting, CNC machining, hydrostatic test capability, certifications and FAQ.
-- [Request a Technical RFQ](https://100duplex.com/contact): Submit process parameters (fluid, flow, pressure, temperature, micron rating, pipe size) for a technical proposal.
+- [Home (EN)](https://100duplex.com/en): Industrial duplex strainers, AI data center liquid cooling filtration, and wedge wire screens.
+- [Products Catalogue (EN)](https://100duplex.com/en/products): Complete range grouped into AI data center liquid cooling, industrial strainers, screen elements, and engineered skids.
+- [About & Quality Standards (EN)](https://100duplex.com/en/about): Manufacturing processes, 1.5x hydrostatic testing, EN 10204 3.1 traceability, and technical FAQ.
+- [Technical RFQ & Contact (EN)](https://100duplex.com/en/contact): Direct engineering inquiry via sales@100duplex.com or WhatsApp +1 (786) 408-2951.
 
-## Products
+## AI Data Center Liquid Cooling Filtration (New Line)
 
-- [316L Duplex Basket Strainer — ANSI 150# Flanged](https://100duplex.com/products/duplex-basket-strainer): Two-chamber continuous-flow basket strainer, SS316L CF8M, 2"–24", 150#–600#, 50–3000 micron, for chemical plants and refineries.
-- [Wedge Wire Screen Element — Continuous-Slot Vee-Wire Cylinder](https://100duplex.com/products/wedge-wire-screen-element): SS316L/304 Vee-wire screen cylinder, 25–600 mm OD, 0.05–6 mm slot, up to 60% open area, for mining, water treatment and pulp mills.
-- [High-Pressure Y-Strainer — Class 1500/2500 Forged Body](https://100duplex.com/products/high-pressure-y-strainer): Forged SS316L Y-strainer, 1/2"–4", Class 1500–2500, integral seat and blow-down port, for power generation and high-pressure injection.
-- [Automatic Self-Cleaning Strainer — Motorized Backwash](https://100duplex.com/products/automatic-self-cleaning-strainer): PLC-controlled motorized backwash strainer, 2"–48", 50–2000 micron, 220/380/480 V, for water treatment and cooling water.
-- [Hastelloy C276 Strainer — Corrosion-Resistant Alloy Construction](https://100duplex.com/products/hastelloy-c276-strainer): Nickel-alloy strainer in Hastelloy C276, 1/2"–12", 150#–600#, for chlorides, acids and seawater; also Monel 400, Inconel 625, Alloy 20, Titanium Gr.2.
-- [Skid-Mounted Filtration Package — Plug-and-Play Strainer System](https://100duplex.com/products/skid-mounted-filtration-package): Factory-assembled filtration skid with duplex strainers, isolation valves, gauges and differential pressure switch, FAT tested for EPC and offshore projects.
+- [AI Data Center Automated Duplex Basket Strainer](https://100duplex.com/en/products/ai-datacenter-liquid-cooling-duplex-strainer): Electropolished SS316L (Ra <= 0.4 um), DN50–DN300, 25–100 um wedge wire, electric diverter with Modbus for direct-to-chip GPU cooling and CDU loops.
+- [CDU Liquid Cooling Automatic Backwash Filtration Skid](https://100duplex.com/en/products/cdu-secondary-loop-backwash-skid): N+1 redundant 50–1,200 m3/h SS316L backwash skid with PLC, differential pressure transmitters, and Modbus TCP/BACnet for FWS and CDU headers.
+- [Electropolished 316L Micro-Slot Wedge Wire Basket](https://100duplex.com/en/products/cdu-micro-slot-wedge-wire-basket): 25–100 um (+/- 5 um) zero-shedding drop-in wedge wire basket rated to 10 bar collapse pressure for CDU loops.
 
-## Optional
+## Core Industrial Strainers & Wedge Wire Screens
 
-- [Sitemap](https://100duplex.com/sitemap.xml): Machine-readable list of every indexable URL.
+- [316L Duplex Basket Strainer — ANSI 150# Flanged](https://100duplex.com/en/products/duplex-basket-strainer): Continuous-flow two-chamber SS316L CF8M strainer, 2"–24", 150#–600#, 50–3000 um.
+- [Wedge Wire Screen Element](https://100duplex.com/en/products/wedge-wire-screen-element): Continuous-slot Vee-wire cylinder, 25–600 mm OD, 0.05–6 mm slot, up to 60% open area.
+- [High-Pressure Y-Strainer — Class 1500/2500 Forged](https://100duplex.com/en/products/high-pressure-y-strainer): Forged SS316L, 1/2"–4", integral seat and blow-down port.
+- [Automatic Self-Cleaning Strainer](https://100duplex.com/en/products/automatic-self-cleaning-strainer): Motorized backwash filter, 2"–48", 50–2000 um, PLC/SCADA ready.
+- [Hastelloy C276 Strainer](https://100duplex.com/en/products/hastelloy-c276-strainer): Nickel-alloy strainer for acids, chlorides, and seawater, 1/2"–12", 150#–600#.
+- [Skid-Mounted Filtration Package](https://100duplex.com/en/products/skid-mounted-filtration-package): FAT-tested duplex strainer skid built to client P&ID.
+- [Johnson Wedge Wire Screen Tube](https://100duplex.com/en/products/johnson-wedge-wire-screen-tube): Custom-slot SS304/316L/Duplex 2205 screen pipe for water, oilfield, and resin capture.
+
+## Multilingual Editions
+
+- [English](https://100duplex.com/en)
+- [Deutsch (German)](https://100duplex.com/de)
+- [Español (Spanish)](https://100duplex.com/es)
+- [العربية (Arabic RTL)](https://100duplex.com/ar)
+- [Русский (Russian)](https://100duplex.com/ru)
+
+## Sitemap
+
+- [XML Sitemap](https://100duplex.com/sitemap.xml)

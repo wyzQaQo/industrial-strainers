@@ -1,21 +1,28 @@
 import type { Metadata } from "next";
 import { Link } from "@/i18n/navigation";
-import { setRequestLocale } from "next-intl/server";
+import { setRequestLocale, getTranslations } from "next-intl/server";
 import { routing } from "@/i18n/routing";
 import { listArticles, formatPublishedAt } from "@/lib/articles";
 import { buildMetadata } from "@/lib/page-metadata";
 import { SITE_URL } from "@/lib/structured-data";
 
-export const metadata: Metadata = buildMetadata({
-  path: "/articles",
-  title:
-    "Technical Articles & Engineering Insights | PUREFLOW INDUSTRIAL",
-  description:
-    "Technical articles and engineering insights on industrial duplex strainers, wedge wire screens, pipeline filtration, and stainless steel alloy selection — from PUREFLOW INDUSTRIAL's engineering team.",
-});
-
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: "meta" });
+  return buildMetadata({
+    locale,
+    path: "/articles",
+    title: t("articlesTitle"),
+    description: t("articlesDescription"),
+  });
 }
 
 export default async function ArticlesIndexPage({
@@ -25,18 +32,27 @@ export default async function ArticlesIndexPage({
 }) {
   const { locale } = await params;
   setRequestLocale(locale);
+  const [t, tNav] = await Promise.all([
+    getTranslations({ locale, namespace: "articlesPage" }),
+    getTranslations({ locale, namespace: "nav" }),
+  ]);
   const articles = listArticles();
 
   const breadcrumb = {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: tNav("home"),
+        item: `${SITE_URL}/${locale}`,
+      },
       {
         "@type": "ListItem",
         position: 2,
-        name: "Articles",
-        item: `${SITE_URL}/articles`,
+        name: tNav("articles"),
+        item: `${SITE_URL}/${locale}/articles`,
       },
     ],
   };
@@ -49,14 +65,12 @@ export default async function ArticlesIndexPage({
       />
       <section className="border-b border-subtle">
         <div className="shell pt-32 pb-16">
-          <p className="text-label mb-4">TECHNICAL RESOURCES</p>
+          <p className="text-label mb-4 uppercase">{t("eyebrow")}</p>
           <h1 className="text-[clamp(2rem,5vw,3.5rem)] font-bold mb-6 max-w-[900px]">
-            Articles &amp; Engineering Insights
+            {t("title")}
           </h1>
           <p className="text-body leading-relaxed mb-8 max-w-[760px]">
-            Selection guides, material comparisons, and maintenance notes from
-            our filtration engineering team — covering duplex strainers, wedge
-            wire screens, and pipeline filtration design.
+            {t("subtitle")}
           </p>
         </div>
       </section>
@@ -65,14 +79,14 @@ export default async function ArticlesIndexPage({
         <div className="shell">
           {articles.length === 0 ? (
             <div className="card-tech p-8 max-w-[760px]">
-              <p className="text-label mb-3">COMING SOON</p>
+              <p className="text-label mb-3 uppercase">{t("comingSoon")}</p>
               <p className="text-body leading-relaxed mb-2">
-                No articles have been published yet.
+                {t("emptyTitle")}
               </p>
-              <p className="text-sub">
-                New technical content from our engineering team will appear here
-                as it is released.
-              </p>
+              <p className="text-sub mb-6">{t("emptyBody")}</p>
+              <Link href="/products" className="btn-tech btn-primary">
+                {t("browseProducts")}
+              </Link>
             </div>
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -93,8 +107,11 @@ export default async function ArticlesIndexPage({
                   <p className="text-sub leading-relaxed mb-4">
                     {article.description}
                   </p>
-                  <p className="text-sub text-accent mb-6 tracking-[0.1em]">
-                    READ ARTICLE →
+                  <p className="btn-text mb-6 uppercase tracking-[0.08em] text-xs">
+                    <span>{t("readArticle")}</span>
+                    <span aria-hidden="true" className="rtl-flip">
+                      &rarr;
+                    </span>
                   </p>
                   <p className="text-sub text-xs">
                     {formatPublishedAt(article.publishedAt)}

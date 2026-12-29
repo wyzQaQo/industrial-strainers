@@ -1,12 +1,29 @@
 import type { Metadata } from "next";
+import { setRequestLocale, getTranslations } from "next-intl/server";
 import { buildMetadata } from "@/lib/page-metadata";
-import Page from "./AboutClient";
+import AboutClient from "./AboutClient";
 
-export const metadata: Metadata = buildMetadata({
-  path: "/about",
-  title: "About PUREFLOW INDUSTRIAL | Strainer Manufacturer in Wenzhou",
-  description:
-    "20+ years manufacturing industrial duplex strainers and wedge wire screens in Wenzhou, China. In-house casting, machining and hydrostatic testing to API 6D and PED 2014/68/EU.",
-});
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: "meta" });
+  return buildMetadata({
+    locale,
+    path: "/about",
+    title: t("aboutTitle"),
+    description: t("aboutDescription"),
+  });
+}
 
-export default Page;
+export default async function AboutPage({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
+  const { locale } = await params;
+  setRequestLocale(locale);
+  return <AboutClient />;
+}

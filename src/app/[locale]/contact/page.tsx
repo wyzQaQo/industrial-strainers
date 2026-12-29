@@ -1,12 +1,29 @@
 import type { Metadata } from "next";
+import { setRequestLocale, getTranslations } from "next-intl/server";
 import { buildMetadata } from "@/lib/page-metadata";
-import Page from "./ContactClient";
+import ContactClient from "./ContactClient";
 
-export const metadata: Metadata = buildMetadata({
-  path: "/contact",
-  title: "Contact PUREFLOW INDUSTRIAL | Request a Strainer Quotation",
-  description:
-    "Send your strainer specification, line size and material requirement for a quotation. 316L, Hastelloy C276, Alloy 20 and Titanium. Response within one working day.",
-});
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: "meta" });
+  return buildMetadata({
+    locale,
+    path: "/contact",
+    title: t("contactTitle"),
+    description: t("contactDescription"),
+  });
+}
 
-export default Page;
+export default async function ContactPage({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
+  const { locale } = await params;
+  setRequestLocale(locale);
+  return <ContactClient />;
+}

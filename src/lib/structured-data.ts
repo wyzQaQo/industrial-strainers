@@ -1,29 +1,12 @@
-/**
- * schema.org generators for product detail pages.
- *
- * Kept separate from src/lib/seo-schema.ts, which holds the site-wide
- * Organization / WebSite / FAQ builders used by layout.tsx. These generators
- * are per-product and take a `Product` from src/data/products.ts.
- *
- * Emission rules:
- *  - `description` is always the answer lead, so the marked-up text is
- *    literally the first paragraph rendered under the H1.
- *  - `additionalProperty` mirrors the spec table row for row.
- *  - FAQ questions are only emitted when the corresponding block is rendered
- *    on the page (use cases, comparison rows). No question is invented.
- */
-
 import type { Product } from "@/data/products";
 
 export const SITE_URL = "https://100duplex.com";
 export const BRAND_NAME = "PUREFLOW INDUSTRIAL";
 
-/** Absolute canonical URL for a product detail page. */
-export function productUrl(slug: string): string {
-  return `${SITE_URL}/products/${slug}`;
+export function productUrl(slug: string, locale: string = "en"): string {
+  return `${SITE_URL}/${locale}/products/${slug}`;
 }
 
-/** Lowercase spec label into a readable PropertyValue name: "DESIGN CODE" -> "Design Code". */
 function titleCaseLabel(label: string): string {
   return label
     .toLowerCase()
@@ -31,9 +14,13 @@ function titleCaseLabel(label: string): string {
 }
 
 export function generateProductSchema(
-  product: Product
+  product: Product,
+  locale: string = "en"
 ): Record<string, unknown> {
-  const url = productUrl(product.slug);
+  const url = productUrl(product.slug, locale);
+  const imageUrl = product.image.startsWith("http")
+    ? product.image
+    : `${SITE_URL}${product.image}`;
 
   return {
     "@context": "https://schema.org",
@@ -42,7 +29,7 @@ export function generateProductSchema(
     name: product.h1,
     alternateName: product.name,
     description: product.answerLead,
-    image: [product.image],
+    image: [imageUrl],
     url,
     category: product.category,
     material: product.material,
@@ -59,23 +46,26 @@ export function generateProductSchema(
     audience: {
       "@type": "BusinessAudience",
       audienceType:
-        "Process engineers, EPC contractors, plant maintenance managers",
+        "Process engineers, data center thermal engineers, EPC contractors, plant maintenance managers",
     },
-    offers: {
-      "@type": "Offer",
-      priceCurrency: "USD",
-      price: String(Math.round((product.priceRange.low + product.priceRange.high) / 2)),
-      highPrice: String(product.priceRange.high),
-      lowPrice: String(product.priceRange.low),
-      priceValidUntil: "2027-12-31",
-      availability: "https://schema.org/InStock",
-      url,
-      seller: {
-        "@type": "Organization",
-        name: BRAND_NAME,
-        url: SITE_URL,
-      },
-    },
+    ...(product.priceRange.high > 0
+      ? {
+          offers: {
+            "@type": "AggregateOffer",
+            priceCurrency: "USD",
+            lowPrice: String(product.priceRange.low),
+            highPrice: String(product.priceRange.high),
+            priceValidUntil: "2027-12-31",
+            availability: "https://schema.org/InStock",
+            url,
+            seller: {
+              "@type": "Organization",
+              name: BRAND_NAME,
+              url: SITE_URL,
+            },
+          },
+        }
+      : {}),
     additionalProperty: product.specs.map((spec) => ({
       "@type": "PropertyValue",
       name: titleCaseLabel(spec.label),
@@ -89,13 +79,14 @@ export function generateProductSchema(
   };
 }
 
-/**
- * FAQPage built only from copy that is visibly rendered on the detail page:
- * the answer lead, the use-case list and the comparison table. Returns null
- * when the product has no use cases, so the caller can skip the script tag.
- */
 export function generateProductFAQSchema(
-  product: Product
+  product: Product,
+  locale: string = "en",
+  labels?: {
+    whatIs: string;
+    whereUsed: string;
+    howCompares: string;
+  }
 ): Record<string, unknown> | null {
   if (product.useCases.length === 0) return null;
 
@@ -108,7 +99,7 @@ export function generateProductFAQSchema(
   }> = [
     {
       "@type": "Question",
-      name: `What is ${article} ${product.shortName}?`,
+      name: labels?.whatIs ?? `What is ${article} ${product.shortName}?`,
       acceptedAnswer: {
         "@type": "Answer",
         text: product.answerLead,
@@ -116,7 +107,7 @@ export function generateProductFAQSchema(
     },
     {
       "@type": "Question",
-      name: `Where is the ${product.shortName} used?`,
+      name: labels?.whereUsed ?? `Where is the ${product.shortName} used?`,
       acceptedAnswer: {
         "@type": "Answer",
         text: product.useCases
@@ -126,13 +117,13 @@ export function generateProductFAQSchema(
     },
   ];
 
-  // Only emit a comparison question when the table is actually on the page —
-  // GeoComparison always renders every row of product.comparison.rows.
   const firstRow = product.comparison.rows[0];
   if (firstRow) {
     questions.push({
       "@type": "Question",
-      name: `How does the ${product.shortName} compare with a ${product.comparison.alternativeLabel.toLowerCase()}?`,
+      name:
+        labels?.howCompares ??
+        `How does the ${product.shortName} compare with a ${product.comparison.alternativeLabel.toLowerCase()}?`,
       acceptedAnswer: {
         "@type": "Answer",
         text: product.comparison.rows
@@ -148,13 +139,16 @@ export function generateProductFAQSchema(
   return {
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    "@id": `${productUrl(product.slug)}#faq`,
+    "@id": `${productUrl(product.slug, locale)}#faq`,
     mainEntity: questions,
   };
 }
 
 export function generateBreadcrumbSchema(
-  product: Product
+  product: Product,
+  locale: string = "en",
+  homeLabel: string = "Home",
+  productsLabel: string = "Products"
 ): Record<string, unknown> {
   return {
     "@context": "https://schema.org",
@@ -163,34 +157,36 @@ export function generateBreadcrumbSchema(
       {
         "@type": "ListItem",
         position: 1,
-        name: "Home",
-        item: SITE_URL,
+        name: homeLabel,
+        item: `${SITE_URL}/${locale}`,
       },
       {
         "@type": "ListItem",
         position: 2,
-        name: "Products",
-        item: `${SITE_URL}/products`,
+        name: productsLabel,
+        item: `${SITE_URL}/${locale}/products`,
       },
       {
         "@type": "ListItem",
         position: 3,
         name: product.h1,
-        item: productUrl(product.slug),
+        item: productUrl(product.slug, locale),
       },
     ],
   };
 }
 
 export function generateWebPageSchema(
-  product: Product
+  product: Product,
+  locale: string = "en"
 ): Record<string, unknown> {
-  const url = productUrl(product.slug);
+  const url = productUrl(product.slug, locale);
   return {
     "@context": "https://schema.org",
     "@type": "WebPage",
     "@id": `${url}#webpage`,
     url,
+    inLanguage: locale,
     name: product.h1,
     description: product.answerLead,
     isPartOf: {

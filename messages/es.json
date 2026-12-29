@@ -1,35 +1,353 @@
 {
+  "meta": {
+    "homeTitle": "PUREFLOW | Filtros Dúplex y Refrigeración Líquida para IA",
+    "homeDescription": "Filtros dúplex de acero 316L, patines de retrolavado para centros de datos de IA y mallas de alambre en cuña. Certificados API 6D y PED.",
+    "productsTitle": "Filtros Industriales, Skids CDU y Mallas en Cuña | PUREFLOW",
+    "productsDescription": "Catálogo de filtros de cesta dúplex 316L, skids de retrolavado para refrigeración líquida de IA, filtros tipo Y, autolimpiantes y Hastelloy C276.",
+    "aboutTitle": "Sobre PUREFLOW | Fabricante de Filtros Industriales 316L",
+    "aboutDescription": "Fabricante especializado en filtros dúplex 316L, skids de refrigeración líquida para IA y mallas en cuña. Trazabilidad EN 10204 3.1 y prueba 1,5x.",
+    "contactTitle": "Solicitar Cotización Técnica (RFQ) | PUREFLOW INDUSTRIAL",
+    "contactDescription": "Envíe diámetro, presión, fluido o refrigerante y micraje. Propuesta técnica en 48 horas a través de sales@100duplex.com y WhatsApp.",
+    "articlesTitle": "Artículos Técnicos y Guías de Filtración | PUREFLOW",
+    "articlesDescription": "Guías de selección y notas técnicas sobre filtros dúplex, refrigeración líquida en centros de datos de IA y mallas de alambre en cuña."
+  },
   "nav": {
     "home": "Inicio",
     "products": "Productos",
+    "liquidCooling": "Refrigeración IA",
+    "specifications": "Normas",
     "about": "Nosotros",
+    "articles": "Artículos",
     "contact": "Contacto",
-    "rfq": "RFQ",
-    "requestQuote": "Solicitar presupuesto"
+    "rfq": "Cotizar",
+    "requestQuote": "Solicitar cotización",
+    "selectLanguage": "Seleccionar idioma",
+    "toggleMenu": "Abrir menú de navegación",
+    "tagline": "Filtros Dúplex y Refrigeración Líquida"
   },
-  "hero": {
-    "title": "Filtros de cesta dobles industriales y mallas de alambre en cuña",
-    "subtitle": "Filtración de tuberías en acero inoxidable 316L — certificado API 6D y PED, probado hidrostáticamente a 1,5x la presión de diseño.",
-    "ctaPrimary": "Explorar productos",
-    "ctaSecondary": "Solicitar presupuesto"
+  "home": {
+    "heroEyebrow": "FILTRACIÓN CONTINUA PARA PROCESOS Y CENTROS DE DATOS IA",
+    "heroTitleStart": "Mantenga el flujo ",
+    "heroTitleAccent": "activo",
+    "heroTitleEnd": " durante el mantenimiento",
+    "heroSubtitle": "Filtros de cesta dúplex 316L, skids automáticos de retrolavado para refrigeración líquida de IA y mallas de alambre en cuña para operación sin paradas.",
+    "heroCtaPrimary": "Solicitar cotización técnica",
+    "heroCtaSecondary": "Ver refrigeración líquida IA",
+    "heroSpec1": "316L / Electropulido Ra ≤ 0,4 µm",
+    "heroSpec2": "Clase 150–2500 ANSI / DIN EN 1092-1",
+    "heroSpec3": "Ranura de 25 µm a 6 mm",
+    "metrics": {
+      "pressureTest": "Prueba Hidrostática",
+      "slotTolerance": "Tolerancia de Ranura",
+      "sizeRange": "Rango de Diámetros",
+      "pressureClass": "Clase de Presión"
+    },
+    "blueOceanEyebrow": "NUEVA LÍNEA — REFRIGERACIÓN LÍQUIDA PARA CENTROS DE DATOS IA",
+    "blueOceanTitle": "Filtros dúplex automáticos y skids de retrolavado para lazos CDU",
+    "blueOceanSubtitle": "Las placas frías de GPU emplean microcanales que se obstruyen con partículas de 25–50 µm. Nuestros filtros dúplex 316L electropulidos y skids N+1 garantizan flujo continuo con telemetría Modbus TCP / BACnet.",
+    "blueOceanBadge": "REFRIGERACIÓN LÍQUIDA IA",
+    "blueOceanCta": "Ver especificaciones técnicas",
+    "productsEyebrow": "CATÁLOGO DE FILTRACIÓN INDUSTRIAL",
+    "productsTitle": "Sistemas de filtración diseñados para servicio continuo",
+    "productsSubtitle": "Cada unidad sometida a presión se prueba hidrostáticamente a 1,5x la presión nominal con trazabilidad completa EN 10204 3.1.",
+    "viewAllProducts": "Ver los 10 modelos de ingeniería",
+    "viewSpecs": "Ver especificaciones",
+    "standardsEyebrow": "DISEÑO Y CONTROL DE CALIDAD",
+    "standardsTitle": "Fabricados bajo estándares industriales internacionales",
+    "standards": [
+      {
+        "icon": "316L",
+        "title": "INTEGRIDAD METALÚRGICA Y PMI",
+        "desc": "Partes húmedas en SS316L (CF8M), 316L electropulido, Duplex 2205 o Hastelloy C276. Verificados por espectrometría PMI con certificados EN 10204 3.1."
+      },
+      {
+        "icon": "API",
+        "title": "CUMPLIMIENTO API 6D Y PED",
+        "desc": "Fabricación conforme a API 6D, Directiva PED 2014/68/EU Módulo H y NACE MR0175 para servicio ácido, más pruebas de fugas de helio para lazos de refrigeración."
+      },
+      {
+        "icon": "1,5x",
+        "title": "100 % PROBADOS A PRESIÓN",
+        "desc": "Cada carcasa pasa prueba hidrostática a 1,5x la presión de diseño y prueba de estanqueidad en la válvula desviadora con certificado serializado."
+      },
+      {
+        "icon": "CNC",
+        "title": "MECANIZADO CNC Y RANURA DE PRECISIÓN",
+        "desc": "Bridas mecanizadas en CNC de 5 ejes y mallas de alambre en cuña soldadas por resistencia hasta 25 µm para protección de placas frías y procesos."
+      }
+    ],
+    "whyEyebrow": "INGENIERÍA ESPECIALIZADA EN FILTRACIÓN",
+    "whyTitle": "Especialistas en filtración, no un taller genérico de válvulas",
+    "whySubtitle": "Desde el polo industrial de válvulas y tuberías de Wenzhou, PUREFLOW suministra directamente a contratistas EPC, integradores térmicos de centros de datos y plantas de proceso.",
+    "whyCta": "Hablar con un ingeniero",
+    "reasons": [
+      {
+        "title": "ENFOQUE EN DÚPLEX Y SKIDS AUTOMÁTICOS",
+        "desc": "Dedicados exclusivamente a filtros de cesta en línea, elementos de alambre en cuña y patines de retrolavado de servicio continuo."
+      },
+      {
+        "title": "LIMPIEZA PARA REFRIGERACIÓN DIRECT-TO-CHIP",
+        "desc": "Electropulido, pasivado y enjuague ultrasónico con agua desionizada para circuitos de glicol PG25/EG25 y agua tratada."
+      },
+      {
+        "title": "DOCUMENTACIÓN COMPLETA Y PRUEBA FAT",
+        "desc": "Cada pedido incluye planos dimensionales, P&ID, certificados EN 10204 3.1, reportes hidrostáticos y protocolos FAT para paquetes en skid."
+      },
+      {
+        "title": "INGENIERÍA OEM Y A MEDIDA",
+        "desc": "Perforación de bridas ANSI, DIN, JIS o Tri-Clamp sanitario, aleaciones especiales, transmisores de presión diferencial y cestas de repuesto compatibles."
+      }
+    ],
+    "industriesEyebrow": "SECTORES ATENDIDOS",
+    "industries": [
+      "CENTROS DE DATOS IA (REFRIGERACIÓN LÍQUIDA)",
+      "PLANTAS QUÍMICAS",
+      "REFINERÍAS DE PETRÓLEO",
+      "TRATAMIENTO DE AGUA",
+      "GENERACIÓN ELÉCTRICA",
+      "PULPA Y PAPEL",
+      "MINERÍA Y MINERALES",
+      "INDUSTRIA FARMACÉUTICA"
+    ],
+    "ctaTitleStart": "¿Necesita una configuración ",
+    "ctaTitleAccent": "a medida",
+    "ctaTitleEnd": " de filtro o skid CDU?",
+    "ctaSubtitle": "Envíe su P&ID, caudal, micraje o especificación de refrigerante. Nuestros ingenieros devuelven una propuesta técnica con cálculo de caída de presión en 48 horas.",
+    "ctaButton": "Solicitar propuesta técnica",
+    "ctaEmailLabel": "CORREO",
+    "ctaWaLabel": "WHATSAPP",
+    "ctaResponseLabel": "RESPUESTA",
+    "ctaResponseValue": "EN 24–48 HORAS"
   },
-  "cta": {
-    "title": "¿Necesita una solución de filtración personalizada?",
-    "subtitle": "Envíe sus especificaciones de proceso: nuestros ingenieros devuelven una propuesta técnica completa en 48 horas.",
-    "button": "Solicitar presupuesto"
+  "productsPage": {
+    "eyebrow": "CATÁLOGO DE INGENIERÍA",
+    "title": "Filtros industriales, skids de refrigeración IA y mallas en cuña",
+    "subtitle": "Filtros dúplex 316L de flujo continuo, skids automáticos de retrolavado para centros de datos de IA, filtros tipo Y forjados y elementos de alambre en cuña.",
+    "filterAll": "Todos los sistemas",
+    "viewSpecsPrefix": "Ver especificaciones",
+    "blueOceanBadge": "REFRIGERACIÓN IA",
+    "selectHeading": "¿Cómo seleccionar el filtro industrial adecuado?",
+    "selectIntro": "Cuatro parámetros definen el tamaño y la metalurgia del equipo. Especificarlos desde el inicio evita pérdidas de carga excesivas e incompatibilidades de bridas.",
+    "selectCriteria": [
+      {
+        "term": "Diámetro nominal y norma de conexión",
+        "detail": "Indique el diámetro y el estándar — ASME B16.5, EN 1092-1, JIS B2220 o Tri-Clamp sanitario para circuitos secundarios CDU."
+      },
+      {
+        "term": "Clase de presión, temperatura y código de diseño",
+        "detail": "Dimensione para la presión máxima de diseño y especifique si requiere certificación ASME VIII, API 6D o PED 2014/68/EU."
+      },
+      {
+        "term": "Grado de filtración y presupuesto de caída de presión",
+        "detail": "Seleccione 25–100 µm en alambre en cuña para placas frías de GPU e intercambiadores, o 0,5–6 mm para sólidos gruesos."
+      },
+      {
+        "term": "Aleación del cuerpo y acabado superficial",
+        "detail": "Elija SS316L, 316L electropulido (Ra ≤ 0,4 µm), Duplex 2205 o Hastelloy C276 según la química del fluido y el contenido de cloruros."
+      }
+    ],
+    "docsHeading": "Documentación suministrada con cada equipo",
+    "docsIntro": "Los registros de calidad se emiten por número de serie para agilizar la recepción mecánica en obra y proyectos EPC.",
+    "docsList": [
+      {
+        "title": "Certificados de material.",
+        "detail": "Certificados EN 10204 3.1 para carcasa y cesta filtrante con trazabilidad completa por colada."
+      },
+      {
+        "title": "Registros de prueba hidrostática y fugas.",
+        "detail": "Pruebas a 1,5x la presión nominal, verificación de asiento de válvula desviadora y ensayos con helio en equipos de refrigeración líquida."
+      },
+      {
+        "title": "Informes de limpieza y ensayos no destructivos.",
+        "detail": "Verificación PMI, mapas de soldadura, reportes END (PT/RT/UT) y limpieza ultrasónica cuando aplica."
+      },
+      {
+        "title": "Manual de instalación y mantenimiento.",
+        "detail": "Sentido de flujo, holgura de extracción de cestas, esquemas eléctricos de actuadores y pares de apriete."
+      }
+    ],
+    "rfqHeading": "¿Necesita una configuración especial fuera de catálogo?",
+    "rfqSubtitle": "Envíe su P&ID, hoja de datos CDU o plano de cesta. Cotizamos bridas especiales, aleaciones exóticas, elementos de 25 µm y skids probados FAT en 48 horas.",
+    "rfqCta": "Solicitar cotización especial"
+  },
+  "productDetail": {
+    "breadcrumbHome": "Inicio",
+    "breadcrumbProducts": "Productos",
+    "requestQuote": "Solicitar cotización técnica",
+    "allProducts": "Todos los productos",
+    "overviewHeading": "Descripción técnica",
+    "keyDimensions": "PARÁMETROS CLAVE",
+    "applicationsEyebrow": "APLICACIONES",
+    "whereUsedHeading": "¿Dónde se utiliza este equipo?",
+    "environmentsHeading": "ENTORNOS DE OPERACIÓN",
+    "techDataEyebrow": "DATOS TÉCNICOS",
+    "coreParamsHeading": "Tabla completa de especificaciones",
+    "selectionEyebrow": "GUÍA DE SELECCIÓN",
+    "vsWord": "frente a",
+    "relatedEyebrow": "SISTEMAS RELACIONADOS",
+    "relatedHeading": "Otros filtros y módulos de filtración",
+    "backToCatalogue": "Volver al catálogo completo de filtros",
+    "faqWhatIs": "¿Qué es el {name}?",
+    "faqWhereUsed": "¿Dónde se utiliza el {name}?",
+    "faqCompare": "¿Cómo se compara el {name} con {alt}?"
+  },
+  "aboutPage": {
+    "eyebrow": "SOBRE PUREFLOW INDUSTRIAL",
+    "titleStart": "Ingeniería de ",
+    "titleAccent": "Filtración",
+    "titleEnd": " de Precisión",
+    "subtitle": "Especialistas en filtros dúplex 316L, skids automáticos de retrolavado para centros de datos de IA y mallas de alambre en cuña fabricados en el clúster industrial de Wenzhou.",
+    "manufacturingEyebrow": "CAPACIDADES DE FABRICACIÓN",
+    "manufacturingTitleStart": "Producción ",
+    "manufacturingTitleAccent": "Integrada",
+    "manufacturingTitleEnd": " y Pruebas",
+    "manufacturingBody": "Nuestra planta integra fundición a la cera perdida, mecanizado CNC de 5 ejes, soldadura robótica de alambre en cuña, electropulido y banco de pruebas hidrostáticas 1,5x y FAT bajo control de calidad unificado.",
+    "capabilities": [
+      "Fundición de precisión (CF8M / Aleaciones)",
+      "Mecanizado CNC de 5 ejes",
+      "Soldadura robótica de alambre en cuña",
+      "Electropulido (Ra ≤ 0,4 µm)",
+      "Banco hidrostático 1,5x y prueba de helio",
+      "Espectrómetro PMI de aleaciones",
+      "Ensayos END (PT / RT / UT)",
+      "Ensamblaje de skids y prueba FAT"
+    ],
+    "factoryImageAlt": "Taller de mecanizado CNC y ensamblaje de filtros industriales PUREFLOW",
+    "exploreEyebrow": "EXPLORE NUESTRAS LÍNEAS",
+    "exploreCards": [
+      {
+        "title": "Refrigeración Líquida Centros de Datos IA",
+        "desc": "Filtros dúplex automáticos 316L electropulidos, cestas micro-ranura de 25–100 µm y skids N+1 con Modbus TCP / BACnet.",
+        "href": "/products#ai-datacenter-cooling"
+      },
+      {
+        "title": "Filtros Dúplex y Tipo Y",
+        "desc": "Filtros dúplex continuos en 316L y Hastelloy C276 y filtros tipo Y forjados Clase 1500/2500 según API 6D y PED.",
+        "href": "/products#strainer-range"
+      },
+      {
+        "title": "Mallas en Cuña y Paquetes Skid",
+        "desc": "Cilindros de alambre en cuña (0,05–6 mm) y skids de filtración probados en fábrica según el P&ID del cliente.",
+        "href": "/products#screen-elements"
+      }
+    ],
+    "viewSpecs": "Ver especificaciones",
+    "faqEyebrow": "PREGUNTAS FRECUENTES",
+    "faqTitleStart": "Preguntas técnicas sobre ",
+    "faqTitleAccent": "Filtración",
+    "faqs": [
+      {
+        "q": "¿Cuál es la caída de presión limpia en un filtro de cesta dúplex?",
+        "a": "Depende del caudal, la viscosidad y el área libre de la cesta. En un filtro dúplex 316L correctamente dimensionado a caudal nominal, la caída de presión limpia suele ser inferior a 0,08–0,1 bar. Entregamos el cálculo de pérdida de carga con cada oferta."
+      },
+      {
+        "q": "¿Por qué especificar cestas de alambre en cuña de 25–50 µm para centros de datos de IA?",
+        "a": "Las placas frías direct-to-chip tienen microcanales muy estrechos vulnerables a residuos de 25–50 µm. Las cestas soldadas en 316L electropulido evitan el desprendimiento de fibras propio de los cartuchos desechables y son reutilizables."
+      },
+      {
+        "q": "¿Cuál es la diferencia entre un filtro simplex y uno dúplex?",
+        "a": "El filtro simplex requiere detener la línea para limpiar la cesta. El filtro dúplex cuenta con dos cámaras y una válvula desviadora manual o motorizada para mantener el caudal sin interrupción."
+      },
+      {
+        "q": "¿Qué estándares de bridas y clases de presión fabrican?",
+        "a": "Fabricamos bajo ASME B16.5 (Clase 150#–2500#), DIN EN 1092-1 (PN10–PN400), JIS B2220 y conexiones sanitarias Tri-Clamp para colectores CDU."
+      },
+      {
+        "q": "¿Qué certificados acompañan cada envío?",
+        "a": "Incluimos certificados EN 10204 3.1, verificación PMI, protocolo hidrostático a 1,5x, control dimensional y reporte FAT en los skids completos."
+      }
+    ]
+  },
+  "contactPage": {
+    "eyebrow": "SOLICITUD DE COTIZACIÓN (RFQ)",
+    "titleStart": "Cotización ",
+    "titleAccent": "Técnica",
+    "subtitle": "Envíe sus parámetros de proceso o de refrigeración líquida CDU. Nuestros ingenieros preparan una propuesta técnica con planos y precios en 48 horas.",
+    "formHeading": "Formulario de Especificación Técnica",
+    "nameLabel": "Nombre completo",
+    "namePlaceholder": "Su nombre completo",
+    "nameError": "Por favor, indique su nombre.",
+    "emailLabel": "Correo corporativo",
+    "emailPlaceholder": "nombre@empresa.com",
+    "emailError": "Por favor, ingrese un correo electrónico corporativo válido.",
+    "companyLabel": "Empresa / EPC / Centro de Datos",
+    "companyPlaceholder": "Nombre de la organización",
+    "categoryLabel": "Aplicación principal",
+    "categories": [
+      "Refrigeración Líquida Centro de Datos IA (CDU / FWS)",
+      "Filtro de Cesta Dúplex Industrial 316L",
+      "Skid Automático de Retrolavado",
+      "Malla de Alambre en Cuña / Cesta de Repuesto",
+      "Filtro Tipo Y Forjado / Aleación C276"
+    ],
+    "specLabel": "Parámetros de proceso y filtración",
+    "specPlaceholder": "Fluido o refrigerante (ej. PG25, agua de mar, proceso químico), caudal (m³/h o GPM), presión y temperatura de diseño, micraje, diámetro y norma de brida...",
+    "specError": "Por favor, detalle los parámetros principales de su proceso.",
+    "submitButton": "Enviar solicitud técnica",
+    "receivedEyebrow": "RFQ RECIBIDA",
+    "receivedTitleStart": "Revisión técnica ",
+    "receivedTitleAccent": "iniciada",
+    "receivedBody": "Gracias. Nuestro equipo de ingeniería revisará sus parámetros y responderá en 24–48 horas. Para consultas urgentes, escriba a sales@100duplex.com o contáctenos por WhatsApp.",
+    "submitAnother": "Enviar otra consulta",
+    "detailsHeading": "Contacto directo de ingeniería",
+    "directCardTitle": "VENTAS E INGENIERÍA",
+    "addressCardTitle": "BASE DE FABRICACIÓN",
+    "waTitle": "WhatsApp Ingeniería Directa",
+    "waSubtitle": "+1 (786) 408-2951 — Soporte rápido de P&ID y hojas de datos",
+    "browseEyebrow": "EXPLORAR SISTEMAS DE FILTRACIÓN",
+    "faqEyebrow": "PREGUNTAS SOBRE COTIZACIONES",
+    "faqTitleStart": "Antes de enviar su ",
+    "faqTitleAccent": "RFQ",
+    "faqTitleEnd": "",
+    "faqs": [
+      {
+        "q": "¿Qué datos agilizan una cotización precisa?",
+        "a": "Comparta tipo de fluido o refrigerante, caudal (m³/h o GPM), presión y temperatura de diseño, micraje objetivo, diámetro, norma de brida (ANSI/DIN/Tri-Clamp) y aleación requerida."
+      },
+      {
+        "q": "¿Cuánto tarda la propuesta de ingeniería?",
+        "a": "Los filtros dúplex estándar y mallas se cotizan en 24 horas. Los skids CDU de retrolavado, actuadores y aleaciones especiales incluyen planos y precio en 48 horas."
+      },
+      {
+        "q": "¿Fabrican cestas de repuesto compatibles con carcasas existentes?",
+        "a": "Sí. Envíe medidas o plano de su cesta actual y fabricamos repuestos en alambre en cuña 316L electropulido con certificado EN 10204 3.1."
+      }
+    ]
+  },
+  "articlesPage": {
+    "eyebrow": "RECURSOS TÉCNICOS",
+    "title": "Artículos Técnicos e Ingeniería",
+    "subtitle": "Guías de selección, comparativas de aleaciones y notas sobre refrigeración líquida y filtración industrial de nuestro equipo técnico.",
+    "comingSoon": "BIBLIOTECA TÉCNICA",
+    "emptyTitle": "Próximamente nuevas guías de ingeniería.",
+    "emptyBody": "Mientras tanto, consulte las tablas de parámetros y comparativas completas en nuestras 10 páginas de productos.",
+    "browseProducts": "Ver especificaciones de productos",
+    "readArticle": "Leer artículo",
+    "publishedLabel": "Publicado",
+    "allArticles": "Todos los artículos",
+    "ctaEyebrow": "SOLICITAR COTIZACIÓN",
+    "ctaTitle": "¿Necesita dimensionar un filtro para su línea?",
+    "ctaBody": "Envíe fluido, caudal, presión y micraje; nuestros ingenieros preparan una propuesta completa en 48 horas."
   },
   "footer": {
-    "rights": "Todos los derechos reservados."
+    "description": "Fabricante especializado en filtros de cesta dúplex 316L, skids de retrolavado para refrigeración líquida de centros de datos de IA y mallas en cuña. Certificados API 6D y PED.",
+    "navigation": "Navegación",
+    "contact": "Contacto Directo",
+    "certifications": "Normas y Cumplimiento",
+    "whatsappLabel": "WhatsApp",
+    "emailLabel": "Correo",
+    "rights": "TODOS LOS DERECHOS RESERVADOS.",
+    "legalNote": "Exportación industrial B2B — English, Deutsch, Español, العربية, Русский"
   },
-  "products": {
-    "backToProducts": "Volver a Productos",
-    "title": "Filtros industriales y mallas de alambre en cuña — Catálogo completo",
-    "subtitle": "Filtros de cesta dobles, filtros tipo Y, filtros autolimpiantes y elementos de malla de alambre en cuña.",
-    "viewDetails": "Ver detalles",
-    "related": "Productos relacionados"
-  },
-  "common": {
-    "requestQuote": "Solicitar presupuesto",
-    "b2b": "Industrial mayorista"
+  "quickInquiry": {
+    "trigger": "Cotizar ahora",
+    "triggerAria": "Abrir panel de consulta técnica rápida",
+    "eyebrow": "MESA DE INGENIERÍA",
+    "title": "¿Necesita cotizar un filtro o skid CDU?",
+    "subtitle": "Contacte directamente con nuestros ingenieros por WhatsApp o correo con diámetro, caudal y micraje.",
+    "whatsappCta": "WhatsApp +1 (786) 408-2951",
+    "emailCta": "Correo sales@100duplex.com",
+    "formCta": "Abrir formulario RFQ completo",
+    "close": "Cerrar"
   }
 }

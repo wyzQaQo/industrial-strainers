@@ -1,28 +1,48 @@
-export const navLinks = [
-  { label: "PRODUCTS", href: "/products" },
-  { label: "SPECIFICATIONS", href: "/about#specs" },
-  { label: "INDUSTRIES", href: "/about#industries" },
-  { label: "FACTORY", href: "/about#factory" },
-  { label: "CONTACT", href: "/contact" },
+export interface NavLinkItem {
+  key: "products" | "liquidCooling" | "specifications" | "about" | "articles" | "contact";
+  href: string;
+}
+
+export const navLinks: NavLinkItem[] = [
+  { key: "products", href: "/products" },
+  { key: "liquidCooling", href: "/products#ai-datacenter-cooling" },
+  { key: "specifications", href: "/about#specs" },
+  { key: "about", href: "/about" },
+  { key: "articles", href: "/articles" },
+  { key: "contact", href: "/contact" },
 ];
 
 export const companyInfo = {
   name: "PUREFLOW INDUSTRIAL",
   shortName: "PUREFLOW",
+  domain: "100duplex.com",
+  url: "https://100duplex.com",
   tagline: "Industrial Duplex Strainers & Wedge Wire Screens",
-  phone: "+86-577-8888-0000",
+  phone: "+1 (786) 408-2951",
   email: "sales@100duplex.com",
-  whatsapp: "+86-137-0000-0000",
-  address: "No. 88, Binhai Industrial Park, Wenzhou, Zhejiang, China — Global Valve & Filtration Hub",
+  whatsapp: "+1 (786) 408-2951",
+  whatsappDigits: "17864082951",
+  whatsappUrl: "https://wa.me/17864082951",
+  address: "Binhai Industrial Park, Wenzhou, Zhejiang, China — Valve & Filtration Manufacturing Base",
 };
 
-export const stats = [
-  { value: 20, suffix: "+", label: "Years Manufacturing" },
-  { value: 25, suffix: "k㎡", label: "Production Facility" },
-  { value: 300, suffix: "+", label: "Global Clients" },
-  { value: 99.7, suffix: "%", label: "Quality Pass Rate" },
+export interface EngineeringMetric {
+  key: "pressureTest" | "slotTolerance" | "sizeRange" | "pressureClass";
+  value: string;
+}
+
+export const engineeringMetrics: EngineeringMetric[] = [
+  { key: "pressureTest", value: "1.5x" },
+  { key: "slotTolerance", value: "±0.05 mm" },
+  { key: "sizeRange", value: '1/2"–48"' },
+  { key: "pressureClass", value: "150#–2500#" },
 ];
 
 export const certifications = [
-  "ISO 9001:2015", "API 6D", "CE/PED", "ATEX", "NACE MR0175", "DNV-GL",
+  "ISO 9001:2015",
+  "API 6D",
+  "CE / PED 2014/68/EU",
+  "EN 10204 3.1",
+  "NACE MR0175",
+  "ATEX",
 ];

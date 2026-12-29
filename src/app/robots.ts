@@ -2,10 +2,6 @@ import type { MetadataRoute } from "next";
 
 const BASE_URL = "https://100duplex.com";
 
-/**
- * AI crawler policy: explicitly allow answer-engine and training crawlers so
- * passage retrieval is not gated by an ambiguous wildcard group.
- */
 const AI_CRAWLERS = [
   "GPTBot",
   "OAI-SearchBot",
@@ -21,6 +17,8 @@ const AI_CRAWLERS = [
   "meta-externalagent",
   "Bytespider",
   "Amazonbot",
+  "YandexAdditional",
+  "YandexAdditionalBot",
 ];
 
 export default function robots(): MetadataRoute.Robots {

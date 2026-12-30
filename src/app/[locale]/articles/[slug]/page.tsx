@@ -18,9 +18,6 @@ import type { ReactNode } from "react";
 interface ArticlePageProps {
   params: Promise<{ locale: string; slug: string }>;
 }
-
-export const dynamicParams = false;
-
 export function generateStaticParams() {
   return routing.locales.flatMap((locale) =>
     listArticleSlugs().map((slug) => ({ locale, slug }))

@@ -104,7 +104,7 @@ export default function HomeClient({
               {blueOceanProducts.map((prod) => (
                 <div key={prod.slug} className="card-cq">
                   <article className="card-tech group !p-0 overflow-hidden h-full flex flex-col border-accent/40">
-                    <div className="relative h-56 overflow-hidden bg-primary">
+                    <div className="relative aspect-[4/3] overflow-hidden bg-primary">
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img
                         src={prod.image}

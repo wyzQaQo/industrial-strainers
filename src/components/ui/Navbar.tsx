@@ -31,11 +31,13 @@ export default function Navbar() {
         className="max-w-[1400px] mx-auto h-full flex items-center justify-between px-6 gap-4"
       >
         <Link href="/" className="flex items-center gap-3 group shrink-0">
-          <div className="w-10 h-10 border border-accent flex items-center justify-center">
-            <span className="text-accent font-bold text-sm" dir="ltr">
-              PF
-            </span>
-          </div>
+          <img
+            src="/logo.svg"
+            alt="100Duplex industrial strainers logo"
+            width={38}
+            height={38}
+            className="w-9 h-9 shrink-0"
+          />
           <div className="hidden sm:block">
             <div className="text-white font-bold text-xs tracking-[0.1em]" dir="ltr">
               {companyInfo.shortName}

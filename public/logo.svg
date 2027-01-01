@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="100duplex Industrial Strainers Logo">
+  <polygon points="10,4 54,4 60,10 60,54 54,60 10,60 4,54 4,10" fill="#0B192C" stroke="#38BDF8" stroke-width="2.4"/>
+  <rect x="13" y="16" width="13" height="32" rx="3" fill="#CBD5E1"/>
+  <rect x="38" y="16" width="13" height="32" rx="3" fill="#38BDF8"/>
+  <line x1="16" y1="22" x2="23" y2="22" stroke="#0B192C" stroke-width="2.2"/>
+  <line x1="16" y1="28" x2="23" y2="28" stroke="#0B192C" stroke-width="2.2"/>
+  <line x1="16" y1="34" x2="23" y2="34" stroke="#0B192C" stroke-width="2.2"/>
+  <line x1="16" y1="40" x2="23" y2="40" stroke="#0B192C" stroke-width="2.2"/>
+  <rect x="25" y="28" width="14" height="8" fill="#F59E0B"/>
+  <circle cx="32" cy="32" r="2.5" fill="#0B192C"/>
+</svg>

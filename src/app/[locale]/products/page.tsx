@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { buildMetadata } from "@/lib/page-metadata";
 import { Link } from "@/i18n/navigation";
+import { GeoLeadLinks } from "@/components/geo/GeoBlocks";
+import { leadItems } from "@/data/lead-links";
 import { setRequestLocale, getTranslations } from "next-intl/server";
 import { routing } from "@/i18n/routing";
 import {
@@ -37,9 +39,10 @@ export default async function ProductsPage({
   const { locale } = await params;
   setRequestLocale(locale);
 
-  const [t, tNav] = await Promise.all([
+  const [t, tNav, tLinks] = await Promise.all([
     getTranslations({ locale, namespace: "productsPage" }),
     getTranslations({ locale, namespace: "nav" }),
+    getTranslations({ locale, namespace: "leadLinks" }),
   ]);
 
   const localizedProducts = getLocalizedProducts(locale);
@@ -103,7 +106,18 @@ export default async function ProductsPage({
           <h1 className="text-[clamp(2rem,5vw,3.5rem)] font-bold mb-4 max-w-[960px]">
             {t("title")}
           </h1>
-          <p className="text-body max-w-[700px]">{t("subtitle")}</p>
+          <p className="text-body max-w-[700px]">
+            {t("subtitle")}
+            <GeoLeadLinks
+              items={leadItems(locale, [
+                "duplex-basket-strainer",
+                "cdu-secondary-loop-backwash-skid",
+                "wedge-wire-screen-element",
+              ])}
+              intro={tLinks("intro")}
+              conjunction={tLinks("and")}
+            />
+          </p>
         </div>
       </section>
 
@@ -114,6 +128,8 @@ export default async function ProductsPage({
           filterAll: t("filterAll"),
           viewSpecsPrefix: t("viewSpecsPrefix"),
           blueOceanBadge: t("blueOceanBadge"),
+          leadLinksIntro: tLinks("intro"),
+          leadLinksAnd: tLinks("and"),
         }}
       />
 

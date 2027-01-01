@@ -349,5 +349,9 @@
     "emailCta": "بريد sales@100duplex.com",
     "formCta": "فتح نموذج RFQ الكامل",
     "close": "إغلاق"
+  },
+  "leadLinks": {
+    "intro": "صفحات المنتجات ذات الصلة:",
+    "and": "و"
   }
 }

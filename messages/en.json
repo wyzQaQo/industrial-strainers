@@ -349,5 +349,9 @@
     "emailCta": "Email sales@100duplex.com",
     "formCta": "Open full RFQ form",
     "close": "Close"
+  },
+  "leadLinks": {
+    "intro": "Related product pages:",
+    "and": "and"
   }
 }

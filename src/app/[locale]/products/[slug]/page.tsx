@@ -11,6 +11,7 @@ import {
 } from "@/data/products-i18n";
 import {
   GeoAnswerLead,
+  GeoInlineLeadLink,
   GeoSpecTable,
   GeoUseCases,
   GeoComparison,
@@ -61,6 +62,13 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
   if (!product) notFound();
 
   const t = await getTranslations({ locale, namespace: "productDetail" });
+  const leadPara1 = product.leadLinks?.[0];
+  const leadPara2 = product.leadLinks?.[1];
+  // Same rule as the internal-link audit: a <p> shorter than 25 characters is
+  // not counted as a paragraph, so for short tags the description is the
+  // second paragraph that receives the inline product link.
+  const tagIsSecondParagraph =
+    product.tag.replace(/\s+/g, " ").trim().length >= 25;
   const sections = getLocalizedProductSections(locale);
   const section = sections.find((entry) => entry.id === product.section);
   const allLocalized = getLocalizedProducts(locale);
@@ -130,7 +138,18 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
           </h1>
 
           <div className="max-w-[780px]">
-            <GeoAnswerLead>{product.answerLead}</GeoAnswerLead>
+            <GeoAnswerLead>
+              {product.answerLead}
+              {leadPara1 ? (
+                <>
+                  {" "}
+                  <GeoInlineLeadLink
+                    slug={leadPara1.slug}
+                    anchor={leadPara1.anchor}
+                  />
+                </>
+              ) : null}
+            </GeoAnswerLead>
           </div>
 
           <div className="mt-8 flex flex-wrap gap-4">
@@ -168,9 +187,27 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
               </h2>
               <p className="text-sub text-accent mb-6 tracking-[0.08em] font-semibold">
                 {product.tag}
+                {tagIsSecondParagraph && leadPara2 ? (
+                  <>
+                    {" "}
+                    <GeoInlineLeadLink
+                      slug={leadPara2.slug}
+                      anchor={leadPara2.anchor}
+                    />
+                  </>
+                ) : null}
               </p>
               <p className="text-body leading-relaxed mb-8">
                 {product.description}
+                {!tagIsSecondParagraph && leadPara2 ? (
+                  <>
+                    {" "}
+                    <GeoInlineLeadLink
+                      slug={leadPara2.slug}
+                      anchor={leadPara2.anchor}
+                    />
+                  </>
+                ) : null}
               </p>
               <h3 className="data-label mb-3">{t("keyDimensions")}</h3>
               <div className="grid grid-cols-2 gap-2">

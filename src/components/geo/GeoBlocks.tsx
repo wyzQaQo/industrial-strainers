@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { Link } from "@/i18n/navigation";
 
 export interface GeoAnswerLeadProps {
   children: ReactNode;
@@ -9,6 +10,63 @@ export function GeoAnswerLead({ children }: GeoAnswerLeadProps) {
     <p data-geo="answer-lead" className="text-lg leading-relaxed text-sub">
       {children}
     </p>
+  );
+}
+
+export interface GeoLeadLinkItem {
+  slug: string;
+  anchor: string;
+}
+
+export interface GeoInlineLeadLinkProps {
+  slug: string;
+  anchor: string;
+}
+
+/**
+ * Inline internal link rendered inside the first or second paragraph of a
+ * product / landing page. Anchors are short product phrases, never generic
+ * "View specifications" callouts and never whole card copy.
+ */
+export function GeoInlineLeadLink({ slug, anchor }: GeoInlineLeadLinkProps) {
+  return (
+    <Link href={`/products/${slug}`} className="lead-link">
+      {anchor}
+    </Link>
+  );
+}
+
+export interface GeoLeadLinksProps {
+  items: GeoLeadLinkItem[];
+  /** Localized lead-in phrase, e.g. "Related product pages:" */
+  intro: string;
+  /** Localized conjunction between the last two links, e.g. "and" */
+  conjunction: string;
+}
+
+/**
+ * Renders a short list of inline product links appended to a lead paragraph,
+ * e.g. "Related product pages: <a>316L duplex basket strainer</a> and
+ * <a>high-pressure Y-strainer</a>". Every link points to a real product route
+ * and its anchor is a product phrase.
+ */
+export function GeoLeadLinks({ items, intro, conjunction }: GeoLeadLinksProps) {
+  if (!items.length) return null;
+  return (
+    <span className="lead-links">
+      {" "}
+      {intro}{" "}
+      {items.map((item, index) => (
+        <span key={`${item.slug}-${index}`}>
+          {index > 0
+            ? index === items.length - 1
+              ? ` ${conjunction} `
+              : ", "
+            : null}
+          <GeoInlineLeadLink slug={item.slug} anchor={item.anchor} />
+        </span>
+      ))}
+    </span>
   );
 }
 

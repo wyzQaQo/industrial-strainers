@@ -1,12 +1,16 @@
 "use client";
 
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
+import { GeoLeadLinks } from "@/components/geo/GeoBlocks";
+import { leadItems } from "@/data/lead-links";
 import { engineeringMetrics } from "@/data/navigation";
 
 export default function AboutClient() {
+  const locale = useLocale();
   const t = useTranslations("aboutPage");
   const tHome = useTranslations("home");
+  const tLinks = useTranslations("leadLinks");
 
   const capabilities = t.raw("capabilities") as string[];
   const exploreCards = t.raw("exploreCards") as Array<{
@@ -26,7 +30,18 @@ export default function AboutClient() {
             <span className="metallic-text">{t("titleAccent")}</span>
             {t("titleEnd")}
           </h1>
-          <p className="text-body max-w-[680px]">{t("subtitle")}</p>
+          <p className="text-body max-w-[680px]">
+            {t("subtitle")}
+            <GeoLeadLinks
+              items={leadItems(locale, [
+                "ai-datacenter-liquid-cooling-duplex-strainer",
+                "duplex-basket-strainer",
+                "wedge-wire-screen-element",
+              ])}
+              intro={tLinks("intro")}
+              conjunction={tLinks("and")}
+            />
+          </p>
         </div>
       </section>
 
@@ -65,7 +80,18 @@ export default function AboutClient() {
                 {t("manufacturingTitleEnd")}
               </h2>
               <div className="space-y-4 text-body">
-                <p>{t("manufacturingBody")}</p>
+                <p>
+                  {t("manufacturingBody")}
+                  <GeoLeadLinks
+                    items={leadItems(locale, [
+                      "high-pressure-y-strainer",
+                      "automatic-self-cleaning-strainer",
+                      "skid-mounted-filtration-package",
+                    ])}
+                    intro={tLinks("intro")}
+                    conjunction={tLinks("and")}
+                  />
+                </p>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 mt-6">
                   {capabilities.map((cap) => (
                     <div

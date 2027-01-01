@@ -349,5 +349,9 @@
     "emailCta": "Почта sales@100duplex.com",
     "formCta": "Открыть полную форму RFQ",
     "close": "Закрыть"
+  },
+  "leadLinks": {
+    "intro": "Страницы связанных продуктов:",
+    "and": "и"
   }
 }

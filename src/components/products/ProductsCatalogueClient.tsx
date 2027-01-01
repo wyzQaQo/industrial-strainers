@@ -1,7 +1,10 @@
 "use client";
 
 import { useState } from "react";
+import { useLocale } from "next-intl";
 import { Link } from "@/i18n/navigation";
+import { GeoLeadLinks } from "@/components/geo/GeoBlocks";
+import { leadItems } from "@/data/lead-links";
 import type { Product, ProductSection } from "@/data/products";
 import { CARD_SPEC_COUNT } from "@/data/products";
 
@@ -18,6 +21,8 @@ interface ProductsCatalogueClientProps {
     filterAll: string;
     viewSpecsPrefix: string;
     blueOceanBadge: string;
+    leadLinksIntro: string;
+    leadLinksAnd: string;
   };
 }
 
@@ -26,6 +31,7 @@ export default function ProductsCatalogueClient({
   products,
   labels,
 }: ProductsCatalogueClientProps) {
+  const locale = useLocale();
   const [activeSection, setActiveSection] = useState<ProductSection | "all">("all");
 
   const visibleSections =
@@ -94,7 +100,20 @@ export default function ProductsCatalogueClient({
               >
                 {section.title}
               </h2>
-              <p className="text-body max-w-[760px] mb-10">{section.intro}</p>
+              <p className="text-body max-w-[760px] mb-10">
+                {section.intro}
+                {section.id === "ai-datacenter-cooling" ? (
+                  <GeoLeadLinks
+                    items={leadItems(locale, [
+                      "ai-datacenter-liquid-cooling-duplex-strainer",
+                      "cdu-secondary-loop-backwash-skid",
+                      "cdu-micro-slot-wedge-wire-basket",
+                    ])}
+                    intro={labels.leadLinksIntro}
+                    conjunction={labels.leadLinksAnd}
+                  />
+                ) : null}
+              </p>
 
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
                 {sectionProducts.map((prod) => (

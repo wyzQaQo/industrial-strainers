@@ -1,13 +1,17 @@
 "use client";
 
 import { useState, useId } from "react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
+import { GeoLeadLinks } from "@/components/geo/GeoBlocks";
+import { leadItems } from "@/data/lead-links";
 import { companyInfo } from "@/data/navigation";
 
 export default function ContactClient() {
+  const locale = useLocale();
   const t = useTranslations("contactPage");
   const tAbout = useTranslations("aboutPage");
+  const tLinks = useTranslations("leadLinks");
   const [submitted, setSubmitted] = useState(false);
   const [refCode, setRefCode] = useState("");
   const [form, setForm] = useState({
@@ -95,7 +99,18 @@ export default function ContactClient() {
             {t("titleStart")}
             <span className="metallic-text">{t("titleAccent")}</span>
           </h1>
-          <p className="text-body max-w-[660px]">{t("subtitle")}</p>
+          <p className="text-body max-w-[660px]">
+            {t("subtitle")}
+            <GeoLeadLinks
+              items={leadItems(locale, [
+                "duplex-basket-strainer",
+                "cdu-secondary-loop-backwash-skid",
+                "high-pressure-y-strainer",
+              ])}
+              intro={tLinks("intro")}
+              conjunction={tLinks("and")}
+            />
+          </p>
         </div>
       </section>
 
@@ -288,6 +303,14 @@ export default function ContactClient() {
                     >
                       {companyInfo.email}
                     </a>
+                    <GeoLeadLinks
+                      items={leadItems(locale, [
+                        "duplex-basket-strainer",
+                        "high-pressure-y-strainer",
+                      ])}
+                      intro={tLinks("intro")}
+                      conjunction={tLinks("and")}
+                    />
                   </p>
                   <p>
                     WhatsApp:{" "}

@@ -1,7 +1,9 @@
 "use client";
 
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
+import { GeoLeadLinks } from "@/components/geo/GeoBlocks";
+import { leadItems } from "@/data/lead-links";
 import { companyInfo, engineeringMetrics } from "@/data/navigation";
 import type { Product } from "@/data/products";
 import { CARD_SPEC_COUNT } from "@/data/products";
@@ -16,7 +18,9 @@ export default function HomeClient({
   blueOceanProducts,
   coreProducts,
 }: HomeClientProps) {
+  const locale = useLocale();
   const t = useTranslations("home");
+  const tLinks = useTranslations("leadLinks");
 
   const standards = t.raw("standards") as Array<{
     icon: string;
@@ -38,13 +42,34 @@ export default function HomeClient({
         <div className="absolute top-0 end-0 w-[46vw] h-[46vw] rounded-full bg-accent/10 blur-[140px] -z-10" />
 
         <div className="shell w-full relative">
-          <p className="text-label mb-5 uppercase">{t("heroEyebrow")}</p>
+          <p className="text-label mb-5 uppercase">
+            {t("heroEyebrow")}
+            <GeoLeadLinks
+              items={leadItems(locale, [
+                "ai-datacenter-liquid-cooling-duplex-strainer",
+                "duplex-basket-strainer",
+              ])}
+              intro={tLinks("intro")}
+              conjunction={tLinks("and")}
+            />
+          </p>
           <h1 className="text-[clamp(2.5rem,7.2vw,6.2rem)] leading-[0.94] tracking-[-0.04em] font-semibold max-w-[18ch]">
             {t("heroTitleStart")}
             <span className="metallic-text">{t("heroTitleAccent")}</span>
             {t("heroTitleEnd")}
           </h1>
-          <p className="lead-copy mt-6 max-w-[56ch]">{t("heroSubtitle")}</p>
+          <p className="lead-copy mt-6 max-w-[56ch]">
+            {t("heroSubtitle")}
+            <GeoLeadLinks
+              items={leadItems(locale, [
+                "duplex-basket-strainer",
+                "cdu-secondary-loop-backwash-skid",
+                "wedge-wire-screen-element",
+              ])}
+              intro={tLinks("intro")}
+              conjunction={tLinks("and")}
+            />
+          </p>
           <div className="mt-8 flex flex-wrap gap-4">
             <Link href="/contact" className="btn-tech btn-primary">
               <span>{t("heroCtaPrimary")}</span>
@@ -98,6 +123,15 @@ export default function HomeClient({
             </h2>
             <p className="text-body max-w-[780px] mb-12">
               {t("blueOceanSubtitle")}
+              <GeoLeadLinks
+                items={leadItems(locale, [
+                  "ai-datacenter-liquid-cooling-duplex-strainer",
+                  "cdu-secondary-loop-backwash-skid",
+                  "cdu-micro-slot-wedge-wire-basket",
+                ])}
+                intro={tLinks("intro")}
+                conjunction={tLinks("and")}
+              />
             </p>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
@@ -167,7 +201,18 @@ export default function HomeClient({
                 <h2 className="text-[clamp(1.85rem,3.8vw,3rem)] font-bold mb-3">
                   {t("productsTitle")}
                 </h2>
-                <p className="text-body max-w-[620px]">{t("productsSubtitle")}</p>
+                <p className="text-body max-w-[620px]">
+                  {t("productsSubtitle")}
+                  <GeoLeadLinks
+                    items={leadItems(locale, [
+                      "duplex-basket-strainer",
+                      "high-pressure-y-strainer",
+                      "wedge-wire-screen-element",
+                    ])}
+                    intro={tLinks("intro")}
+                    conjunction={tLinks("and")}
+                  />
+                </p>
               </div>
               <Link href="/products" className="btn-tech shrink-0">
                 <span>{t("viewAllProducts")}</span>

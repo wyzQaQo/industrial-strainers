@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { Link } from "@/i18n/navigation";
+import { GeoLeadLinks } from "@/components/geo/GeoBlocks";
+import { leadItems } from "@/data/lead-links";
 import { setRequestLocale, getTranslations } from "next-intl/server";
 import { routing } from "@/i18n/routing";
 import { listArticles, formatPublishedAt } from "@/lib/articles";
@@ -32,9 +34,10 @@ export default async function ArticlesIndexPage({
 }) {
   const { locale } = await params;
   setRequestLocale(locale);
-  const [t, tNav] = await Promise.all([
+  const [t, tNav, tLinks] = await Promise.all([
     getTranslations({ locale, namespace: "articlesPage" }),
     getTranslations({ locale, namespace: "nav" }),
+    getTranslations({ locale, namespace: "leadLinks" }),
   ]);
   const articles = listArticles();
 
@@ -71,6 +74,15 @@ export default async function ArticlesIndexPage({
           </h1>
           <p className="text-body leading-relaxed mb-8 max-w-[760px]">
             {t("subtitle")}
+            <GeoLeadLinks
+              items={leadItems(locale, [
+                "duplex-basket-strainer",
+                "wedge-wire-screen-element",
+                "ai-datacenter-liquid-cooling-duplex-strainer",
+              ])}
+              intro={tLinks("intro")}
+              conjunction={tLinks("and")}
+            />
           </p>
         </div>
       </section>
@@ -82,6 +94,14 @@ export default async function ArticlesIndexPage({
               <p className="text-label mb-3 uppercase">{t("comingSoon")}</p>
               <p className="text-body leading-relaxed mb-2">
                 {t("emptyTitle")}
+                <GeoLeadLinks
+                  items={leadItems(locale, [
+                    "cdu-secondary-loop-backwash-skid",
+                    "high-pressure-y-strainer",
+                  ])}
+                  intro={tLinks("intro")}
+                  conjunction={tLinks("and")}
+                />
               </p>
               <p className="text-sub mb-6">{t("emptyBody")}</p>
               <Link href="/products" className="btn-tech btn-primary">

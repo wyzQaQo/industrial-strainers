@@ -60,10 +60,8 @@ export default async function LocaleLayout({
     telephone: companyInfo.whatsapp,
     email: companyInfo.email,
     address: {
-      streetAddress: "Binhai Industrial Park",
       addressLocality: "Wenzhou",
       addressRegion: "Zhejiang",
-      postalCode: "325000",
       addressCountry: "CN",
     },
   });

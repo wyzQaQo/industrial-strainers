@@ -23,7 +23,7 @@ export const companyInfo = {
   whatsapp: "+1 (786) 408-2951",
   whatsappDigits: "17864082951",
   whatsappUrl: "https://wa.me/17864082951",
-  address: "Binhai Industrial Park, Wenzhou, Zhejiang, China — Valve & Filtration Manufacturing Base",
+  address: "Wenzhou, Zhejiang, China — Valve & Filtration Manufacturing Base",
 };
 
 export interface EngineeringMetric {

@@ -2,6 +2,7 @@
 
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
+import { GeoLeadLinks } from "@/components/geo/GeoBlocks";
 import { companyInfo, engineeringMetrics } from "@/data/navigation";
 import type { Product } from "@/data/products";
 import { CARD_SPEC_COUNT } from "@/data/products";
@@ -17,6 +18,7 @@ export default function HomeClient({
   coreProducts,
 }: HomeClientProps) {
   const t = useTranslations("home");
+  const tLinks = useTranslations("leadLinks");
 
   const standards = t.raw("standards") as Array<{
     icon: string;
@@ -38,13 +40,29 @@ export default function HomeClient({
         <div className="absolute top-0 end-0 w-[46vw] h-[46vw] rounded-full bg-accent/10 blur-[140px] -z-10" />
 
         <div className="shell w-full relative">
-          <p className="text-label mb-5 uppercase">{t("heroEyebrow")}</p>
+          <div className="text-label mb-5 uppercase">{t("heroEyebrow")}</div>
           <h1 className="text-[clamp(2.5rem,7.2vw,6.2rem)] leading-[0.94] tracking-[-0.04em] font-semibold max-w-[18ch]">
             {t("heroTitleStart")}
             <span className="metallic-text">{t("heroTitleAccent")}</span>
             {t("heroTitleEnd")}
           </h1>
-          <p className="lead-copy mt-6 max-w-[56ch]">{t("heroSubtitle")}</p>
+          <p className="lead-copy mt-6 max-w-[56ch]">
+            {t("heroSubtitle")}
+            <GeoLeadLinks
+              slugs={[
+                "automatic-self-cleaning-strainer",
+                "hastelloy-c276-strainer",
+                "johnson-wedge-wire-screen-tube",
+              ]}
+              anchors={[
+                tLinks("automatic-self-cleaning-strainer"),
+                tLinks("hastelloy-c276-strainer"),
+                tLinks("johnson-wedge-wire-screen-tube"),
+              ]}
+              intro={tLinks("intro")}
+              conjunction={tLinks("and")}
+            />
+          </p>
           <div className="mt-8 flex flex-wrap gap-4">
             <Link href="/contact" className="btn-tech btn-primary">
               <span>{t("heroCtaPrimary")}</span>
@@ -98,6 +116,20 @@ export default function HomeClient({
             </h2>
             <p className="text-body max-w-[780px] mb-12">
               {t("blueOceanSubtitle")}
+              <GeoLeadLinks
+                slugs={[
+                  "cdu-secondary-loop-backwash-skid",
+                  "cdu-micro-slot-wedge-wire-basket",
+                  "ai-datacenter-liquid-cooling-duplex-strainer",
+                ]}
+                anchors={[
+                  tLinks("cdu-secondary-loop-backwash-skid"),
+                  tLinks("cdu-micro-slot-wedge-wire-basket"),
+                  tLinks("ai-datacenter-liquid-cooling-duplex-strainer"),
+                ]}
+                intro={tLinks("intro")}
+                conjunction={tLinks("and")}
+              />
             </p>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-5">

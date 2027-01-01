@@ -14,6 +14,7 @@ export type ProductTranslation = Pick<
   | "useCases"
   | "applications"
   | "comparison"
+  | "leadLinks"
 >;
 
 export const sectionsDe: Record<ProductSection, { title: string; intro: string }> = {
@@ -125,6 +126,11 @@ export const productsDe: Record<string, ProductTranslation> = {
         },
       ],
     },
+
+    leadLinks: [
+      { slug: "automatic-self-cleaning-strainer", anchor: "automatischer Rückspülfilter" },
+      { slug: "cdu-secondary-loop-backwash-skid", anchor: "CDU Automatik-Rückspül-Filter-Skid" },
+    ],
   },
   "cdu-secondary-loop-backwash-skid": {
     name: "CDU AUTOMATIK-RÜCKSPÜL-SKID",
@@ -211,6 +217,11 @@ export const productsDe: Record<string, ProductTranslation> = {
         },
       ],
     },
+
+    leadLinks: [
+      { slug: "cdu-micro-slot-wedge-wire-basket", anchor: "Mikrospaltsieb-Filterkorb für CDU" },
+      { slug: "ai-datacenter-liquid-cooling-duplex-strainer", anchor: "Automatik-Doppelfilter für KI-Flüssigkeitskühlung" },
+    ],
   },
   "cdu-micro-slot-wedge-wire-basket": {
     name: "MIKROSPALTSIEB-FILTERKORB FÜR CDU",
@@ -297,6 +308,11 @@ export const productsDe: Record<string, ProductTranslation> = {
         },
       ],
     },
+
+    leadLinks: [
+      { slug: "ai-datacenter-liquid-cooling-duplex-strainer", anchor: "Automatik-Doppelfilter für KI-Flüssigkeitskühlung" },
+      { slug: "cdu-secondary-loop-backwash-skid", anchor: "CDU Automatik-Rückspül-Filter-Skid" },
+    ],
   },
   "duplex-basket-strainer": {
     name: "316L DOPPELFILTER (KORBFILTER)",
@@ -383,6 +399,11 @@ export const productsDe: Record<string, ProductTranslation> = {
         },
       ],
     },
+
+    leadLinks: [
+      { slug: "automatic-self-cleaning-strainer", anchor: "automatischer Rückspülfilter" },
+      { slug: "high-pressure-y-strainer", anchor: "Hochdruck-Y-Schmutzfänger" },
+    ],
   },
   "wedge-wire-screen-element": {
     name: "SPALTSIEBELEMENT (V-PROFIL)",
@@ -456,6 +477,11 @@ export const productsDe: Record<string, ProductTranslation> = {
         },
       ],
     },
+
+    leadLinks: [
+      { slug: "johnson-wedge-wire-screen-tube", anchor: "Johnson Spaltsiebrohr" },
+      { slug: "cdu-micro-slot-wedge-wire-basket", anchor: "Mikrospaltsieb-Filterkorb für CDU" },
+    ],
   },
   "high-pressure-y-strainer": {
     name: "HOCHDRUCK-Y-SCHMUTZFÄNGER",
@@ -520,6 +546,11 @@ export const productsDe: Record<string, ProductTranslation> = {
         },
       ],
     },
+
+    leadLinks: [
+      { slug: "hastelloy-c276-strainer", anchor: "Hastelloy C276 Filter" },
+      { slug: "duplex-basket-strainer", anchor: "316L Doppelfilter" },
+    ],
   },
   "automatic-self-cleaning-strainer": {
     name: "AUTOMATISCHER RÜCKSPÜLFILTER",
@@ -580,6 +611,11 @@ export const productsDe: Record<string, ProductTranslation> = {
         },
       ],
     },
+
+    leadLinks: [
+      { slug: "duplex-basket-strainer", anchor: "316L Doppelfilter" },
+      { slug: "skid-mounted-filtration-package", anchor: "Skid-montiertes Filtrationspaket" },
+    ],
   },
   "hastelloy-c276-strainer": {
     name: "HASTELLOY C276 SONDERLEGIERUNGS-FILTER",
@@ -640,6 +676,11 @@ export const productsDe: Record<string, ProductTranslation> = {
         },
       ],
     },
+
+    leadLinks: [
+      { slug: "high-pressure-y-strainer", anchor: "Hochdruck-Y-Schmutzfänger" },
+      { slug: "duplex-basket-strainer", anchor: "316L Doppelfilter" },
+    ],
   },
   "skid-mounted-filtration-package": {
     name: "SKID-MONTIERTES FILTRATIONSPAKET",
@@ -700,6 +741,11 @@ export const productsDe: Record<string, ProductTranslation> = {
         },
       ],
     },
+
+    leadLinks: [
+      { slug: "wedge-wire-screen-element", anchor: "Spaltsiebelement" },
+      { slug: "cdu-secondary-loop-backwash-skid", anchor: "CDU Automatik-Rückspül-Filter-Skid" },
+    ],
   },
   "johnson-wedge-wire-screen-tube": {
     name: "JOHNSON SPALTSIEBROHR",
@@ -754,5 +800,10 @@ export const productsDe: Record<string, ProductTranslation> = {
         },
       ],
     },
+
+    leadLinks: [
+      { slug: "wedge-wire-screen-element", anchor: "Spaltsiebelement" },
+      { slug: "cdu-micro-slot-wedge-wire-basket", anchor: "Mikrospaltsieb-Filterkorb für CDU" },
+    ],
   },
 };

@@ -97,6 +97,11 @@ export const productsRu: Record<string, ProductTranslation> = {
         },
       ],
     },
+
+    leadLinks: [
+      { slug: "automatic-self-cleaning-strainer", anchor: "автоматический самоочищающийся фильтр" },
+      { slug: "cdu-secondary-loop-backwash-skid", anchor: "автоматический скид обратной промывки CDU" },
+    ],
   },
   "cdu-secondary-loop-backwash-skid": {
     name: "АВТОМАТИЧЕСКИЙ СКИД ОБРАТНОЙ ПРОМЫВКИ CDU",
@@ -157,6 +162,11 @@ export const productsRu: Record<string, ProductTranslation> = {
         },
       ],
     },
+
+    leadLinks: [
+      { slug: "cdu-micro-slot-wedge-wire-basket", anchor: "микрощелевая корзина 316L для CDU" },
+      { slug: "ai-datacenter-liquid-cooling-duplex-strainer", anchor: "автоматический дуплекс-фильтр для охлаждения ИИ-ЦОД" },
+    ],
   },
   "cdu-micro-slot-wedge-wire-basket": {
     name: "МИКРОЩЕЛЕВАЯ КОРЗИНА 316L ДЛЯ КОНТУРОВ CDU",
@@ -213,6 +223,11 @@ export const productsRu: Record<string, ProductTranslation> = {
         },
       ],
     },
+
+    leadLinks: [
+      { slug: "ai-datacenter-liquid-cooling-duplex-strainer", anchor: "автоматический дуплекс-фильтр для охлаждения ИИ-ЦОД" },
+      { slug: "cdu-secondary-loop-backwash-skid", anchor: "автоматический скид обратной промывки CDU" },
+    ],
   },
   "duplex-basket-strainer": {
     name: "СДВОЕННЫЙ КОРЗИННЫЙ ФИЛЬТР 316L",
@@ -273,6 +288,11 @@ export const productsRu: Record<string, ProductTranslation> = {
         },
       ],
     },
+
+    leadLinks: [
+      { slug: "automatic-self-cleaning-strainer", anchor: "автоматический самоочищающийся фильтр" },
+      { slug: "high-pressure-y-strainer", anchor: "кованый Y-фильтр высокого давления" },
+    ],
   },
   "wedge-wire-screen-element": {
     name: "ЩЕЛЕВОЕ СИТО ИЗ V-ПРОВОЛОКИ",
@@ -323,6 +343,11 @@ export const productsRu: Record<string, ProductTranslation> = {
         },
       ],
     },
+
+    leadLinks: [
+      { slug: "johnson-wedge-wire-screen-tube", anchor: "щелевая труба Джонсона" },
+      { slug: "cdu-micro-slot-wedge-wire-basket", anchor: "микрощелевая корзина 316L для CDU" },
+    ],
   },
   "high-pressure-y-strainer": {
     name: "КОВАНЫЙ Y-ФИЛЬТР ВЫСОКОГО ДАВЛЕНИЯ",
@@ -373,6 +398,11 @@ export const productsRu: Record<string, ProductTranslation> = {
         },
       ],
     },
+
+    leadLinks: [
+      { slug: "hastelloy-c276-strainer", anchor: "фильтр Hastelloy C276" },
+      { slug: "duplex-basket-strainer", anchor: "сдвоенный корзинный фильтр 316L" },
+    ],
   },
   "automatic-self-cleaning-strainer": {
     name: "АВТОМАТИЧЕСКИЙ САМООЧИЩАЮЩИЙСЯ ФИЛЬТР",
@@ -423,6 +453,11 @@ export const productsRu: Record<string, ProductTranslation> = {
         },
       ],
     },
+
+    leadLinks: [
+      { slug: "duplex-basket-strainer", anchor: "сдвоенный корзинный фильтр 316L" },
+      { slug: "skid-mounted-filtration-package", anchor: "блок фильтрации на раме" },
+    ],
   },
   "hastelloy-c276-strainer": {
     name: "ФИЛЬТР ИЗ СПЛАВА HASTELLOY C276",
@@ -473,6 +508,11 @@ export const productsRu: Record<string, ProductTranslation> = {
         },
       ],
     },
+
+    leadLinks: [
+      { slug: "high-pressure-y-strainer", anchor: "кованый Y-фильтр высокого давления" },
+      { slug: "duplex-basket-strainer", anchor: "сдвоенный корзинный фильтр 316L" },
+    ],
   },
   "skid-mounted-filtration-package": {
     name: "БЛОК ФИЛЬТРАЦИИ НА РАМЕ (SKID)",
@@ -523,6 +563,11 @@ export const productsRu: Record<string, ProductTranslation> = {
         },
       ],
     },
+
+    leadLinks: [
+      { slug: "wedge-wire-screen-element", anchor: "щелевой фильтроэлемент" },
+      { slug: "cdu-secondary-loop-backwash-skid", anchor: "автоматический скид обратной промывки CDU" },
+    ],
   },
   "johnson-wedge-wire-screen-tube": {
     name: "ЩЕЛЕВАЯ ТРУБА ДЖОНСОНА",
@@ -573,5 +618,10 @@ export const productsRu: Record<string, ProductTranslation> = {
         },
       ],
     },
+
+    leadLinks: [
+      { slug: "wedge-wire-screen-element", anchor: "щелевой фильтроэлемент" },
+      { slug: "cdu-micro-slot-wedge-wire-basket", anchor: "микрощелевая корзина 316L для CDU" },
+    ],
   },
 };

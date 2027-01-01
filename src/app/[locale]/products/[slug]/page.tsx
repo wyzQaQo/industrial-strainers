@@ -11,6 +11,7 @@ import {
 } from "@/data/products-i18n";
 import {
   GeoAnswerLead,
+  GeoLeadLinks,
   GeoSpecTable,
   GeoUseCases,
   GeoComparison,
@@ -61,6 +62,7 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
   if (!product) notFound();
 
   const t = await getTranslations({ locale, namespace: "productDetail" });
+  const tLinks = await getTranslations({ locale, namespace: "leadLinks" });
   const sections = getLocalizedProductSections(locale);
   const section = sections.find((entry) => entry.id === product.section);
   const allLocalized = getLocalizedProducts(locale);
@@ -130,7 +132,16 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
           </h1>
 
           <div className="max-w-[780px]">
-            <GeoAnswerLead>{product.answerLead}</GeoAnswerLead>
+            <GeoAnswerLead>
+              {product.answerLead}
+              <GeoLeadLinks
+                slugs={[product.leadLinks[0].slug]}
+                anchors={[product.leadLinks[0].anchor]}
+                intro={tLinks("intro")}
+                conjunction={tLinks("and")}
+                introOne={tLinks("introOne")}
+              />
+            </GeoAnswerLead>
           </div>
 
           <div className="mt-8 flex flex-wrap gap-4">
@@ -166,11 +177,18 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
               <h2 id="product-overview" className="text-2xl font-bold mb-3">
                 {t("overviewHeading")}
               </h2>
-              <p className="text-sub text-accent mb-6 tracking-[0.08em] font-semibold">
+              <div className="text-sub text-accent mb-6 tracking-[0.08em] font-semibold">
                 {product.tag}
-              </p>
+              </div>
               <p className="text-body leading-relaxed mb-8">
                 {product.description}
+                <GeoLeadLinks
+                  slugs={[product.leadLinks[1].slug]}
+                  anchors={[product.leadLinks[1].anchor]}
+                  intro={tLinks("intro")}
+                  conjunction={tLinks("and")}
+                  introOne={tLinks("introOne")}
+                />
               </p>
               <h3 className="data-label mb-3">{t("keyDimensions")}</h3>
               <div className="grid grid-cols-2 gap-2">

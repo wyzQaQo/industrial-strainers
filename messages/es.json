@@ -312,7 +312,8 @@
         "q": "¿Fabrican cestas de repuesto compatibles con carcasas existentes?",
         "a": "Sí. Envíe medidas o plano de su cesta actual y fabricamos repuestos en alambre en cuña 316L electropulido con certificado EN 10204 3.1."
       }
-    ]
+    ],
+    "leadNote": "¿No sabe qué modelo encaja en su línea?"
   },
   "articlesPage": {
     "eyebrow": "RECURSOS TÉCNICOS",
@@ -349,5 +350,20 @@
     "emailCta": "Correo sales@100duplex.com",
     "formCta": "Abrir formulario RFQ completo",
     "close": "Cerrar"
+  },
+  "leadLinks": {
+    "automatic-self-cleaning-strainer": "autolimpiador automático",
+    "hastelloy-c276-strainer": "Hastelloy C-276",
+    "johnson-wedge-wire-screen-tube": "tubo de rejilla de Johnson",
+    "duplex-basket-strainer": "cestillo 316L",
+    "wedge-wire-screen-element": "elemento de rejilla de alambre",
+    "ai-datacenter-liquid-cooling-duplex-strainer": "cestillo automático para enfriamiento de IA",
+    "cdu-secondary-loop-backwash-skid": "skid de retroceso automático CDU",
+    "high-pressure-y-strainer": "Y de alta presión",
+    "skid-mounted-filtration-package": "paquete de filtración montado en skid",
+    "cdu-micro-slot-wedge-wire-basket": "cesta micro-ranura de alambre en cuña para CDU",
+    "intro": "Modelos relacionados:",
+    "and": "y",
+    "introOne": "Modelo relacionado:"
   }
 }

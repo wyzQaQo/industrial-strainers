@@ -57,6 +57,8 @@ export interface Product {
   comparison: ProductComparison;
   priceRange: PriceRange;
   isBlueOcean?: boolean;
+  /** Lead-paragraph internal links: (targetSlug, anchor) pairs. */
+  leadLinks: Array<{ slug: string; anchor: string }>;
 }
 
 export const products: Product[] = [
@@ -159,6 +161,10 @@ export const products: Product[] = [
     },
     priceRange: { low: 3400, high: 28500 },
     isBlueOcean: true,
+    leadLinks: [
+      { slug: "automatic-self-cleaning-strainer", anchor: "automatic self-cleaning strainer" },
+      { slug: "cdu-secondary-loop-backwash-skid", anchor: "CDU automatic backwash filtration skid" },
+    ],
   },
   {
     slug: "cdu-secondary-loop-backwash-skid",
@@ -259,6 +265,10 @@ export const products: Product[] = [
     },
     priceRange: { low: 18500, high: 145000 },
     isBlueOcean: true,
+    leadLinks: [
+      { slug: "cdu-micro-slot-wedge-wire-basket", anchor: "micro-slot wedge wire basket" },
+      { slug: "ai-datacenter-liquid-cooling-duplex-strainer", anchor: "AI data center automated duplex basket strainer" },
+    ],
   },
   {
     slug: "cdu-micro-slot-wedge-wire-basket",
@@ -358,6 +368,10 @@ export const products: Product[] = [
     },
     priceRange: { low: 140, high: 2400 },
     isBlueOcean: true,
+    leadLinks: [
+      { slug: "ai-datacenter-liquid-cooling-duplex-strainer", anchor: "AI data center automated duplex basket strainer" },
+      { slug: "cdu-secondary-loop-backwash-skid", anchor: "CDU automatic backwash filtration skid" },
+    ],
   },
   {
     slug: "duplex-basket-strainer",
@@ -476,6 +490,10 @@ export const products: Product[] = [
       ],
     },
     priceRange: { low: 480, high: 12500 },
+    leadLinks: [
+      { slug: "automatic-self-cleaning-strainer", anchor: "automatic self-cleaning strainer" },
+      { slug: "high-pressure-y-strainer", anchor: "high-pressure Y-strainer" },
+    ],
   },
   {
     slug: "wedge-wire-screen-element",
@@ -592,6 +610,10 @@ export const products: Product[] = [
       ],
     },
     priceRange: { low: 35, high: 1800 },
+    leadLinks: [
+      { slug: "johnson-wedge-wire-screen-tube", anchor: "Johnson wedge wire screen tube" },
+      { slug: "cdu-micro-slot-wedge-wire-basket", anchor: "micro-slot wedge wire basket" },
+    ],
   },
   {
     slug: "high-pressure-y-strainer",
@@ -701,6 +723,10 @@ export const products: Product[] = [
       ],
     },
     priceRange: { low: 190, high: 4200 },
+    leadLinks: [
+      { slug: "hastelloy-c276-strainer", anchor: "Hastelloy C276 strainer" },
+      { slug: "duplex-basket-strainer", anchor: "316L duplex basket strainer" },
+    ],
   },
   {
     slug: "automatic-self-cleaning-strainer",
@@ -804,6 +830,10 @@ export const products: Product[] = [
       ],
     },
     priceRange: { low: 2600, high: 48000 },
+    leadLinks: [
+      { slug: "duplex-basket-strainer", anchor: "316L duplex basket strainer" },
+      { slug: "skid-mounted-filtration-package", anchor: "skid-mounted filtration package" },
+    ],
   },
   {
     slug: "hastelloy-c276-strainer",
@@ -906,6 +936,10 @@ export const products: Product[] = [
       ],
     },
     priceRange: { low: 950, high: 9800 },
+    leadLinks: [
+      { slug: "high-pressure-y-strainer", anchor: "high-pressure Y-strainer" },
+      { slug: "duplex-basket-strainer", anchor: "316L duplex basket strainer" },
+    ],
   },
   {
     slug: "skid-mounted-filtration-package",
@@ -1003,6 +1037,10 @@ export const products: Product[] = [
       ],
     },
     priceRange: { low: 8500, high: 120000 },
+    leadLinks: [
+      { slug: "wedge-wire-screen-element", anchor: "wedge wire screen element" },
+      { slug: "cdu-secondary-loop-backwash-skid", anchor: "CDU automatic backwash filtration skid" },
+    ],
   },
   {
     slug: "johnson-wedge-wire-screen-tube",
@@ -1087,6 +1125,10 @@ export const products: Product[] = [
       ],
     },
     priceRange: { low: 45, high: 2200 },
+    leadLinks: [
+      { slug: "wedge-wire-screen-element", anchor: "wedge wire screen element" },
+      { slug: "cdu-micro-slot-wedge-wire-basket", anchor: "micro-slot wedge wire basket" },
+    ],
   },
 ];
 

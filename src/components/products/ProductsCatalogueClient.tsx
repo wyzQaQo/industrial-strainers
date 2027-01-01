@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { Link } from "@/i18n/navigation";
+import { GeoLeadLinks } from "@/components/geo/GeoBlocks";
 import type { Product, ProductSection } from "@/data/products";
 import { CARD_SPEC_COUNT } from "@/data/products";
 
@@ -18,13 +19,20 @@ interface ProductsCatalogueClientProps {
     filterAll: string;
     viewSpecsPrefix: string;
     blueOceanBadge: string;
+    leadIntro: string;
+    leadAnd: string;
   };
+  /** Inline product links appended to each section intro paragraph. */
+  sectionLinks?: Partial<
+    Record<ProductSection, Array<{ slug: string; anchor: string }>>
+  >;
 }
 
 export default function ProductsCatalogueClient({
   sections,
   products,
   labels,
+  sectionLinks,
 }: ProductsCatalogueClientProps) {
   const [activeSection, setActiveSection] = useState<ProductSection | "all">("all");
 
@@ -94,7 +102,17 @@ export default function ProductsCatalogueClient({
               >
                 {section.title}
               </h2>
-              <p className="text-body max-w-[760px] mb-10">{section.intro}</p>
+              <p className="text-body max-w-[760px] mb-10">
+                {section.intro}
+                {sectionLinks?.[section.id] ? (
+                  <GeoLeadLinks
+                    slugs={sectionLinks[section.id]!.map((item) => item.slug)}
+                    anchors={sectionLinks[section.id]!.map((item) => item.anchor)}
+                    intro={labels.leadIntro}
+                    conjunction={labels.leadAnd}
+                  />
+                ) : null}
+              </p>
 
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
                 {sectionProducts.map((prod) => (

@@ -93,6 +93,11 @@ export const productsAr: Record<string, ProductTranslation> = {
         },
       ],
     },
+
+    leadLinks: [
+      { slug: "automatic-self-cleaning-strainer", anchor: "المصفاة ذاتية التنظيف الأوتوماتيكية" },
+      { slug: "cdu-secondary-loop-backwash-skid", anchor: "وحدة الغيار العكسي الأوتوماتيكية CDU" },
+    ],
   },
   "cdu-secondary-loop-backwash-skid": {
     name: "وحدة غسيل عكسي أوتوماتيكية لدوائر CDU",
@@ -153,6 +158,11 @@ export const productsAr: Record<string, ProductTranslation> = {
         },
       ],
     },
+
+    leadLinks: [
+      { slug: "cdu-micro-slot-wedge-wire-basket", anchor: "سلة السلك الإسفيني الميكروية لدوائر CDU" },
+      { slug: "ai-datacenter-liquid-cooling-duplex-strainer", anchor: "المصفاة المزدوجة الأوتوماتيكية لتبريد مراكز AI" },
+    ],
   },
   "cdu-micro-slot-wedge-wire-basket": {
     name: "سلة سلك إسفيني دقيقة الفتحات لدوائر CDU",
@@ -213,6 +223,11 @@ export const productsAr: Record<string, ProductTranslation> = {
         },
       ],
     },
+
+    leadLinks: [
+      { slug: "ai-datacenter-liquid-cooling-duplex-strainer", anchor: "المصفاة المزدوجة الأوتوماتيكية لتبريد مراكز AI" },
+      { slug: "cdu-secondary-loop-backwash-skid", anchor: "وحدة الغيار العكسي الأوتوماتيكية CDU" },
+    ],
   },
   "duplex-basket-strainer": {
     name: "مصفاة سلة مزدوجة 316L",
@@ -273,6 +288,11 @@ export const productsAr: Record<string, ProductTranslation> = {
         },
       ],
     },
+
+    leadLinks: [
+      { slug: "automatic-self-cleaning-strainer", anchor: "المصفاة ذاتية التنظيف الأوتوماتيكية" },
+      { slug: "high-pressure-y-strainer", anchor: "مصفاة Y للضغط العالي" },
+    ],
   },
   "wedge-wire-screen-element": {
     name: "عنصر شبكة سلك إسفيني",
@@ -327,6 +347,11 @@ export const productsAr: Record<string, ProductTranslation> = {
         },
       ],
     },
+
+    leadLinks: [
+      { slug: "johnson-wedge-wire-screen-tube", anchor: "أنبوبشبكة جونسون بالسلك الإسفيني" },
+      { slug: "cdu-micro-slot-wedge-wire-basket", anchor: "سلة السلك الإسفيني الميكروية لدوائر CDU" },
+    ],
   },
   "high-pressure-y-strainer": {
     name: "مصفاة Y للضغط العالي",
@@ -381,6 +406,11 @@ export const productsAr: Record<string, ProductTranslation> = {
         },
       ],
     },
+
+    leadLinks: [
+      { slug: "hastelloy-c276-strainer", anchor: "مصفاة Hastelloy C276" },
+      { slug: "duplex-basket-strainer", anchor: "مصفاة السلة المزدوجة 316L" },
+    ],
   },
   "automatic-self-cleaning-strainer": {
     name: "مصفاة ذاتية التنظيف أوتوماتيكية",
@@ -431,6 +461,11 @@ export const productsAr: Record<string, ProductTranslation> = {
         },
       ],
     },
+
+    leadLinks: [
+      { slug: "duplex-basket-strainer", anchor: "مصفاة السلة المزدوجة 316L" },
+      { slug: "skid-mounted-filtration-package", anchor: "حزم<paste> الترشيح المجمعة على قاعدة" },
+    ],
   },
   "hastelloy-c276-strainer": {
     name: "مصفاة سبيكة HASTELLOY C276",
@@ -481,6 +516,11 @@ export const productsAr: Record<string, ProductTranslation> = {
         },
       ],
     },
+
+    leadLinks: [
+      { slug: "high-pressure-y-strainer", anchor: "مصفاة Y للضغط العالي" },
+      { slug: "duplex-basket-strainer", anchor: "مصفاة السلة المزدوجة 316L" },
+    ],
   },
   "skid-mounted-filtration-package": {
     name: "حزمة ترشيح مجمعة على قاعدة (SKID)",
@@ -531,6 +571,11 @@ export const productsAr: Record<string, ProductTranslation> = {
         },
       ],
     },
+
+    leadLinks: [
+      { slug: "wedge-wire-screen-element", anchor: "عنصر شبكة السلك الإسفيني" },
+      { slug: "cdu-secondary-loop-backwash-skid", anchor: "وحدة الغيار العكسي الأوتوماتيكية CDU" },
+    ],
   },
   "johnson-wedge-wire-screen-tube": {
     name: "أنبوب شبكة جونسون بالسلك الإسفيني",
@@ -581,5 +626,10 @@ export const productsAr: Record<string, ProductTranslation> = {
         },
       ],
     },
+
+    leadLinks: [
+      { slug: "wedge-wire-screen-element", anchor: "عنصر شبكة السلك الإسفيني" },
+      { slug: "cdu-micro-slot-wedge-wire-basket", anchor: "سلة السلك الإسفيني الميكروية لدوائر CDU" },
+    ],
   },
 };

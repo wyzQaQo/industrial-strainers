@@ -312,7 +312,8 @@
         "q": "Возможна ли поставка сменных корзин к существующим корпусам?",
         "a": "Да. Направьте размеры или чертёж вашей корзины, и мы изготовим совместимый электрополированный элемент из стали 316L с сертификатом EN 10204 3.1."
       }
-    ]
+    ],
+    "leadNote": "Не уверены, какая модель подходит для вашей линии?"
   },
   "articlesPage": {
     "eyebrow": "ТЕХНИЧЕСКИЕ МАТЕРИАЛЫ",
@@ -349,5 +350,20 @@
     "emailCta": "Почта sales@100duplex.com",
     "formCta": "Открыть полную форму RFQ",
     "close": "Закрыть"
+  },
+  "leadLinks": {
+    "automatic-self-cleaning-strainer": "фильтр с автоматической промывкой",
+    "hastelloy-c276-strainer": "Hastelloy C276",
+    "johnson-wedge-wire-screen-tube": "труба щелевого экрана Johnson",
+    "duplex-basket-strainer": "сдвоенный корзинный фильтр 316L",
+    "wedge-wire-screen-element": "щелевой фильтроэлемент",
+    "ai-datacenter-liquid-cooling-duplex-strainer": "автоматический сдвоенный фильтр для охлаждения ЦОД",
+    "cdu-secondary-loop-backwash-skid": "скид автоматической обратной промывки CDU",
+    "high-pressure-y-strainer": "кованый Y-фильтр высокого давления",
+    "skid-mounted-filtration-package": "фильтрационный блок на скиде",
+    "cdu-micro-slot-wedge-wire-basket": "микрощелевая корзина 316L для CDU",
+    "intro": "Связанные модели:",
+    "and": "и",
+    "introOne": "Связанная модель:"
   }
 }

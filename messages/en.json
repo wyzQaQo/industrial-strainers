@@ -312,7 +312,8 @@
         "q": "Can you supply drop-in replacement baskets for existing housings?",
         "a": "Yes. Send dimensions or a drawing of your existing basket (OD, length, flange/handle style, micron rating) and we fabricate electropolished 316L wedge wire drop-in replacements with EN 10204 3.1 certificates."
       }
-    ]
+    ],
+    "leadNote": "Not sure which model fits your line?"
   },
   "articlesPage": {
     "eyebrow": "TECHNICAL RESOURCES",
@@ -349,5 +350,20 @@
     "emailCta": "Email sales@100duplex.com",
     "formCta": "Open full RFQ form",
     "close": "Close"
+  },
+  "leadLinks": {
+    "automatic-self-cleaning-strainer": "automatic self-cleaning strainer",
+    "hastelloy-c276-strainer": "Hastelloy C-276 strainer",
+    "johnson-wedge-wire-screen-tube": "Johnson wedge wire screen tube",
+    "duplex-basket-strainer": "316L duplex basket strainer",
+    "wedge-wire-screen-element": "wedge wire screen element",
+    "ai-datacenter-liquid-cooling-duplex-strainer": "AI data center liquid cooling duplex strainer",
+    "cdu-secondary-loop-backwash-skid": "CDU automatic backwash filtration skid",
+    "high-pressure-y-strainer": "high-pressure Y-strainer",
+    "skid-mounted-filtration-package": "skid-mounted filtration package",
+    "cdu-micro-slot-wedge-wire-basket": "micro-slot wedge wire basket",
+    "intro": "Related models:",
+    "and": "and",
+    "introOne": "Related model:"
   }
 }

@@ -2,11 +2,13 @@
 
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
+import { GeoLeadLinks } from "@/components/geo/GeoBlocks";
 import { engineeringMetrics } from "@/data/navigation";
 
 export default function AboutClient() {
   const t = useTranslations("aboutPage");
   const tHome = useTranslations("home");
+  const tLinks = useTranslations("leadLinks");
 
   const capabilities = t.raw("capabilities") as string[];
   const exploreCards = t.raw("exploreCards") as Array<{
@@ -26,7 +28,23 @@ export default function AboutClient() {
             <span className="metallic-text">{t("titleAccent")}</span>
             {t("titleEnd")}
           </h1>
-          <p className="text-body max-w-[680px]">{t("subtitle")}</p>
+          <p className="text-body max-w-[680px]">
+            {t("subtitle")}
+            <GeoLeadLinks
+              slugs={[
+                "wedge-wire-screen-element",
+                "duplex-basket-strainer",
+                "ai-datacenter-liquid-cooling-duplex-strainer",
+              ]}
+              anchors={[
+                tLinks("wedge-wire-screen-element"),
+                tLinks("duplex-basket-strainer"),
+                tLinks("ai-datacenter-liquid-cooling-duplex-strainer"),
+              ]}
+              intro={tLinks("intro")}
+              conjunction={tLinks("and")}
+            />
+          </p>
         </div>
       </section>
 
@@ -65,7 +83,23 @@ export default function AboutClient() {
                 {t("manufacturingTitleEnd")}
               </h2>
               <div className="space-y-4 text-body">
-                <p>{t("manufacturingBody")}</p>
+                <p>
+                  {t("manufacturingBody")}
+                  <GeoLeadLinks
+                    slugs={[
+                      "high-pressure-y-strainer",
+                      "automatic-self-cleaning-strainer",
+                      "skid-mounted-filtration-package",
+                    ]}
+                    anchors={[
+                      tLinks("high-pressure-y-strainer"),
+                      tLinks("automatic-self-cleaning-strainer"),
+                      tLinks("skid-mounted-filtration-package"),
+                    ]}
+                    intro={tLinks("intro")}
+                    conjunction={tLinks("and")}
+                  />
+                </p>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 mt-6">
                   {capabilities.map((cap) => (
                     <div

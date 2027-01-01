@@ -312,7 +312,8 @@
         "q": "هل توفرون سلال ترشيح بديلة للأجسام القائمة؟",
         "a": "نعم، أرسل أبعاد أو رسم السلة الحالية وسنقوم بتصنيع بدائل مطابقة من السلك الإسفيني 316L المصقول كهربائيا مع شهادة EN 10204 3.1."
       }
-    ]
+    ],
+    "leadNote": "هل تحتاج مساعدة في اختيار الطراز المناسب لخطك؟"
   },
   "articlesPage": {
     "eyebrow": "الموارد الفنية",
@@ -349,5 +350,20 @@
     "emailCta": "بريد sales@100duplex.com",
     "formCta": "فتح نموذج RFQ الكامل",
     "close": "إغلاق"
+  },
+  "leadLinks": {
+    "automatic-self-cleaning-strainer": "مرشح تلقائي النظافة",
+    "hastelloy-c276-strainer": "Hastelloy C-276",
+    "johnson-wedge-wire-screen-tube": "أنبوب شاشة جونسون",
+    "duplex-basket-strainer": "سلة 316L مزدوجة",
+    "wedge-wire-screen-element": "عنصر شاشة التشوه",
+    "ai-datacenter-liquid-cooling-duplex-strainer": "سلة تلقائية لـ تبريد مراكز الذكاء الاصطناعي",
+    "cdu-secondary-loop-backwash-skid": "unitة CDU لغسل رجعي تلقائي",
+    "high-pressure-y-strainer": "Y عالي الضغط",
+    "skid-mounted-filtration-package": "حزم ترشيح مثبتة على سكيد",
+    "cdu-micro-slot-wedge-wire-basket": "سلة السلك الإسفيني الميكروية لدوائر CDU",
+    "intro": "طرازات ذات صلة:",
+    "and": "و",
+    "introOne": "طراز ذو صلة:"
   }
 }

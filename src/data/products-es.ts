@@ -102,6 +102,11 @@ export const productsEs: Record<string, ProductTranslation> = {
         },
       ],
     },
+
+    leadLinks: [
+      { slug: "automatic-self-cleaning-strainer", anchor: "filtro autolimpiante automático" },
+      { slug: "cdu-secondary-loop-backwash-skid", anchor: "skid de retrolavado automático CDU" },
+    ],
   },
   "cdu-secondary-loop-backwash-skid": {
     name: "SKID DE RETROLAVADO AUTOMÁTICO CDU",
@@ -171,6 +176,11 @@ export const productsEs: Record<string, ProductTranslation> = {
         },
       ],
     },
+
+    leadLinks: [
+      { slug: "cdu-micro-slot-wedge-wire-basket", anchor: "cesta micro-ranura de alambre en cuña para CDU" },
+      { slug: "ai-datacenter-liquid-cooling-duplex-strainer", anchor: "filtro dúplex automático para refrigeración líquida de IA" },
+    ],
   },
   "cdu-micro-slot-wedge-wire-basket": {
     name: "CESTA MICRO-RANURA DE ALAMBRE EN CUÑA PARA CDU",
@@ -231,6 +241,11 @@ export const productsEs: Record<string, ProductTranslation> = {
         },
       ],
     },
+
+    leadLinks: [
+      { slug: "ai-datacenter-liquid-cooling-duplex-strainer", anchor: "filtro dúplex automático para refrigeración líquida de IA" },
+      { slug: "cdu-secondary-loop-backwash-skid", anchor: "skid de retrolavado automático CDU" },
+    ],
   },
   "duplex-basket-strainer": {
     name: "FILTRO DE CESTA DÚPLEX 316L",
@@ -295,6 +310,11 @@ export const productsEs: Record<string, ProductTranslation> = {
         },
       ],
     },
+
+    leadLinks: [
+      { slug: "automatic-self-cleaning-strainer", anchor: "filtro autolimpiante automático" },
+      { slug: "high-pressure-y-strainer", anchor: "filtro tipo Y de alta presión" },
+    ],
   },
   "wedge-wire-screen-element": {
     name: "ELEMENTO DE MALLA DE ALAMBRE EN CUÑA",
@@ -355,6 +375,11 @@ export const productsEs: Record<string, ProductTranslation> = {
         },
       ],
     },
+
+    leadLinks: [
+      { slug: "johnson-wedge-wire-screen-tube", anchor: "tubo de malla Johnson en cuña" },
+      { slug: "cdu-micro-slot-wedge-wire-basket", anchor: "cesta micro-ranura de alambre en cuña para CDU" },
+    ],
   },
   "high-pressure-y-strainer": {
     name: "FILTRO TIPO Y DE ALTA PRESIÓN",
@@ -415,6 +440,11 @@ export const productsEs: Record<string, ProductTranslation> = {
         },
       ],
     },
+
+    leadLinks: [
+      { slug: "hastelloy-c276-strainer", anchor: "filtro Hastelloy C276" },
+      { slug: "duplex-basket-strainer", anchor: "filtro de cesta dúplex 316L" },
+    ],
   },
   "automatic-self-cleaning-strainer": {
     name: "FILTRO AUTOLIMPIANTE AUTOMÁTICO",
@@ -475,6 +505,11 @@ export const productsEs: Record<string, ProductTranslation> = {
         },
       ],
     },
+
+    leadLinks: [
+      { slug: "duplex-basket-strainer", anchor: "filtro de cesta dúplex 316L" },
+      { slug: "skid-mounted-filtration-package", anchor: "paquete de filtración en skid" },
+    ],
   },
   "hastelloy-c276-strainer": {
     name: "FILTRO EN ALEACIÓN HASTELLOY C276",
@@ -535,6 +570,11 @@ export const productsEs: Record<string, ProductTranslation> = {
         },
       ],
     },
+
+    leadLinks: [
+      { slug: "high-pressure-y-strainer", anchor: "filtro tipo Y de alta presión" },
+      { slug: "duplex-basket-strainer", anchor: "filtro de cesta dúplex 316L" },
+    ],
   },
   "skid-mounted-filtration-package": {
     name: "PAQUETE DE FILTRACIÓN MONTADO EN SKID",
@@ -595,6 +635,11 @@ export const productsEs: Record<string, ProductTranslation> = {
         },
       ],
     },
+
+    leadLinks: [
+      { slug: "wedge-wire-screen-element", anchor: "elemento de malla de alambre en cuña" },
+      { slug: "cdu-secondary-loop-backwash-skid", anchor: "skid de retrolavado automático CDU" },
+    ],
   },
   "johnson-wedge-wire-screen-tube": {
     name: "TUBO DE MALLA JOHNSON EN CUÑA",
@@ -649,5 +694,10 @@ export const productsEs: Record<string, ProductTranslation> = {
         },
       ],
     },
+
+    leadLinks: [
+      { slug: "wedge-wire-screen-element", anchor: "elemento de malla de alambre en cuña" },
+      { slug: "cdu-micro-slot-wedge-wire-basket", anchor: "cesta micro-ranura de alambre en cuña para CDU" },
+    ],
   },
 };

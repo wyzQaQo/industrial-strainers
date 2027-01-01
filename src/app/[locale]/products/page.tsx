@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { buildMetadata } from "@/lib/page-metadata";
 import { Link } from "@/i18n/navigation";
+import { GeoLeadLinks } from "@/components/geo/GeoBlocks";
 import { setRequestLocale, getTranslations } from "next-intl/server";
 import { routing } from "@/i18n/routing";
 import {
@@ -37,9 +38,10 @@ export default async function ProductsPage({
   const { locale } = await params;
   setRequestLocale(locale);
 
-  const [t, tNav] = await Promise.all([
+  const [t, tNav, tLinks] = await Promise.all([
     getTranslations({ locale, namespace: "productsPage" }),
     getTranslations({ locale, namespace: "nav" }),
+    getTranslations({ locale, namespace: "leadLinks" }),
   ]);
 
   const localizedProducts = getLocalizedProducts(locale);
@@ -103,7 +105,23 @@ export default async function ProductsPage({
           <h1 className="text-[clamp(2rem,5vw,3.5rem)] font-bold mb-4 max-w-[960px]">
             {t("title")}
           </h1>
-          <p className="text-body max-w-[700px]">{t("subtitle")}</p>
+          <p className="text-body max-w-[700px]">
+            {t("subtitle")}
+            <GeoLeadLinks
+              slugs={[
+                "duplex-basket-strainer",
+                "cdu-secondary-loop-backwash-skid",
+                "wedge-wire-screen-element",
+              ]}
+              anchors={[
+                tLinks("duplex-basket-strainer"),
+                tLinks("cdu-secondary-loop-backwash-skid"),
+                tLinks("wedge-wire-screen-element"),
+              ]}
+              intro={tLinks("intro")}
+              conjunction={tLinks("and")}
+            />
+          </p>
         </div>
       </section>
 
@@ -114,6 +132,30 @@ export default async function ProductsPage({
           filterAll: t("filterAll"),
           viewSpecsPrefix: t("viewSpecsPrefix"),
           blueOceanBadge: t("blueOceanBadge"),
+          leadIntro: tLinks("intro"),
+          leadAnd: tLinks("and"),
+        }}
+        sectionLinks={{
+          "ai-datacenter-cooling": [
+            { slug: "ai-datacenter-liquid-cooling-duplex-strainer", anchor: tLinks("ai-datacenter-liquid-cooling-duplex-strainer") },
+            { slug: "cdu-secondary-loop-backwash-skid", anchor: tLinks("cdu-secondary-loop-backwash-skid") },
+            { slug: "cdu-micro-slot-wedge-wire-basket", anchor: tLinks("cdu-micro-slot-wedge-wire-basket") },
+          ],
+          "strainer-range": [
+            { slug: "duplex-basket-strainer", anchor: tLinks("duplex-basket-strainer") },
+            { slug: "high-pressure-y-strainer", anchor: tLinks("high-pressure-y-strainer") },
+            { slug: "automatic-self-cleaning-strainer", anchor: tLinks("automatic-self-cleaning-strainer") },
+            { slug: "hastelloy-c276-strainer", anchor: tLinks("hastelloy-c276-strainer") },
+          ],
+          "screen-elements": [
+            { slug: "wedge-wire-screen-element", anchor: tLinks("wedge-wire-screen-element") },
+            { slug: "johnson-wedge-wire-screen-tube", anchor: tLinks("johnson-wedge-wire-screen-tube") },
+            { slug: "cdu-micro-slot-wedge-wire-basket", anchor: tLinks("cdu-micro-slot-wedge-wire-basket") },
+          ],
+          "custom-packages": [
+            { slug: "skid-mounted-filtration-package", anchor: tLinks("skid-mounted-filtration-package") },
+            { slug: "cdu-secondary-loop-backwash-skid", anchor: tLinks("cdu-secondary-loop-backwash-skid") },
+          ],
         }}
       />
 

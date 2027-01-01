@@ -312,7 +312,8 @@
         "q": "Liefern Sie Ersatz-Filterkörbe für bestehende Gehäuse?",
         "a": "Ja. Senden Sie uns die Abmessungen oder Zeichnung Ihres bestehenden Filterkorbs; wir fertigen passgenaue, elektropolierte 316L Spaltsiebkörbe inklusive EN 10204 3.1 Zeugnis."
       }
-    ]
+    ],
+    "leadNote": "Unsicher, welches Modell zu Ihrer Leitung passt?"
   },
   "articlesPage": {
     "eyebrow": "TECHNISCHE RESSOURCEN",
@@ -349,5 +350,20 @@
     "emailCta": "E-Mail sales@100duplex.com",
     "formCta": "Zum vollständigen RFQ-Formular",
     "close": "Schließen"
+  },
+  "leadLinks": {
+    "automatic-self-cleaning-strainer": "automatischer Rückspülfilter",
+    "hastelloy-c276-strainer": "Hastelloy-C276-Filter",
+    "johnson-wedge-wire-screen-tube": "Johnson-Spaltfilterrohr",
+    "duplex-basket-strainer": "316L Doppelfilter",
+    "wedge-wire-screen-element": "Spaltsiebelement",
+    "ai-datacenter-liquid-cooling-duplex-strainer": "Automatik-Doppelfilter für KI-Flüssigkeitskühlung",
+    "cdu-secondary-loop-backwash-skid": "CDU Automatik-Rückspül-Filter-Skid",
+    "high-pressure-y-strainer": "Hochdruck-Y-Schmutzfänger",
+    "skid-mounted-filtration-package": "Skid-montiertes Filtrationspaket",
+    "cdu-micro-slot-wedge-wire-basket": "Mikrospaltsieb-Filterkorb für CDU",
+    "intro": "Verwandte Modelle:",
+    "and": "und",
+    "introOne": "Verwandtes Modell:"
   }
 }

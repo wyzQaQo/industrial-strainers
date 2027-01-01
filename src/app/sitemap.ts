@@ -1,15 +1,10 @@
 import type { MetadataRoute } from "next";
 import { products } from "@/data/products";
 import { listArticleSlugs } from "@/lib/articles";
+import { LOCALES } from "@/i18n/routing";
+import { buildHreflangMap, SITE_URL } from "@/lib/page-metadata";
 
-const BASE_URL = "https://100duplex.com";
-
-/**
- * Page inventory. Keep in sync with src/app/**\/page.tsx.
- * Priority reflects internal-link weight: products hub and the two
- * conversion pages carry the crawl budget.
- */
-const PAGES: Array<{
+const STATIC_PAGES: Array<{
   path: string;
   changeFrequency: MetadataRoute.Sitemap[number]["changeFrequency"];
   priority: number;
@@ -17,53 +12,55 @@ const PAGES: Array<{
   { path: "", changeFrequency: "weekly", priority: 1.0 },
   { path: "/products", changeFrequency: "weekly", priority: 0.9 },
   { path: "/about", changeFrequency: "monthly", priority: 0.8 },
+  { path: "/articles", changeFrequency: "weekly", priority: 0.8 },
   { path: "/contact", changeFrequency: "monthly", priority: 0.7 },
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const lastModified = new Date();
-  // 2026-12-12 GSC audit: ar/ru/es are untranslated English duplicates;
-  // only /en URLs stay in the sitemap until those locales are translated.
-  const locales = ["en"] as const;
 
-  const staticPages = locales.flatMap((locale) =>
-    PAGES.map(({ path, changeFrequency, priority }) => ({
-      url: `${BASE_URL}/${locale}${path === "" ? "" : path}`,
+  const staticEntries: MetadataRoute.Sitemap = LOCALES.flatMap((locale) =>
+    STATIC_PAGES.map(({ path, changeFrequency, priority }) => ({
+      url: `${SITE_URL}/${locale}${path}`,
       lastModified,
       changeFrequency,
       priority,
+      alternates: {
+        languages: buildHreflangMap(path),
+      },
     }))
   );
 
-  // Product detail pages — one URL per catalogue entry per locale.
-  const productPages = locales.flatMap((locale) =>
-    products.map((product) => ({
-      url: `${BASE_URL}/${locale}/products/${product.slug}`,
-      lastModified,
-      changeFrequency: "monthly" as const,
-      priority: 0.85,
-    }))
+  const productEntries: MetadataRoute.Sitemap = LOCALES.flatMap((locale) =>
+    products.map((product) => {
+      const path = `/products/${product.slug}`;
+      return {
+        url: `${SITE_URL}/${locale}${path}`,
+        lastModified,
+        changeFrequency: "monthly" as const,
+        priority: product.isBlueOcean ? 0.9 : 0.85,
+        alternates: {
+          languages: buildHreflangMap(path),
+        },
+      };
+    })
   );
 
-  // Article pages — one URL per published GEOFlow article per locale. Empty
-  // while no articles have been published, so the sitemap output is unchanged
-  // until content arrives.
-  const articlePages = locales.flatMap((locale) =>
-    listArticleSlugs().map((slug) => ({
-      url: `${BASE_URL}/${locale}/articles/${slug}`,
-      lastModified,
-      changeFrequency: "monthly" as const,
-      priority: 0.75,
-    }))
+  const articleSlugs = listArticleSlugs();
+  const articleEntries: MetadataRoute.Sitemap = LOCALES.flatMap((locale) =>
+    articleSlugs.map((slug) => {
+      const path = `/articles/${slug}`;
+      return {
+        url: `${SITE_URL}/${locale}${path}`,
+        lastModified,
+        changeFrequency: "monthly" as const,
+        priority: 0.75,
+        alternates: {
+          languages: buildHreflangMap(path),
+        },
+      };
+    })
   );
 
-  // The /articles hub is crawlable even with zero published articles.
-  const articleHubPages = locales.map((locale) => ({
-    url: `${BASE_URL}/${locale}/articles`,
-    lastModified,
-    changeFrequency: "weekly" as const,
-    priority: 0.8,
-  }));
-
-  return [...staticPages, ...productPages, ...articleHubPages, ...articlePages];
+  return [...staticEntries, ...productEntries, ...articleEntries];
 }

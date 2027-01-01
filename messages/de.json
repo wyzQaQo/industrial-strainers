@@ -1,0 +1,357 @@
+{
+  "meta": {
+    "homeTitle": "PUREFLOW | Doppelfilter & KI-Rechenzentrum Flüssigkeitskühlung",
+    "homeDescription": "316L Doppelfilter, automatische Rückspül-Skids für KI-Flüssigkeitskühlung und Spaltsiebe. API 6D & PED zertifiziert mit 1,5-facher Druckprüfung.",
+    "productsTitle": "Industriefilter, CDU-Kühlfilter & Spaltsiebrohre | PUREFLOW",
+    "productsDescription": "316L Doppelfilter, Rückspül-Skids für KI-Rechenzentren, Y-Schmutzfänger, Automatikfilter, Hastelloy C276 Filter und Spaltsiebe nach Maß.",
+    "aboutTitle": "Über PUREFLOW | Hersteller für Industriefilter & Spaltsiebe",
+    "aboutDescription": "Spezialisierter Hersteller für 316L Doppelfilter, KI-Flüssigkeitskühlungs-Skids und Spaltsiebe. EN 10204 3.1 Zeugnisse und 1,5x Druckprüfung.",
+    "contactTitle": "Technische Anfrage (RFQ) | PUREFLOW INDUSTRIAL Doppelfilter",
+    "contactDescription": "Senden Sie uns Nennweite, Druckstufe, Medium und Filterfeinheit. Technische Angebote innerhalb von 48 Stunden über sales@100duplex.com.",
+    "articlesTitle": "Fachartikel & Auslegungsleitfäden Filtration | PUREFLOW",
+    "articlesDescription": "Praxisleitfäden zu Doppelfiltern, KI-Rechenzentrum-Flüssigkeitskühlung, Spaltsieben und korrosionsbeständigen Werkstoffen für Ingenieure."
+  },
+  "nav": {
+    "home": "Startseite",
+    "products": "Produkte",
+    "liquidCooling": "KI-Flüssigkeitskühlung",
+    "specifications": "Normen",
+    "about": "Über uns",
+    "articles": "Fachartikel",
+    "contact": "Kontakt",
+    "rfq": "Anfrage",
+    "requestQuote": "Angebot anfordern",
+    "selectLanguage": "Sprache wählen",
+    "toggleMenu": "Navigationsmenü umschalten",
+    "tagline": "Doppelfilter & Flüssigkeitskühlung"
+  },
+  "home": {
+    "heroEyebrow": "KONTINUIERLICHE PROZESS- & KI-KÜHLKREISFILTRATION",
+    "heroTitleStart": "Sicherer ",
+    "heroTitleAccent": "Dauerbetrieb",
+    "heroTitleEnd": " während der Wartung",
+    "heroSubtitle": "316L Doppelfilter, automatische Rückspül-Skids für die Flüssigkeitskühlung in KI-Rechenzentren und Spaltsiebe für unterbrechungsfreie Anlagen.",
+    "heroCtaPrimary": "Technisches Angebot anfordern",
+    "heroCtaSecondary": "KI-Flüssigkeitskühlung ansehen",
+    "heroSpec1": "316L / Elektropoliert Ra ≤ 0,4 µm",
+    "heroSpec2": "PN10–PN400 DIN EN 1092-1 / ANSI",
+    "heroSpec3": "25 µm – 6 mm Spaltsiebweite",
+    "metrics": {
+      "pressureTest": "Hydrostatische Gehäuseprüfung",
+      "slotTolerance": "Spaltweitentoleranz",
+      "sizeRange": "Nennweitenbereich",
+      "pressureClass": "Druckstufenbereich"
+    },
+    "blueOceanEyebrow": "NEUE PRODUKTLINIE — KI-RECHENZENTRUM FLÜSSIGKEITSKÜHLUNG",
+    "blueOceanTitle": "Automatische Doppelfilter & Rückspül-Skids für CDU-Kühlkreise",
+    "blueOceanSubtitle": "Direct-to-Chip-GPU-Kühlplatten besitzen feine Mikrokanäle, die durch Partikel ab 25–50 µm verstopfen. Unsere elektropolierten 316L Doppelfilter und N+1 Rückspül-Skids sichern den Dauerbetrieb mit Modbus TCP / BACnet Anbindung.",
+    "blueOceanBadge": "KI-FLÜSSIGKEITSKÜHLUNG",
+    "blueOceanCta": "Technische Daten ansehen",
+    "productsEyebrow": "PRODUKTPROGRAMM FILTRATION",
+    "productsTitle": "Filtrationssysteme für den industriellen Dauerbetrieb",
+    "productsSubtitle": "Jedes drucktragende Gehäuse wird mit dem 1,5-fachen Nenndruck geprüft und mit vollständiger Rückverfolgbarkeit nach EN 10204 3.1 geliefert.",
+    "viewAllProducts": "Alle 10 Baureihen ansehen",
+    "viewSpecs": "Technische Daten",
+    "standardsEyebrow": "KONSTRUKTION & QUALITÄTSSICHERUNG",
+    "standardsTitle": "Gefertigt nach internationalen Industrienormen",
+    "standards": [
+      {
+        "icon": "316L",
+        "title": "WERKSTOFFINTEGRITÄT & PMI",
+        "desc": "Medienberührte Teile in 1.4404 (SS316L), elektropoliertem 316L, Duplex 2205 oder Hastelloy C276. Verifiziert per PMI-Analyse mit Abnahmeprüfzeugnis EN 10204 3.1."
+      },
+      {
+        "icon": "PED",
+        "title": "API 6D & DGRL / PED KONFORMITÄT",
+        "desc": "Ausgelegt nach API 6D, Druckgeräterichtlinie PED 2014/68/EU Modul H und NACE MR0175 sowie Helium-Dichtheitsprüfung für Rechenzentrums-Kühlkreisläufe."
+      },
+      {
+        "icon": "1,5x",
+        "title": "100 % DRUCKGEPRÜFT",
+        "desc": "Jedes Filtergehäuse durchläuft eine hydrostatische Festigkeitsprüfung bei 1,5-fachem Nenndruck sowie eine Umschaltventil-Dichtheitsprüfung inklusive Prüfprotokoll."
+      },
+      {
+        "icon": "CNC",
+        "title": "PRÄZISIONSSPALTSIEBE & CNC-FERTIGUNG",
+        "desc": "5-Achs-CNC-Flanschbearbeitung und widerstandsgeschweißte V-Profil-Spaltsiebe bis 25 µm Spaltweite für Kühlplatten- und Prozessschutz."
+      }
+    ],
+    "whyEyebrow": "SPEZIALISIERTE FILTRATIONSTECHNIK",
+    "whyTitle": "Filtrationsspezialist statt allgemeinem Armaturenwerk",
+    "whySubtitle": "Vom Armaturen- und Rohrleitungsstandort Wenzhou beliefert PUREFLOW EPC-Anlagenbauer, Rechenzentrums-Integratoren und Industriebetriebe direkt nach Zeichnung.",
+    "whyCta": "Mit Ingenieuren sprechen",
+    "reasons": [
+      {
+        "title": "FOKUS AUF DOPPELFILTER & RÜCKSPÜL-SKIDS",
+        "desc": "Spezialisiert auf Rohrleitungs-Korbfilter, Spaltsiebeinsätze und automatische Rückspül-Skids für unterbrechungsfreie Betriebsabläufe."
+      },
+      {
+        "title": "REINHEIT FÜR DIRECT-TO-CHIP-KÜHLKREISE",
+        "desc": "Elektropolieren, Beizen, Passivieren und Ultraschall-Reinstwasserspülung speziell für PG25/EG25-Glykol- und DI-Wasserkreisläufe."
+      },
+      {
+        "title": "VOLLSTÄNDIGE DOKUMENTATION & FAT",
+        "desc": "Lieferung inklusive Aufstellungszeichnungen, R&I-Fließbild, EN 10204 3.1 Werkstoffzeugnissen, Druckprüf- und Werksabnahmeprotokoll (FAT)."
+      },
+      {
+        "title": "OEM- & SONDERKONSTRUKTIONEN",
+        "desc": "Kundenspezifische Flanschbohrbilder (DIN EN 1092-1, ANSI, JIS, Tri-Clamp), Sonderlegierungen, Differenzdrucktransmitter und passgenaue Ersatzkörbe."
+      }
+    ],
+    "industriesEyebrow": "EINSATZBRANCHEN",
+    "industries": [
+      "KI-RECHENZENTREN (FLÜSSIGKEITSKÜHLUNG)",
+      "CHEMIEANLAGEN",
+      "RAFFINERIEN",
+      "WASSERAUFBEREITUNG",
+      "KRAFTWERKSTECHNIK",
+      "ZELLSTOFF & PAPIER",
+      "BERGBAU & AUFBEREITUNG",
+      "PHARMAZEUTIK"
+    ],
+    "ctaTitleStart": "Benötigen Sie eine ",
+    "ctaTitleAccent": "kundenspezifische",
+    "ctaTitleEnd": " Filter- oder CDU-Skid-Auslegung?",
+    "ctaSubtitle": "Senden Sie uns Ihr R&I-Schema, Ihren Volumenstrom oder Ihre Kühlmittelspezifikation. Unsere Ingenieure erstellen innerhalb von 48 Stunden ein technisches Angebot inklusive Druckverlustabschätzung.",
+    "ctaButton": "Technisches Angebot anfordern",
+    "ctaEmailLabel": "E-MAIL",
+    "ctaWaLabel": "WHATSAPP",
+    "ctaResponseLabel": "ANTWORTZEIT",
+    "ctaResponseValue": "INNERHALB VON 24–48 STUNDEN"
+  },
+  "productsPage": {
+    "eyebrow": "TECHNISCHER KATALOG",
+    "title": "Industriefilter, KI-Kühl-Skids & Spaltsiebe",
+    "subtitle": "316L Doppelfilter für Dauerbetrieb, automatische Rückspül-Skids für KI-Rechenzentren, geschmiedete Hochdruck-Y-Filter und Spaltsiebelemente.",
+    "filterAll": "Alle Systeme",
+    "viewSpecsPrefix": "Technische Daten",
+    "blueOceanBadge": "KI-FLÜSSIGKEITSKÜHLUNG",
+    "selectHeading": "So wählen Sie den passenden Filter aus",
+    "selectIntro": "Vier Betriebsparameter bestimmen Baugröße und Werkstoffauswahl. Wenn Sie alle vier Angaben bereitstellen, vermeiden Sie Fehldimensionierung und unnötigen Druckverlust.",
+    "selectCriteria": [
+      {
+        "term": "Nennweite und Anschlussnorm",
+        "detail": "Nennen Sie Nennweite und Flanschnorm — DIN EN 1092-1, ASME B16.5, JIS B2220 oder Tri-Clamp für CDU-Sekundärkreisläufe."
+      },
+      {
+        "term": "Druckstufe, Temperatur und Regelwerk",
+        "detail": "Maßgeblich ist der maximale Auslegungsdruck. Bitte geben Sie an, ob PED 2014/68/EU, API 6D oder ASME VIII gefordert ist."
+      },
+      {
+        "term": "Filterfeinheit und zulässiger Differenzdruck",
+        "detail": "25–100 µm Spaltsiebe schützen GPU-Kühlplatten und Plattenwärmetauscher; 0,5–6 mm Lochblechkörbe eignen sich für grobe Prozessfeststoffe."
+      },
+      {
+        "term": "Werkstoff und Oberflächengüte",
+        "detail": "Wählen Sie 316L, elektropolierten 316L (Ra ≤ 0,4 µm), Duplex 2205 oder Hastelloy C276 je nach Korrosivität, Glykol-Inhibitoren und Chloridgehalt."
+      }
+    ],
+    "docsHeading": "Dokumentation zu jeder Lieferung",
+    "docsIntro": "Alle Prüfzeugnisse werden seriennummernbezogen erstellt, damit Inbetriebnahme- und Abnahmeteams ohne Verzögerung freigeben können.",
+    "docsList": [
+      {
+        "title": "Werkstoffzeugnisse.",
+        "detail": "Abnahmeprüfzeugnisse EN 10204 3.1 für drucktragende Gehäuse und Siebkörbe mit vollständiger Schmelzenrückverfolgung."
+      },
+      {
+        "title": "Druck- und Dichtheitsprotokolle.",
+        "detail": "Hydrostatische Prüfprotokolle bei 1,5-fachem Nenndruck, Umschaltventil-Prüfungen und Helium-Lecktests für Kühlkreisläufe."
+      },
+      {
+        "title": "Reinheits- und ZfP-Nachweise.",
+        "detail": "PMI-Werkstoffprüfung, Schweißnahtpläne, ZfP-Berichte (PT/RT/UT) sowie Ultraschall-Spülprotokolle auf Anfrage."
+      },
+      {
+        "title": "Betriebs- und Wartungsanleitung.",
+        "detail": "Durchflussrichtung, Ausbaumaße für Filterkörbe, Schaltpläne der Stellantriebe und Anzugsdrehmomente."
+      }
+    ],
+    "rfqHeading": "Suchen Sie eine Sonderkonfiguration?",
+    "rfqSubtitle": "Senden Sie uns Ihr R&I-Fließbild, CDU-Datenblatt oder eine Korbzeichnung. Sonderflansche, Sondermetalle, 25 µm Spaltsiebe und FAT-geprüfte Skids kalkulieren wir innerhalb von 48 Stunden.",
+    "rfqCta": "Sonderangebot anfordern"
+  },
+  "productDetail": {
+    "breadcrumbHome": "Startseite",
+    "breadcrumbProducts": "Produkte",
+    "requestQuote": "Technisches Angebot anfordern",
+    "allProducts": "Alle Produkte",
+    "overviewHeading": "Technische Übersicht",
+    "keyDimensions": "KERNDATEN",
+    "applicationsEyebrow": "ANWENDUNGEN",
+    "whereUsedHeading": "Typische Einsatzbereiche",
+    "environmentsHeading": "EINSATZUMGEBUNGEN",
+    "techDataEyebrow": "TECHNISCHE DATEN",
+    "coreParamsHeading": "Vollständige Spezifikationstabelle",
+    "selectionEyebrow": "AUSWAHLHILFE",
+    "vsWord": "im Vergleich zu",
+    "relatedEyebrow": "VERWANDTE SYSTEME",
+    "relatedHeading": "Weitere Filter & Filtrationsmodule",
+    "backToCatalogue": "Zurück zum vollständigen Filterkatalog",
+    "faqWhatIs": "Was ist das System {name}?",
+    "faqWhereUsed": "Wo wird {name} eingesetzt?",
+    "faqCompare": "Wie vergleicht sich {name} mit {alt}?"
+  },
+  "aboutPage": {
+    "eyebrow": "ÜBER PUREFLOW INDUSTRIAL",
+    "titleStart": "Präzise ",
+    "titleAccent": "Filtrations-",
+    "titleEnd": "Fertigung",
+    "subtitle": "Spezialisiert auf 316L Industrie-Doppelfilter, automatische Rückspül-Skids für die Flüssigkeitskühlung in KI-Rechenzentren und Spaltsiebe aus dem Armaturenzentrum Wenzhou.",
+    "manufacturingEyebrow": "FERTIGUNGSKOMPETENZ",
+    "manufacturingTitleStart": "Integrierte ",
+    "manufacturingTitleAccent": "Produktion",
+    "manufacturingTitleEnd": " & Prüfung",
+    "manufacturingBody": "Unser Fertigungsbetrieb vereint Feinguss, 5-Achs-CNC-Bearbeitung, automatisiertes Spaltsiebschweißen, Elektropolieren sowie 1,5-fache Druck- und Werksabnahmeprüfungen (FAT) unter einem Qualitätsmanagementsystem.",
+    "capabilities": [
+      "Feinguss (CF8M / Sonderlegierungen)",
+      "5-Achs-CNC-Flanschbearbeitung",
+      "Robotergeschweißte Spaltsiebe",
+      "Elektropolieren (Ra ≤ 0,4 µm)",
+      "1,5x Hydrostatik- & Helium-Prüfstand",
+      "PMI-Werkstoffspektrometer",
+      "ZfP-Prüfung (PT / RT / UT)",
+      "Skid-Montage & Werksabnahme (FAT)"
+    ],
+    "factoryImageAlt": "CNC-Präzisionsfertigung und Montage von Industriefiltern bei PUREFLOW",
+    "exploreEyebrow": "PRODUKTBEREICHE ENTDECKEN",
+    "exploreCards": [
+      {
+        "title": "KI-Rechenzentrum Flüssigkeitskühlung",
+        "desc": "Elektropolierte 316L Automatik-Doppelfilter, 25–100 µm Mikrospaltsiebe und N+1 CDU-Rückspül-Skids mit Modbus TCP / BACnet.",
+        "href": "/products#ai-datacenter-cooling"
+      },
+      {
+        "title": "Industrie-Doppel- & Y-Filter",
+        "desc": "316L und Hastelloy C276 Doppelfilter sowie geschmiedete Hochdruck-Y-Filter (Class 1500/2500) nach API 6D und PED.",
+        "href": "/products#strainer-range"
+      },
+      {
+        "title": "Spaltsiebe & Skid-Anlagen",
+        "desc": "Spaltsiebzylinder (0,05–6 mm) und FAT-geprüfte Filter-Skids nach kundenspezifischem R&I-Schema.",
+        "href": "/products#screen-elements"
+      }
+    ],
+    "viewSpecs": "Technische Daten ansehen",
+    "faqEyebrow": "TECHNISCHE FAQ",
+    "faqTitleStart": "Häufige Fragen zur ",
+    "faqTitleAccent": "Industriefiltration",
+    "faqs": [
+      {
+        "q": "Wie hoch ist der Anfangsdruckverlust eines Doppelfilters?",
+        "a": "Der Druckverlust im sauberen Zustand hängt von Strömungsgeschwindigkeit, Viskosität und freier Siebfläche ab. Bei fachgerechter Auslegung liegt er typischerweise unter 0,08–0,1 bar. Wir liefern zu jedem Angebot eine Auslegungs- und Druckverlustberechnung."
+      },
+      {
+        "q": "Warum empfehlen sich 25–50 µm Spaltsiebe für KI-Rechenzentrums-Kühlkreise?",
+        "a": "GPU-Kühlplatten nutzen extrem feine Mikrokanäle, die durch Partikel über 25–50 µm zusetzen können. Geschweißte, elektropolierte 316L Spaltsiebkörbe geben keine Fasern ab und lassen sich per Rückspülung oder Ultraschall reinigen."
+      },
+      {
+        "q": "Worin liegt der Unterschied zwischen Einfach- und Doppelfilter?",
+        "a": "Ein Einfachfilter erfordert zum Reinigen des Korbs das Abschalten der Leitung. Ein Doppelfilter verfügt über zwei Kammern mit manuellem oder motorischem Umschaltventil, sodass der Durchfluss ohne Unterbrechung weiterläuft."
+      },
+      {
+        "q": "Welche Druckstufen und Flanschnormen unterstützen Sie?",
+        "a": "Wir fertigen nach DIN EN 1092-1 (PN10–PN400), ASME B16.5 (Class 150#–2500#), JIS B2220 sowie Tri-Clamp-Anschlüssen für CDU-Verteiler."
+      },
+      {
+        "q": "Welche Qualitätsnachweise gehören zum Lieferumfang?",
+        "a": "Standardmäßig liefern wir Abnahmeprüfzeugnisse EN 10204 3.1, PMI-Nachweise, 1,5x Druckprüfprotokolle, Maßprotokolle sowie FAT-Berichte für Skid-Module."
+      }
+    ]
+  },
+  "contactPage": {
+    "eyebrow": "TECHNISCHE ANFRAGE (RFQ)",
+    "titleStart": "Angebots",
+    "titleAccent": "anfrage",
+    "subtitle": "Übermitteln Sie uns Ihre Prozess- oder CDU-Kühlkreisparameter. Unsere Ingenieure erstellen innerhalb von 48 Stunden ein technisches Angebot inklusive Zeichnungen und Richtpreisen.",
+    "formHeading": "Projektspezifikation übermitteln",
+    "nameLabel": "Vor- und Nachname",
+    "namePlaceholder": "Ihr vollständiger Name",
+    "nameError": "Bitte geben Sie Ihren Namen an.",
+    "emailLabel": "Geschäftliche E-Mail",
+    "emailPlaceholder": "name@unternehmen.de",
+    "emailError": "Bitte geben Sie eine gültige geschäftliche E-Mail-Adresse ein.",
+    "companyLabel": "Unternehmen / EPC / Rechenzentrum",
+    "companyPlaceholder": "Firmenname",
+    "categoryLabel": "Hauptanwendung",
+    "categories": [
+      "KI-Rechenzentrum Flüssigkeitskühlung (CDU / FWS)",
+      "316L Industrie-Doppelfilter",
+      "Automatisches Rückspül-Skid",
+      "Spaltsiebrohr / Ersatzfilterkorb",
+      "Hochdruck-Y-Filter / Hastelloy C276"
+    ],
+    "specLabel": "Prozess- und Filtrationsparameter",
+    "specPlaceholder": "Medium/Kühlmittel (z. B. PG25, Prozesswasser, Chemie), Volumenstrom (m³/h), Auslegungsdruck und -temperatur, Filterfeinheit (µm/mm), Nennweite und Flanschnorm...",
+    "specError": "Bitte beschreiben Sie Ihre wesentlichen Prozessparameter.",
+    "submitButton": "Technische Anfrage absenden",
+    "receivedEyebrow": "ANFRAGE EINGEGANGEN",
+    "receivedTitleStart": "Technische Prüfung ",
+    "receivedTitleAccent": "gestartet",
+    "receivedBody": "Vielen Dank für Ihre Anfrage. Unser Ingenieurteam prüft Ihre Daten und meldet sich innerhalb von 24–48 Stunden. Für eilige Projekte erreichen Sie uns unter sales@100duplex.com oder per WhatsApp.",
+    "submitAnother": "Weitere Anfrage senden",
+    "detailsHeading": "Direkter Ingenieurkontakt",
+    "directCardTitle": "VERTRIEB & ANWENDUNGSTECHNIK",
+    "addressCardTitle": "FERTIGUNGSSTANDORT",
+    "waTitle": "WhatsApp Direktsupport",
+    "waSubtitle": "+1 (786) 408-2951 — Schnelle R&I- und Datenblatt-Prüfung",
+    "browseEyebrow": "FILTRATIONSSYSTEME ANSEHEN",
+    "faqEyebrow": "ANFRAGE-FAQ",
+    "faqTitleStart": "Vor Ihrer ",
+    "faqTitleAccent": "Anfrage",
+    "faqTitleEnd": "",
+    "faqs": [
+      {
+        "q": "Welche Angaben beschleunigen die Angebotserstellung?",
+        "a": "Bitte nennen Sie Medium bzw. Kühlmittel, Volumenstrom (m³/h), Auslegungsdruck und -temperatur, gewünschte Filterfeinheit (µm/mm), Nennweite, Flanschnorm (DIN/ANSI/Tri-Clamp) und Werkstoff."
+      },
+      {
+        "q": "Wie lange dauert die technische Ausarbeitung?",
+        "a": "Standard-Doppelfilter und Spaltsiebe bieten wir innerhalb von 24 Stunden an. Kundenspezifische CDU-Rückspül-Skids, Stellantriebsintegrationen und Sonderlegierungen erhalten Sie innerhalb von 48 Stunden."
+      },
+      {
+        "q": "Liefern Sie Ersatz-Filterkörbe für bestehende Gehäuse?",
+        "a": "Ja. Senden Sie uns die Abmessungen oder Zeichnung Ihres bestehenden Filterkorbs; wir fertigen passgenaue, elektropolierte 316L Spaltsiebkörbe inklusive EN 10204 3.1 Zeugnis."
+      }
+    ]
+  },
+  "articlesPage": {
+    "eyebrow": "TECHNISCHE RESSOURCEN",
+    "title": "Fachartikel & Auslegungswissen",
+    "subtitle": "Auslegungsleitfäden, Werkstoffvergleiche und Fachbeiträge zur Flüssigkeitskühlung und Prozessfiltration von unserem Ingenieurteam.",
+    "comingSoon": "FACHBIBLIOTHEK",
+    "emptyTitle": "Neue technische Leitfäden werden veröffentlicht.",
+    "emptyBody": "Bis dahin finden Sie vollständige Spezifikationen und Auswahlvergleiche direkt auf unseren 10 Produktseiten.",
+    "browseProducts": "Produktspezifikationen ansehen",
+    "readArticle": "Artikel lesen",
+    "publishedLabel": "Veröffentlicht",
+    "allArticles": "Alle Artikel",
+    "ctaEyebrow": "ANGEBOT ANFORDERN",
+    "ctaTitle": "Benötigen Sie eine Auslegung für Ihren Kühl- oder Prozesskreis?",
+    "ctaBody": "Senden Sie Medium, Volumenstrom, Druckstufe und Filterfeinheit — unsere Ingenieure erstellen innerhalb von 48 Stunden ein technisches Angebot."
+  },
+  "footer": {
+    "description": "Spezialisierter Hersteller für 316L Doppelfilter, automatische Rückspül-Skids für KI-Rechenzentren und Spaltsiebe. Zertifiziert nach API 6D und PED 2014/68/EU.",
+    "navigation": "Navigation",
+    "contact": "Direktkontakt & Anbieterkennzeichnung",
+    "certifications": "Normen & Zertifikate",
+    "whatsappLabel": "WhatsApp",
+    "emailLabel": "E-Mail",
+    "rights": "ALLE RECHTE VORBEHALTEN.",
+    "legalNote": "B2B-Exportanbieter: PUREFLOW INDUSTRIAL (100duplex.com), Wenzhou, Zhejiang, China | E-Mail: sales@100duplex.com"
+  },
+  "quickInquiry": {
+    "trigger": "Schnellanfrage",
+    "triggerAria": "Schnellanfrage-Fenster öffnen",
+    "eyebrow": "ANWENDUNGSTECHNIK",
+    "title": "Schnelles Angebot für Filter oder CDU-Skid?",
+    "subtitle": "Kontaktieren Sie unsere Ingenieure direkt per WhatsApp oder E-Mail mit Nennweite, Volumenstrom und Filterfeinheit.",
+    "whatsappCta": "WhatsApp +1 (786) 408-2951",
+    "emailCta": "E-Mail sales@100duplex.com",
+    "formCta": "Zum vollständigen RFQ-Formular",
+    "close": "Schließen"
+  },
+  "leadLinks": {
+    "intro": "Zugehörige Produktseiten:",
+    "and": "und"
+  }
+}

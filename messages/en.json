@@ -1,35 +1,357 @@
 {
+  "meta": {
+    "homeTitle": "PUREFLOW | Duplex Strainers & AI Liquid Cooling Filters",
+    "homeDescription": "316L duplex basket strainers, AI data center liquid cooling backwash skids, and wedge wire screens. API 6D & PED certified with 1.5x hydrostatic testing.",
+    "productsTitle": "Industrial Strainers, CDU Filters & Wedge Wire Screens",
+    "productsDescription": "Explore 316L duplex basket strainers, AI data center liquid cooling skids, Y-strainers, self-cleaning filters, Hastelloy C276 strainers, and wedge wire screens.",
+    "aboutTitle": "About PUREFLOW | Industrial Strainer Manufacturing",
+    "aboutDescription": "Specialized manufacturer of 316L duplex strainers, AI liquid cooling skids, and wedge wire screens. EN 10204 3.1 traceability and 1.5x hydrostatic testing.",
+    "contactTitle": "Request a Technical Quote | PUREFLOW INDUSTRIAL",
+    "contactDescription": "Send your line size, pressure rating, coolant or process fluid, and micron target. Engineering proposals returned within 48 hours via sales@100duplex.com.",
+    "articlesTitle": "Engineering Articles & Filtration Guides | PUREFLOW",
+    "articlesDescription": "Selection guides and technical articles on duplex strainers, AI data center liquid cooling filtration, wedge wire screens, and alloy selection."
+  },
   "nav": {
     "home": "Home",
     "products": "Products",
+    "liquidCooling": "AI Liquid Cooling",
+    "specifications": "Standards",
     "about": "About",
+    "articles": "Articles",
     "contact": "Contact",
-    "rfq": "RFQ",
-    "requestQuote": "Request Quote"
+    "rfq": "Request RFQ",
+    "requestQuote": "Request Technical Quote",
+    "selectLanguage": "Select language",
+    "toggleMenu": "Toggle navigation menu",
+    "tagline": "Duplex Strainers & Liquid Cooling Filtration"
   },
-  "hero": {
-    "title": "Industrial Duplex Strainers & Wedge Wire Screens",
-    "subtitle": "316L stainless steel pipeline filtration — API 6D & PED certified, hydrostatically tested to 1.5x rated pressure.",
-    "ctaPrimary": "Explore Products",
-    "ctaSecondary": "Request a Quote"
+  "home": {
+    "heroEyebrow": "CONTINUOUS-FLOW PIPELINE & AI COOLING FILTRATION",
+    "heroTitleStart": "Keep flow ",
+    "heroTitleAccent": "running",
+    "heroTitleEnd": " while you service the line",
+    "heroSubtitle": "316L duplex basket strainers, AI data center liquid cooling backwash skids, and continuous-slot wedge wire screens engineered for zero-downtime operation.",
+    "heroCtaPrimary": "Request a technical quote",
+    "heroCtaSecondary": "Explore AI liquid cooling",
+    "heroSpec1": "316L / Electropolished Ra ≤ 0.4 µm",
+    "heroSpec2": "Class 150–2500 ANSI / DIN EN 1092-1",
+    "heroSpec3": "25 µm – 6 mm wedge wire slots",
+    "metrics": {
+      "pressureTest": "Hydrostatic Shell Test",
+      "slotTolerance": "Wedge Wire Slot Tolerance",
+      "sizeRange": "Pipeline Bore Coverage",
+      "pressureClass": "ASME / DIN Rating Span"
+    },
+    "blueOceanEyebrow": "NEW ENGINEERING LINE — AI DATA CENTER THERMAL LOOPS",
+    "blueOceanTitle": "Automated duplex strainers & backwash skids for AI liquid cooling",
+    "blueOceanSubtitle": "Direct-to-chip GPU cold plates rely on microchannels that blind rapidly from 25–50 µm debris. Our electropolished 316L duplex strainers and N+1 backwash skids maintain uninterrupted coolant flow with Modbus TCP / BACnet telemetry.",
+    "blueOceanBadge": "AI LIQUID COOLING",
+    "blueOceanCta": "View engineering specifications",
+    "productsEyebrow": "CORE FILTRATION CATALOGUE",
+    "productsTitle": "Filtration systems built for continuous duty",
+    "productsSubtitle": "Every pressure-retaining unit undergoes 1.5x hydrostatic shell testing with full EN 10204 3.1 material traceability.",
+    "viewAllProducts": "View all 10 engineering models",
+    "viewSpecs": "View specifications",
+    "standardsEyebrow": "DESIGN & QUALITY ASSURANCE",
+    "standardsTitle": "Built to industrial standards",
+    "standards": [
+      {
+        "icon": "316L",
+        "title": "MATERIAL INTEGRITY & PMI",
+        "desc": "Wetted parts in SS316L (CF8M), electropolished 316L, Duplex 2205, or Hastelloy C276. Verified with PMI spectroscopy and supplied with EN 10204 3.1 mill certificates."
+      },
+      {
+        "icon": "API",
+        "title": "API 6D & PED COMPLIANCE",
+        "desc": "Manufactured to API 6D pipeline standards, PED 2014/68/EU Module H, and NACE MR0175 for sour service, with helium leak and clean-rinse verification for data center cooling."
+      },
+      {
+        "icon": "1.5x",
+        "title": "100% PRESSURE TESTED",
+        "desc": "Every strainer housing undergoes hydrostatic shell testing at 1.5x rated pressure and diverter seat leakage checks. Serialized test certificates accompany every shipment."
+      },
+      {
+        "icon": "CNC",
+        "title": "PRECISION SLOT & CNC MACHINING",
+        "desc": "5-axis CNC flange machining and resistance-welded V-profile wedge wire elements held down to 25 µm slots for cold-plate protection and industrial dewatering."
+      }
+    ],
+    "whyEyebrow": "DEDICATED FILTRATION ENGINEERING",
+    "whyTitle": "Filtration specialists, not a general valve shop",
+    "whySubtitle": "From Wenzhou's valve and piping manufacturing base, PUREFLOW supplies EPC contractors, data center thermal integrators, and industrial plants directly from engineering drawings.",
+    "whyCta": "Talk to an engineer",
+    "reasons": [
+      {
+        "title": "CONTINUOUS-DUTY DUPLEX & SKID FOCUS",
+        "desc": "Focused exclusively on pipeline basket strainers, wedge wire screen internals, and automated backwash skids rather than commodity general-purpose valves."
+      },
+      {
+        "title": "DIRECT-TO-CHIP CLEANLINESS STANDARDS",
+        "desc": "Dedicated electropolishing, passivation, and ultrasonic deionized-water rinsing workflows tailored for PG25/EG25 glycol and DI coolant loops."
+      },
+      {
+        "title": "FULL DOCUMENTATION & FAT TESTING",
+        "desc": "Every order ships with GA drawings, P&ID documentation, EN 10204 3.1 material certificates, hydrostatic test reports, and skid Factory Acceptance Test records."
+      },
+      {
+        "title": "OEM & CUSTOM ENGINEERING",
+        "desc": "Custom flange drilling (ANSI, DIN, JIS, sanitary Tri-Clamp), exotic corrosion alloys, custom differential pressure transmitters, and drop-in replacement baskets."
+      }
+    ],
+    "industriesEyebrow": "SECTORS SERVED",
+    "industries": [
+      "AI DATA CENTERS (LIQUID COOLING)",
+      "CHEMICAL PLANTS",
+      "OIL REFINERIES",
+      "WATER TREATMENT",
+      "POWER GENERATION",
+      "PULP & PAPER",
+      "MINING & MINERALS",
+      "PHARMACEUTICAL"
+    ],
+    "ctaTitleStart": "Need a ",
+    "ctaTitleAccent": "Custom Strainer",
+    "ctaTitleEnd": " or CDU Skid Configuration?",
+    "ctaSubtitle": "Send your P&ID, flow rate, micron target, or coolant specification. Our engineers return a technical proposal with pressure drop estimates and GA drawings within 48 hours.",
+    "ctaButton": "Request a technical proposal",
+    "ctaEmailLabel": "EMAIL",
+    "ctaWaLabel": "WHATSAPP",
+    "ctaResponseLabel": "RESPONSE",
+    "ctaResponseValue": "WITHIN 24–48 HOURS"
   },
-  "cta": {
-    "title": "Need a Custom Filtration Solution?",
-    "subtitle": "Send your process specs — our engineers return a full technical proposal within 48 hours.",
-    "button": "Request a Quote"
+  "productsPage": {
+    "eyebrow": "ENGINEERING CATALOGUE",
+    "title": "Industrial strainers, AI cooling skids & wedge wire screens",
+    "subtitle": "Continuous-flow 316L duplex strainers, automated AI data center liquid cooling backwash skids, high-pressure forged Y-strainers, and custom wedge wire elements.",
+    "filterAll": "All Systems",
+    "viewSpecsPrefix": "View specifications",
+    "blueOceanBadge": "AI LIQUID COOLING",
+    "selectHeading": "How to Select the Right Strainer",
+    "selectIntro": "Four operating parameters govern strainer sizing and metallurgy. Specifying all four up front prevents undersized baskets, excessive pressure drop, and flange mismatches.",
+    "selectCriteria": [
+      {
+        "term": "Line size and connection standard",
+        "detail": "Specify nominal bore plus flange or coupling standard — ASME B16.5, EN 1092-1, JIS B2220, or sanitary Tri-Clamp for CDU secondary loops."
+      },
+      {
+        "term": "Pressure class, temperature, and design code",
+        "detail": "Size for maximum design pressure and temperature, and state whether ASME VIII, API 6D, or PED 2014/68/EU documentation applies."
+      },
+      {
+        "term": "Micron retention and differential pressure budget",
+        "detail": "Match slot opening to downstream protection — 25–100 µm wedge wire for GPU cold plates and heat exchangers, or 0.5–6 mm baskets for coarse process solids."
+      },
+      {
+        "term": "Body metallurgy and surface finish",
+        "detail": "Select SS316L, electropolished 316L (Ra ≤ 0.4 µm), Duplex 2205, or Hastelloy C276 based on fluid chemistry, glycol inhibitors, and chloride levels."
+      }
+    ],
+    "docsHeading": "Documentation Supplied With Every Unit",
+    "docsIntro": "Quality records are issued per serialized nameplate so EPCs and facility commissioning teams can clear mechanical completion without delay.",
+    "docsList": [
+      {
+        "title": "Material certificates.",
+        "detail": "EN 10204 3.1 mill certificates for pressure boundary bodies and wedge wire baskets, fully traceable to heat numbers."
+      },
+      {
+        "title": "Pressure and leak test records.",
+        "detail": "1.5x hydrostatic shell test logs, diverter seat check records, and helium vacuum test reports for liquid cooling strainers."
+      },
+      {
+        "title": "Cleanliness and NDE reports.",
+        "detail": "PMI alloy verification, weld maps, NDE (PT/RT/UT) documentation, and ultrasonic DI rinse reports where specified."
+      },
+      {
+        "title": "Installation and maintenance manual.",
+        "detail": "Flow direction diagrams, basket withdrawal clearance, actuator wiring schematics, and cover bolt torque figures."
+      }
+    ],
+    "rfqHeading": "Need a configuration that is not listed?",
+    "rfqSubtitle": "Send your P&ID, CDU flow datasheet, or basket drawing. Custom flange drilling, exotic alloys, 25 µm micro-slot elements, and FAT-tested skids are quoted within 48 hours.",
+    "rfqCta": "Request a custom quote"
+  },
+  "productDetail": {
+    "breadcrumbHome": "Home",
+    "breadcrumbProducts": "Products",
+    "requestQuote": "Request Technical Quote",
+    "allProducts": "All Products",
+    "overviewHeading": "Engineering Overview",
+    "keyDimensions": "KEY PARAMETERS",
+    "applicationsEyebrow": "APPLICATIONS",
+    "whereUsedHeading": "Where It Is Used",
+    "environmentsHeading": "OPERATING ENVIRONMENTS",
+    "techDataEyebrow": "TECHNICAL DATA",
+    "coreParamsHeading": "Complete Specification Table",
+    "selectionEyebrow": "SELECTION GUIDE",
+    "vsWord": "vs",
+    "relatedEyebrow": "RELATED SYSTEMS",
+    "relatedHeading": "Other Strainers & Filtration Modules",
+    "backToCatalogue": "Back to the full strainer catalogue",
+    "faqWhatIs": "What is the {name}?",
+    "faqWhereUsed": "Where is the {name} used?",
+    "faqCompare": "How does the {name} compare with {alt}?"
+  },
+  "aboutPage": {
+    "eyebrow": "ABOUT PUREFLOW INDUSTRIAL",
+    "titleStart": "Precision ",
+    "titleAccent": "Filtration",
+    "titleEnd": " Engineering",
+    "subtitle": "Specialized in 316L industrial duplex strainers, AI data center liquid cooling backwash skids, and continuous-slot wedge wire screens manufactured in Wenzhou's valve and piping cluster.",
+    "manufacturingEyebrow": "MANUFACTURING CAPABILITIES",
+    "manufacturingTitleStart": "Integrated ",
+    "manufacturingTitleAccent": "Production",
+    "manufacturingTitleEnd": " & Testing",
+    "manufacturingBody": "Our vertically integrated workshop combines investment casting, 5-axis CNC machining, automated wedge wire resistance welding, electropolishing, and 1.5x hydrostatic & FAT testing under unified quality control.",
+    "capabilities": [
+      "Investment Casting (CF8M / Alloy)",
+      "5-Axis CNC Flange Machining",
+      "Robotic Wedge Wire Welding",
+      "Electropolishing (Ra ≤ 0.4 µm)",
+      "1.5x Hydrostatic & Helium Test Bay",
+      "PMI Alloy Spectrometer",
+      "NDE Inspection (PT / RT / UT)",
+      "Skid Assembly & Complete FAT"
+    ],
+    "factoryImageAlt": "PUREFLOW CNC precision machining and industrial strainer assembly facility",
+    "exploreEyebrow": "EXPLORE PRODUCT LINES",
+    "exploreCards": [
+      {
+        "title": "AI Data Center Liquid Cooling",
+        "desc": "Electropolished 316L automated duplex strainers, 25–100 µm micro-slot baskets, and N+1 CDU backwash skids with Modbus TCP / BACnet.",
+        "href": "/products#ai-datacenter-cooling"
+      },
+      {
+        "title": "Industrial Duplex & Y-Strainers",
+        "desc": "316L and Hastelloy C276 continuous-flow duplex strainers and forged Class 1500/2500 Y-strainers built to API 6D and PED.",
+        "href": "/products#strainer-range"
+      },
+      {
+        "title": "Wedge Wire & Skid Packages",
+        "desc": "Continuous-slot Vee-wire cylinders (0.05–6 mm) and FAT-tested skid-mounted filtration systems engineered to client P&IDs.",
+        "href": "/products#screen-elements"
+      }
+    ],
+    "viewSpecs": "View specifications",
+    "faqEyebrow": "TECHNICAL FAQ",
+    "faqTitleStart": "Industrial Filtration ",
+    "faqTitleAccent": "FAQ",
+    "faqs": [
+      {
+        "q": "What is the clean pressure drop across a duplex basket strainer?",
+        "a": "Clean pressure drop depends on flow velocity, fluid viscosity, and open screen area. For a properly sized 316L duplex basket strainer or AI liquid cooling unit at rated flow, clean differential pressure typically stays below 0.08–0.1 bar (1.2–1.5 PSI). We provide sizing calculations and dP curves with every proposal."
+      },
+      {
+        "q": "Why specify 25–50 µm wedge wire baskets for AI data center liquid cooling?",
+        "a": "Direct-to-chip GPU cold plates contain microchannels that can foul quickly if elastomer fragments or weld residues exceed 25–50 µm. Welded electropolished 316L wedge wire eliminates fibre shedding common with disposable cartridges and cleans easily via backwash or ultrasonic bath."
+      },
+      {
+        "q": "What is the difference between a simplex and a duplex strainer?",
+        "a": "A simplex strainer has one chamber and requires stopping flow to clean the basket. A duplex strainer pairs two chambers with a manual or motorized diverter valve so flow shifts cleanly to the standby basket with zero downtime."
+      },
+      {
+        "q": "What pressure classes and flange standards do you manufacture?",
+        "a": "We fabricate to ASME B16.5 (Class 150# to 2500#), DIN EN 1092-1 (PN10 to PN400), JIS B2220, and sanitary Tri-Clamp connections for data center CDU manifolds. Raised face (RF) and ring type joint (RTJ) facings are available."
+      },
+      {
+        "q": "What quality certificates accompany each shipment?",
+        "a": "Standard documentation includes EN 10204 3.1 material certificates, PMI alloy checks, 1.5x hydrostatic test reports, dimensional inspection records, and FAT protocols for skid-mounted packages."
+      }
+    ]
+  },
+  "contactPage": {
+    "eyebrow": "REQUEST FOR QUOTATION",
+    "titleStart": "Technical ",
+    "titleAccent": "RFQ",
+    "subtitle": "Submit your process or CDU liquid cooling parameters. Our engineers return a technical proposal with pressure drop estimates, drawings, and pricing within 48 hours.",
+    "formHeading": "Project Specification Form",
+    "nameLabel": "Full Name",
+    "namePlaceholder": "Your full name",
+    "nameError": "Please enter your name.",
+    "emailLabel": "Business Email",
+    "emailPlaceholder": "name@company-domain.com",
+    "emailError": "Please enter a valid business email address.",
+    "companyLabel": "Company / EPC / Data Center",
+    "companyPlaceholder": "Organization name",
+    "categoryLabel": "Primary Application",
+    "categories": [
+      "AI Data Center Liquid Cooling (CDU / FWS)",
+      "316L Industrial Duplex Basket Strainer",
+      "Automatic Self-Cleaning / Backwash Skid",
+      "Wedge Wire Screen / Replacement Basket",
+      "High-Pressure Forged Y-Strainer / Alloy C276"
+    ],
+    "specLabel": "Process & Filtration Parameters",
+    "specPlaceholder": "Fluid/coolant (e.g., PG25, seawater, process chemical), flow rate (m³/h or GPM), design pressure & temperature, micron/slot target, pipe size & flange standard...",
+    "specError": "Please share your key process parameters.",
+    "submitButton": "Submit Technical RFQ",
+    "receivedEyebrow": "RFQ RECEIVED",
+    "receivedTitleStart": "Technical Review ",
+    "receivedTitleAccent": "Initiated",
+    "receivedBody": "Thank you. Our engineering team will review your specification and reply within 24–48 hours. For urgent requirements, email sales@100duplex.com or message us on WhatsApp.",
+    "submitAnother": "Submit another inquiry",
+    "detailsHeading": "Direct Engineering Contact",
+    "directCardTitle": "SALES & ENGINEERING DESK",
+    "addressCardTitle": "MANUFACTURING BASE",
+    "waTitle": "WhatsApp Direct Engineering",
+    "waSubtitle": "+1 (786) 408-2951 — Fast P&ID & datasheet support",
+    "browseEyebrow": "BROWSE FILTRATION SYSTEMS",
+    "faqEyebrow": "RFQ FAQ",
+    "faqTitleStart": "Before You ",
+    "faqTitleAccent": "Submit",
+    "faqTitleEnd": " Your RFQ",
+    "faqs": [
+      {
+        "q": "What parameters help speed up an accurate quotation?",
+        "a": "Share fluid or coolant type, flow rate (m³/h or GPM), design pressure and temperature, target micron or slot rating, line size and flange standard (ANSI/DIN/Tri-Clamp), and required material grade."
+      },
+      {
+        "q": "How quickly do engineers return technical proposals?",
+        "a": "Standard duplex strainers and wedge wire elements are quoted within 24 hours. Custom CDU backwash skids, actuator integrations, and exotic alloy assemblies receive drawings and pricing within 48 hours."
+      },
+      {
+        "q": "Can you supply drop-in replacement baskets for existing housings?",
+        "a": "Yes. Send dimensions or a drawing of your existing basket (OD, length, flange/handle style, micron rating) and we fabricate electropolished 316L wedge wire drop-in replacements with EN 10204 3.1 certificates."
+      }
+    ]
+  },
+  "articlesPage": {
+    "eyebrow": "TECHNICAL RESOURCES",
+    "title": "Articles & Engineering Insights",
+    "subtitle": "Selection guides, alloy comparisons, and liquid cooling filtration engineering notes from PUREFLOW's technical team.",
+    "comingSoon": "TECHNICAL LIBRARY",
+    "emptyTitle": "New engineering guides are being published.",
+    "emptyBody": "In the meantime, explore our complete technical specifications and comparison tables across all 10 strainer and cooling skid product pages.",
+    "browseProducts": "Explore product specifications",
+    "readArticle": "Read article",
+    "publishedLabel": "Published",
+    "allArticles": "All articles",
+    "ctaEyebrow": "REQUEST A QUOTE",
+    "ctaTitle": "Need a filtration specification built for your loop?",
+    "ctaBody": "Send your fluid, flow rate, pressure class, and micron rating — our engineers return a full technical proposal within 48 hours."
   },
   "footer": {
-    "rights": "All rights reserved."
+    "description": "Specialized manufacturer of 316L duplex basket strainers, AI data center liquid cooling backwash skids, and continuous-slot wedge wire screens. API 6D & PED certified.",
+    "navigation": "Navigation",
+    "contact": "Direct Contact",
+    "certifications": "Standards & Compliance",
+    "whatsappLabel": "WhatsApp",
+    "emailLabel": "Email",
+    "rights": "ALL RIGHTS RESERVED.",
+    "legalNote": "Global B2B Export — English, Deutsch, Español, العربية, Русский"
   },
-  "products": {
-    "backToProducts": "Back to Products",
-    "title": "Industrial Strainers & Wedge Wire Screens — Full Catalogue",
-    "subtitle": "Duplex basket strainers, Y-type strainers, self-cleaning strainers and wedge wire screen elements.",
-    "viewDetails": "View Details",
-    "related": "Related Products"
+  "quickInquiry": {
+    "trigger": "Quick RFQ",
+    "triggerAria": "Open quick engineering inquiry panel",
+    "eyebrow": "ENGINEERING DESK",
+    "title": "Need a fast strainer or CDU skid quote?",
+    "subtitle": "Reach our filtration engineers directly via WhatsApp or email with your line size, flow rate, and micron rating.",
+    "whatsappCta": "WhatsApp +1 (786) 408-2951",
+    "emailCta": "Email sales@100duplex.com",
+    "formCta": "Open full RFQ form",
+    "close": "Close"
   },
-  "common": {
-    "requestQuote": "Request a Quote",
-    "b2b": "Wholesale Industrial"
+  "leadLinks": {
+    "intro": "Related product pages:",
+    "and": "and"
   }
 }

@@ -1,37 +1,59 @@
 import type { Metadata } from "next";
+import { LOCALES, type AppLocale } from "@/i18n/routing";
 
 export const SITE_URL = "https://100duplex.com";
-const SITE_NAME = "PUREFLOW INDUSTRIAL";
-
-/**
- * Site-wide social card. The homepage, /products, /about and /contact emitted
- * no og:image at all (4 of 10 URLs), so a shared link rendered as plain text.
- */
+export const SITE_NAME = "PUREFLOW INDUSTRIAL";
 const DEFAULT_OG_IMAGE = `${SITE_URL}/og-image.jpg`;
 
-const TITLE_MAX = 65;
-const DESC_MAX = 165;
-
 /**
- * Trim at a word boundary. Titles on this site ran to 86 characters and
- * descriptions to 364 — Google truncates both, just not where we want.
+ * Market title/description limits aligned with seo-suite scripts/markets.json:
+ * en: 60/155, de: 65/150, es: 60/155, ar: 60/155, ru: 55/160.
  */
+const MARKET_LIMITS: Record<
+  AppLocale,
+  { titleMax: number; descMax: number; ogLocale: string }
+> = {
+  en: { titleMax: 60, descMax: 155, ogLocale: "en_US" },
+  de: { titleMax: 65, descMax: 150, ogLocale: "de_DE" },
+  es: { titleMax: 60, descMax: 155, ogLocale: "es_ES" },
+  ar: { titleMax: 60, descMax: 155, ogLocale: "ar_SA" },
+  ru: { titleMax: 55, descMax: 160, ogLocale: "ru_RU" },
+};
+
+function normalizeLocale(locale?: string): AppLocale {
+  if (locale && (LOCALES as readonly string[]).includes(locale)) {
+    return locale as AppLocale;
+  }
+  return "en";
+}
+
 function clamp(text: string, max: number): string {
-  if (text.length <= max) return text;
-  const cut = text.slice(0, max);
+  const clean = text.trim().replace(/\s+/g, " ");
+  if (clean.length <= max) return clean;
+  const cut = clean.slice(0, max);
   const space = cut.lastIndexOf(" ");
-  return (space > max * 0.6 ? cut.slice(0, space) : cut).replace(/[\s|,–—-]+$/, "");
+  return (space > max * 0.6 ? cut.slice(0, space) : cut).replace(
+    /[\s|,;:.–—-]+$/,
+    ""
+  );
 }
 
 /**
- * Per-route metadata.
- *
- * The layout used to declare `canonical: "https://www.100duplex.com"`, which
- * every route inherited — so /about, /products and every product page told
- * Google they were duplicates of a www homepage that does not even resolve
- * (the domain has no www record). Each page now states its own canonical.
+ * Build absolute HTTPS hreflang map with self-reference and x-default pointing
+ * to the English canonical URL.
  */
+export function buildHreflangMap(path: string): Record<string, string> {
+  const normalizedPath = path === "/" ? "" : path;
+  const map: Record<string, string> = {};
+  for (const loc of LOCALES) {
+    map[loc] = `${SITE_URL}/${loc}${normalizedPath}`;
+  }
+  map["x-default"] = `${SITE_URL}/en${normalizedPath}`;
+  return map;
+}
+
 export function buildMetadata({
+  locale = "en",
   path,
   title,
   description,
@@ -39,42 +61,53 @@ export function buildMetadata({
   noIndex,
   image,
 }: {
-  /** Path with a leading slash; "" for the homepage. */
+  locale?: string;
+  /** Path with leading slash; "" for homepage. */
   path: string;
   title: string;
   description: string;
   keywords?: string[];
   noIndex?: boolean;
-  /** Absolute or site-relative social image; falls back to the site card. */
   image?: string;
 }): Metadata {
-  // 2026-12-12 GSC audit: ar/ru/es bodies are untranslated English, so every
-  // locale variant canonicalizes to the /en URL until real translations land.
-  // The old `${SITE_URL}${path}` pointed at the bare path, which 307s to /en.
-  const url = `${SITE_URL}/en${path}`;
-  const t = clamp(title, TITLE_MAX);
-  const d = clamp(description, DESC_MAX);
+  const loc = normalizeLocale(locale);
+  const { titleMax, descMax, ogLocale } = MARKET_LIMITS[loc];
+  const normalizedPath = path === "/" ? "" : path;
+  const canonicalUrl = `${SITE_URL}/${loc}${normalizedPath}`;
+  const languages = buildHreflangMap(normalizedPath);
+
+  const clampedTitle = clamp(title, titleMax);
+  const clampedDesc = clamp(description, descMax);
   const ogImage = image
-    ? image.startsWith("http") ? image : `${SITE_URL}${image}`
+    ? image.startsWith("http")
+      ? image
+      : `${SITE_URL}${image}`
     : DEFAULT_OG_IMAGE;
+
   return {
-    title: t,
-    description: d,
+    title: clampedTitle,
+    description: clampedDesc,
     ...(keywords ? { keywords } : {}),
-    alternates: { canonical: url },
+    alternates: {
+      canonical: canonicalUrl,
+      languages,
+    },
     openGraph: {
-      title: t,
-      description: d,
-      url,
+      title: clampedTitle,
+      description: clampedDesc,
+      url: canonicalUrl,
       type: "website",
       siteName: SITE_NAME,
-      locale: "en_US",
-      images: [{ url: ogImage, width: 1200, height: 630 }],
+      locale: ogLocale,
+      alternateLocale: LOCALES.filter((item) => item !== loc).map(
+        (item) => MARKET_LIMITS[item].ogLocale
+      ),
+      images: [{ url: ogImage, width: 1200, height: 630, alt: clampedTitle }],
     },
     twitter: {
       card: "summary_large_image",
-      title: t,
-      description: d,
+      title: clampedTitle,
+      description: clampedDesc,
       images: [ogImage],
     },
     ...(noIndex ? { robots: { index: false, follow: false } } : {}),

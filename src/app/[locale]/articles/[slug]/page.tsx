@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { Link } from "@/i18n/navigation";
-import { setRequestLocale } from "next-intl/server";
+import { setRequestLocale, getTranslations } from "next-intl/server";
 import { routing } from "@/i18n/routing";
 import {
   listArticles,
@@ -18,14 +18,6 @@ import type { ReactNode } from "react";
 interface ArticlePageProps {
   params: Promise<{ locale: string; slug: string }>;
 }
-
-/**
- * Cloudflare Workers have no runtime filesystem, and `content/` only exists once
- * the GEOFlow receiver writes its first article. Prerender every published slug
- * and reject anything else statically, so a request never reaches `fs` at runtime.
- */
-export const dynamicParams = false;
-
 export function generateStaticParams() {
   return routing.locales.flatMap((locale) =>
     listArticleSlugs().map((slug) => ({ locale, slug }))
@@ -35,11 +27,12 @@ export function generateStaticParams() {
 export async function generateMetadata({
   params,
 }: ArticlePageProps): Promise<Metadata> {
-  const { slug } = await params;
+  const { locale, slug } = await params;
   const article = getArticle(slug);
   if (!article) return { title: "Article Not Found | PUREFLOW INDUSTRIAL" };
 
   return buildMetadata({
+    locale,
     path: `/articles/${article.slug}`,
     title: article.title,
     description: article.description,
@@ -48,14 +41,7 @@ export async function generateMetadata({
   });
 }
 
-/**
- * Element mapping for react-markdown. The site's colour tokens are semantic
- * (`text-primary` is the light foreground, `bg-primary` the dark background),
- * so body copy uses the existing text tokens and only relative concerns are
- * set here. Tailwind preflight strips list markers, so `ul`/`ol` restore them
- * explicitly. remark-gfm supplies the table, footnote and strikethrough nodes.
- */
-function renderMarkdown(children: string) {
+function renderMarkdown(children: string, fallbackAlt: string) {
   return (
     <ReactMarkdown
       remarkPlugins={[remarkGfm]}
@@ -74,17 +60,9 @@ function renderMarkdown(children: string) {
         h4: ({ children }) => (
           <h4 className="text-lg font-bold mt-6 mb-2">{children}</h4>
         ),
-        h5: ({ children }) => (
-          <h5 className="text-base font-bold mt-5 mb-2 text-primary">
-            {children}
-          </h5>
+        p: ({ children }) => (
+          <p className="text-body leading-relaxed mb-5">{children}</p>
         ),
-        h6: ({ children }) => (
-          <h6 className="text-sm font-bold mt-4 mb-2 text-primary uppercase tracking-[0.1em]">
-            {children}
-          </h6>
-        ),
-        p: ({ children }) => <p className="text-body leading-relaxed mb-5">{children}</p>,
         a: ({ children, href }) => (
           <a
             href={href}
@@ -96,16 +74,20 @@ function renderMarkdown(children: string) {
           </a>
         ),
         ul: ({ children }) => (
-          <ul className="mb-5 space-y-2 list-disc list-outside pl-6">{children}</ul>
+          <ul className="mb-5 space-y-2 list-disc list-outside ps-6">
+            {children}
+          </ul>
         ),
         ol: ({ children }) => (
-          <ol className="mb-5 space-y-2 list-decimal list-outside pl-6">{children}</ol>
+          <ol className="mb-5 space-y-2 list-decimal list-outside ps-6">
+            {children}
+          </ol>
         ),
         li: ({ children }) => (
-          <li className="text-body leading-relaxed pl-1">{children}</li>
+          <li className="text-body leading-relaxed ps-1">{children}</li>
         ),
         blockquote: ({ children }) => (
-          <blockquote className="border-l-2 border-accent pl-5 py-1 mb-5 text-sub italic leading-relaxed">
+          <blockquote className="border-s-2 border-accent ps-5 py-1 mb-5 text-sub italic leading-relaxed">
             {children}
           </blockquote>
         ),
@@ -114,36 +96,33 @@ function renderMarkdown(children: string) {
           // eslint-disable-next-line @next/next/no-img-element
           <img
             src={typeof src === "string" ? src : undefined}
-            alt={alt ?? ""}
+            alt={alt && alt.trim().length > 0 ? alt : fallbackAlt}
             loading="lazy"
             className="w-full h-auto mb-6 border border-subtle"
           />
         ),
-        // A table wider than the shell needs to scroll, not overflow the page.
         table: ({ children }) => (
           <div className="max-w-full overflow-x-auto mb-6">
             <table className="w-full border-collapse text-sm">{children}</table>
           </div>
         ),
         thead: ({ children }) => (
-          <thead className="bg-surface text-left">{children}</thead>
+          <thead className="bg-surface text-start">{children}</thead>
         ),
         tbody: ({ children }) => <tbody>{children}</tbody>,
         tr: ({ children }) => (
           <tr className="border-b border-subtle align-top">{children}</tr>
         ),
         th: ({ children }) => (
-          <th className="border border-subtle px-4 py-2.5 font-semibold text-primary whitespace-nowrap">
+          <th className="border border-subtle px-4 py-2.5 font-semibold text-primary whitespace-nowrap text-start">
             {children}
           </th>
         ),
         td: ({ children }) => (
-          <td className="border border-subtle px-4 py-2.5 text-sub align-top">
+          <td className="border border-subtle px-4 py-2.5 text-sub align-top text-start">
             {children}
           </td>
         ),
-        // `code` is both inline and the inner node of a fenced block; react-markdown
-        // tells them apart by whether `className` (the language class) is set.
         pre: ({ children }) => (
           <pre className="bg-surface border border-subtle px-5 py-4 mb-6 overflow-x-auto rounded-sm text-sm leading-relaxed text-primary">
             {children}
@@ -176,19 +155,31 @@ export default async function ArticleDetailPage({
   if (!article) notFound();
 
   setRequestLocale(locale);
-  const url = `${SITE_URL}/articles/${article.slug}`;
-  const siblings = listArticles().filter((a) => a.slug !== article.slug).slice(0, 2);
+  const [t, tNav] = await Promise.all([
+    getTranslations({ locale, namespace: "articlesPage" }),
+    getTranslations({ locale, namespace: "nav" }),
+  ]);
+
+  const url = `${SITE_URL}/${locale}/articles/${article.slug}`;
+  const siblings = listArticles()
+    .filter((a) => a.slug !== article.slug)
+    .slice(0, 2);
 
   const breadcrumb = {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: tNav("home"),
+        item: `${SITE_URL}/${locale}`,
+      },
       {
         "@type": "ListItem",
         position: 2,
-        name: "Articles",
-        item: `${SITE_URL}/articles`,
+        name: tNav("articles"),
+        item: `${SITE_URL}/${locale}/articles`,
       },
       {
         "@type": "ListItem",
@@ -204,15 +195,14 @@ export default async function ArticleDetailPage({
     "@type": "Article",
     "@id": `${url}#article`,
     url,
+    inLanguage: locale,
     headline: article.title,
     ...(article.description ? { description: article.description } : {}),
-    ...(article.author ? { author: { "@type": "Organization", name: article.author } } : {}),
-    ...(article.publishedAt
-      ? { datePublished: article.publishedAt }
+    ...(article.author
+      ? { author: { "@type": "Organization", name: article.author } }
       : {}),
-    ...(article.featuredImage
-      ? { image: article.featuredImage }
-      : {}),
+    ...(article.publishedAt ? { datePublished: article.publishedAt } : {}),
+    ...(article.featuredImage ? { image: article.featuredImage } : {}),
     isPartOf: {
       "@type": "WebSite",
       "@id": `${SITE_URL}#website`,
@@ -232,7 +222,7 @@ export default async function ArticleDetailPage({
             "@type": "ListItem",
             position: index + 1,
             name: sibling.title,
-            url: `${SITE_URL}/articles/${sibling.slug}`,
+            url: `${SITE_URL}/${locale}/articles/${sibling.slug}`,
           })),
         }
       : null;
@@ -263,9 +253,7 @@ export default async function ArticleDetailPage({
 
       <section className="border-b border-subtle">
         <div className="shell pt-28 pb-12">
-          <p className="text-label mb-4">
-            {article.category.toUpperCase()} · ARTICLE
-          </p>
+          <p className="text-label mb-4 uppercase">{article.category}</p>
           <h1 className="text-[clamp(1.75rem,4vw,3rem)] font-bold mb-6 max-w-[900px]">
             {article.title}
           </h1>
@@ -273,13 +261,18 @@ export default async function ArticleDetailPage({
             {article.description}
           </p>
           <div className="flex flex-wrap items-center gap-4 text-sub text-muted">
-            <span>Published {formatPublishedAt(article.publishedAt)}</span>
+            <span>
+              {t("publishedLabel")} {formatPublishedAt(article.publishedAt)}
+            </span>
             {article.author && <span>· {article.author}</span>}
             <Link
-              href={`/articles?ref=by-${locale}`}
-              className="text-accent hover:text-[var(--accent-glow)]"
+              href="/articles"
+              className="text-accent hover:text-[var(--accent-glow)] inline-flex items-center gap-1"
             >
-              ← All articles
+              <span aria-hidden="true" className="rtl-flip">
+                &larr;
+              </span>
+              <span>{t("allArticles")}</span>
             </Link>
           </div>
         </div>
@@ -287,27 +280,25 @@ export default async function ArticleDetailPage({
 
       <section className="py-12">
         <div className="shell">
-          <article>{renderMarkdown(article.content)}</article>
+          <article>{renderMarkdown(article.content, article.title)}</article>
         </div>
       </section>
 
-      <section className="py-16 border-t border-subtle bg-surface">
+      <section className="py-16 border-t border-subtle bg-surface cv-auto">
         <div className="shell">
-          <p className="text-label mb-6">REQUEST A QUOTE</p>
+          <p className="text-label mb-4 uppercase">{t("ctaEyebrow")}</p>
           <h2 className="text-[clamp(1.5rem,3vw,2.5rem)] font-bold mb-4 max-w-[820px]">
-            Need a specification built for your process line?
+            {t("ctaTitle")}
           </h2>
           <p className="text-body leading-relaxed mb-8 max-w-[760px]">
-            Send your fluid, flow rate, pressure, and filtration level — our
-            engineering team returns a technical proposal with pressure drop
-            calculations within 48 hours.
+            {t("ctaBody")}
           </p>
           <div className="mt-4 flex flex-wrap gap-4">
             <Link href="/contact" className="btn-tech btn-primary text-sub">
-              REQUEST QUOTE
+              {tNav("requestQuote")}
             </Link>
             <Link href="/products" className="btn-tech text-sub">
-              VIEW PRODUCTS
+              {tNav("products")}
             </Link>
           </div>
         </div>

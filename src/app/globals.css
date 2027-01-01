@@ -3,9 +3,18 @@
 /* ============================================
    PRECISION ENGINEERING DESIGN SYSTEM
    Industrial Duplex Strainers & Wedge Wire Screens
-   Redesigned per Gemini frontend-design + react-bits patterns
+   Enhanced with GoogleChrome/modern-web-guidance
    ============================================ */
+
+/* 1. Cross-document view transitions */
+@view-transition {
+  navigation: auto;
+}
+
 :root {
+  /* 4. Smooth intrinsic size interpolation for native <details> */
+  interpolate-size: allow-keywords;
+
   --bg-primary: #071018;
   --bg-surface: #0d1926;
   --bg-elevated: #142336;
@@ -17,6 +26,7 @@
   --accent-alt: #4d8dff;
   --border: rgba(168, 189, 204, 0.16);
   --border-accent: rgba(30, 200, 214, 0.4);
+  --danger: #f87171;
   --metallic: linear-gradient(115deg, #eef4f8 0%, #9fb6c6 45%, #ffffff 70%, #7b93a6 100%);
   --font-display: var(--font-display, "Space Grotesk", sans-serif);
   --font-body: var(--font-body, Inter, sans-serif);
@@ -24,7 +34,12 @@
 
 @layer base {
   *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
-  html { scroll-behavior: smooth; background: var(--bg-primary); color: var(--fg-primary); }
+  html {
+    scroll-behavior: smooth;
+    background: var(--bg-primary);
+    color: var(--fg-primary);
+    color-scheme: dark;
+  }
   body {
     background: var(--bg-primary);
     color: var(--fg-primary);
@@ -32,15 +47,47 @@
     overflow-x: hidden;
     min-height: 100dvh;
   }
+  /* 2. Modern balanced & pretty typography */
   h1, h2, h3, h4 {
     font-family: var(--font-display);
     letter-spacing: -0.03em;
     font-weight: 600;
-    line-height: 1.05;
+    line-height: 1.08;
+    text-wrap: balance;
+  }
+  p, li, dd {
+    text-wrap: pretty;
+  }
+  /* 5. Modern form ergonomics & delayed :user-invalid styling */
+  textarea {
+    field-sizing: content;
+    min-block-size: 9rem;
+    max-block-size: 26rem;
+  }
+  input:user-invalid,
+  textarea:user-invalid,
+  select:user-invalid {
+    border-color: var(--danger);
+    box-shadow: 0 0 0 1px color-mix(in oklab, var(--danger) 55%, transparent);
+  }
+  .field-group:has(:user-invalid) label {
+    color: var(--danger);
+  }
+  .field-group:has(:user-invalid) .field-error-hint {
+    display: block;
+  }
+  /* 4. Smooth native <details> disclosure animation */
+  details::details-content {
+    block-size: 0;
+    overflow: hidden;
+    transition: block-size 280ms cubic-bezier(0.22, 1, 0.36, 1), content-visibility 280ms allow-discrete;
+  }
+  details[open]::details-content {
+    block-size: auto;
   }
 }
 
-/* Technical grid atmosphere: quiet enough to stay behind content */
+/* Technical grid atmosphere */
 body::before {
   content: "";
   position: fixed;
@@ -53,13 +100,62 @@ body::before {
   background-size: 96px 96px;
 }
 
-/* Shared layout container: centered, with responsive gutters */
+/* 7. Pure-CSS scroll-driven reading progress bar */
+.scroll-progress-bar {
+  position: fixed;
+  inset-block-start: 0;
+  inset-inline: 0;
+  block-size: 2px;
+  z-index: 70;
+  pointer-events: none;
+  background: linear-gradient(90deg, var(--accent), var(--accent-glow), var(--accent-alt));
+  transform-origin: 0% 50%;
+  transform: scaleX(0);
+  opacity: 0;
+}
+
+[dir="rtl"] .scroll-progress-bar {
+  transform-origin: 100% 50%;
+}
+
+@supports (animation-timeline: scroll()) {
+  @keyframes scroll-progress-grow {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+  }
+  .scroll-progress-bar {
+    opacity: 1;
+    animation: scroll-progress-grow linear both;
+    animation-timeline: scroll(root block);
+  }
+}
+
+/* 3. Off-screen rendering optimization */
+.cv-auto {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 600px;
+}
+
+/* 6. Container queries for responsive cards */
+.card-cq {
+  container-type: inline-size;
+}
+
+@container (min-width: 420px) {
+  .card-cq-specs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Shared layout container */
 .shell { width: 100%; max-width: 1400px; margin-inline: auto; padding-inline: clamp(1.25rem, 5vw, 4rem); }
 
-/* Typography scale: 3 body steps below the hero (h1/h2 display exempt in spirit) */
+/* Typography scale */
 .text-body { font-size: 0.9375rem; line-height: 1.7; color: var(--fg-secondary); }
 .text-sub { font-size: 0.8125rem; line-height: 1.6; color: var(--fg-muted); }
 .text-label { font-size: 0.8125rem; letter-spacing: 0.08em; color: var(--accent); font-weight: 600; }
+.data-label { font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--fg-muted); font-weight: 600; }
+.data-value { font-size: 0.8125rem; font-weight: 600; color: var(--fg-primary); }
 .metallic-text {
   background: var(--metallic);
   -webkit-background-clip: text;
@@ -80,6 +176,7 @@ body::before {
 .border-subtle { border-color: var(--border); }
 .border-accent { border-color: var(--border-accent); }
 .hero-texture { background: linear-gradient(90deg, rgba(7,16,24,0.94) 0%, rgba(7,16,24,0.72) 55%, rgba(7,16,24,0.4) 100%); }
+[dir="rtl"] .hero-texture { background: linear-gradient(270deg, rgba(7,16,24,0.94) 0%, rgba(7,16,24,0.72) 55%, rgba(7,16,24,0.4) 100%); }
 .bg-accent\/10 { background-color: color-mix(in oklab, var(--accent) 10%, transparent); }
 .bg-primary\/90 { background-color: color-mix(in oklab, var(--bg-primary) 90%, transparent); }
 .bg-primary\/95 { background-color: color-mix(in oklab, var(--bg-primary) 95%, transparent); }
@@ -90,7 +187,32 @@ body::before {
 .bg-surface\/95 { background-color: color-mix(in oklab, var(--bg-surface) 95%, transparent); }
 .hover\:border-accent:hover { border-color: var(--border-accent); }
 
-/* Buttons: one clear path, explicit transitions, no idle glow loop */
+/* Inline lead-paragraph internal links */
+.lead-link {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+  text-decoration-color: color-mix(in oklab, var(--accent) 55%, transparent);
+  transition: color 160ms ease, text-decoration-color 160ms ease;
+}
+.lead-link:hover {
+  color: var(--accent-glow);
+  text-decoration-color: var(--accent-glow);
+}
+.lead-link:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* RTL directional icon flip */
+[dir="rtl"] .rtl-flip {
+  display: inline-block;
+  transform: scaleX(-1);
+}
+
+/* Buttons */
 .btn-tech {
   display: inline-flex;
   align-items: center;
@@ -119,7 +241,7 @@ body::before {
 }
 .btn-text:hover { gap: 0.7rem; color: var(--accent-glow); }
 
-/* Cards: surface tint + hairline dividers, never nested boxes */
+/* Cards */
 .card-tech {
   background: var(--bg-surface);
   border: 1px solid var(--border);
@@ -130,7 +252,8 @@ body::before {
 .card-tech::before {
   content: "";
   position: absolute;
-  inset: 0 auto auto 0;
+  inset-block-start: 0;
+  inset-inline-start: 0;
   width: 100%;
   height: 1px;
   background: linear-gradient(90deg, transparent, var(--accent), transparent);
@@ -140,13 +263,51 @@ body::before {
 .card-tech:hover { border-color: var(--border-accent); transform: translateY(-2px); }
 .card-tech:hover::before { opacity: 1; }
 
-/* react-bits FadeContent-inspired scroll reveal, no runtime dependency */
+/* Native popover quick-inquiry floating panel */
+.quick-inquiry-popover {
+  margin: 0;
+  inset-block-start: auto;
+  inset-inline-start: auto;
+  inset-block-end: 5.5rem;
+  inset-inline-end: 1.5rem;
+  width: min(22rem, calc(100vw - 2rem));
+  background: var(--bg-elevated);
+  color: var(--fg-primary);
+  border: 1px solid var(--border-accent);
+  padding: 1.25rem;
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.55);
+  opacity: 0;
+  transform: translateY(10px) scale(0.98);
+  transition: opacity 180ms ease, transform 180ms ease, overlay 180ms allow-discrete, display 180ms allow-discrete;
+}
+
+.quick-inquiry-popover:popover-open {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+@starting-style {
+  .quick-inquiry-popover:popover-open {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+}
+
+.quick-inquiry-popover::backdrop {
+  background: rgba(4, 10, 16, 0.35);
+}
+
+/* Scroll reveal */
 .reveal { opacity: 0; transform: translateY(24px); transition: opacity 520ms cubic-bezier(0.22, 1, 0.36, 1), transform 520ms cubic-bezier(0.22, 1, 0.36, 1); }
 .reveal.is-visible { opacity: 1; transform: none; }
+
+/* Reduced motion protection */
 @media (prefers-reduced-motion: reduce) {
+  @view-transition { navigation: none; }
   html { scroll-behavior: auto; }
   .reveal { opacity: 1; transform: none; transition: none; }
-  .btn-tech, .btn-text, .card-tech { transition: none; }
+  .btn-tech, .btn-text, .card-tech, details::details-content, .quick-inquiry-popover { transition: none !important; }
+  .scroll-progress-bar { animation: none !important; opacity: 0 !important; }
 }
 
 ::selection { background: var(--accent); color: #06121a; }

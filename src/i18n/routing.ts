@@ -1,14 +1,20 @@
 import { defineRouting } from "next-intl/routing";
 import { createNavigation } from "next-intl/navigation";
 
+export const LOCALES = ["en", "de", "es", "ar", "ru"] as const;
+export type AppLocale = (typeof LOCALES)[number];
+
 export const routing = defineRouting({
-  // Industrial strainers export heaviest to Middle-East oil & gas (ar),
-  // Russia (ru) and Latin America (es); English remains the default for the
-  // procurement audience.
-  locales: ["en", "ar", "ru", "es"],
+  locales: LOCALES,
   defaultLocale: "en",
   localePrefix: "always",
+  // Keep URLs deterministic for Googlebot and Yandex instead of redirecting on Accept-Language.
+  localeDetection: false,
 });
+
+export function isRtlLocale(locale: string): boolean {
+  return locale === "ar";
+}
 
 export const { Link, redirect, usePathname, useRouter, getPathname } =
   createNavigation(routing);

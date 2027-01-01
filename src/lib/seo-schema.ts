@@ -1,7 +1,3 @@
-// ============================================================
-// Shared JSON-LD Schema Utilities for B2B Industrial Websites
-// ============================================================
-
 export interface OrganizationSchema {
   name: string;
   url: string;
@@ -10,10 +6,10 @@ export interface OrganizationSchema {
   telephone: string;
   email: string;
   address: {
-    streetAddress: string;
+    streetAddress?: string;
     addressLocality: string;
     addressRegion: string;
-    postalCode: string;
+    postalCode?: string;
     addressCountry: string;
   };
   sameAs?: string[];
@@ -24,21 +20,6 @@ export interface FAQItem {
   answer: string;
 }
 
-export interface ProductSchemaItem {
-  name: string;
-  description: string;
-  image: string;
-  category: string;
-  brand: { name: string };
-  manufacturer: { name: string };
-  offers?: {
-    type: "Offer";
-    availability: "https://schema.org/InStock";
-    itemCondition: "https://schema.org/NewCondition";
-  };
-}
-
-// Organization Schema
 export function buildOrganizationSchema(org: OrganizationSchema) {
   return {
     "@context": "https://schema.org",
@@ -52,7 +33,7 @@ export function buildOrganizationSchema(org: OrganizationSchema) {
       telephone: org.telephone,
       contactType: "sales",
       email: org.email,
-      availableLanguage: ["English", "Chinese"],
+      availableLanguage: ["English", "German", "Spanish", "Arabic", "Russian"],
     },
     address: {
       "@type": "PostalAddress",
@@ -62,13 +43,13 @@ export function buildOrganizationSchema(org: OrganizationSchema) {
   };
 }
 
-// WebSite Schema with SearchAction
 export function buildWebSiteSchema(url: string, name: string, searchUrlTemplate: string) {
   return {
     "@context": "https://schema.org",
     "@type": "WebSite",
     url,
     name,
+    inLanguage: ["en", "de", "es", "ar", "ru"],
     potentialAction: {
       "@type": "SearchAction",
       target: {
@@ -80,7 +61,6 @@ export function buildWebSiteSchema(url: string, name: string, searchUrlTemplate:
   };
 }
 
-// FAQPage Schema
 export function buildFAQSchema(faqs: FAQItem[]) {
   return {
     "@context": "https://schema.org",
@@ -96,30 +76,6 @@ export function buildFAQSchema(faqs: FAQItem[]) {
   };
 }
 
-// Product Schema
-export function buildProductSchema(product: ProductSchemaItem) {
-  return {
-    "@context": "https://schema.org",
-    "@type": "Product",
-    name: product.name,
-    description: product.description,
-    image: product.image,
-    category: product.category,
-    brand: { "@type": "Brand", name: product.brand.name },
-    manufacturer: { "@type": "Organization", name: product.manufacturer.name },
-    ...(product.offers
-      ? {
-          offers: {
-            "@type": product.offers.type,
-            availability: product.offers.availability,
-            itemCondition: product.offers.itemCondition,
-          },
-        }
-      : {}),
-  };
-}
-
-// BreadcrumbList Schema
 export function buildBreadcrumbSchema(items: { name: string; url: string }[]) {
   return {
     "@context": "https://schema.org",
@@ -133,7 +89,6 @@ export function buildBreadcrumbSchema(items: { name: string; url: string }[]) {
   };
 }
 
-// Helper: render JSON-LD script tag as string for dangerouslySetInnerHTML
 export function renderJSONLD(schema: Record<string, unknown>) {
-  return JSON.stringify(schema, null, 2);
+  return JSON.stringify(schema);
 }

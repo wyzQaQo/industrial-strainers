@@ -48,6 +48,8 @@ export default function HomeClient({
               items={leadItems(locale, [
                 "ai-datacenter-liquid-cooling-duplex-strainer",
                 "duplex-basket-strainer",
+                "automatic-self-cleaning-strainer",
+                "hastelloy-c276-strainer",
               ])}
               intro={tLinks("intro")}
               conjunction={tLinks("and")}
@@ -65,6 +67,7 @@ export default function HomeClient({
                 "duplex-basket-strainer",
                 "cdu-secondary-loop-backwash-skid",
                 "wedge-wire-screen-element",
+                "johnson-wedge-wire-screen-tube",
               ])}
               intro={tLinks("intro")}
               conjunction={tLinks("and")}
